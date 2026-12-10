@@ -338,6 +338,30 @@ main>section{align-self:start}
 .svc-gfx>section:nth-of-type(3){grid-column:1;grid-row:3}
 .gal:last-child{margin-bottom:0}
 }
+
+/* Balíček (10.12) */
+.pkg{position:relative;overflow:hidden;background:var(--hero);color:#fff;border:1px solid var(--line);border-radius:28px;padding:1.8rem 1.6rem 1.9rem;scroll-margin-top:16px}
+.pkg .pk-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pkg .pk-badge{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:.25rem .7rem}
+.pkg h2{margin:.7rem 0 .3rem;font-family:var(--display);font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.12;color:#fff}
+.pkg>p{margin:0 0 1.2rem;color:rgba(255,255,255,.78)}
+.pk-list{list-style:none;padding:0;margin:0 0 1.4rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pk-list li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:.75rem .85rem;font-weight:600;line-height:1.25;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.pk-list li b{flex:none;width:34px;height:34px;border-radius:10px;background:#fff;color:#111;display:grid;place-items:center;font-family:var(--display);font-size:1rem}
+.pkg.in .pk-list li{opacity:1;transform:none}
+.pkg.in .pk-list li:nth-child(2){transition-delay:.1s}.pkg.in .pk-list li:nth-child(3){transition-delay:.2s}.pkg.in .pk-list li:nth-child(4){transition-delay:.3s}
+.pk-price{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.pk-price s{color:rgba(255,255,255,.55);font-size:1.05rem}
+.pk-price strong{font-family:var(--display);font-size:clamp(2.2rem,8vw,3rem);line-height:1}
+.pk-save{font-size:.85rem;font-weight:700;background:#fff;color:#111;border-radius:999px;padding:.3rem .75rem;margin-bottom:.35rem}
+.pk-note{margin:.8rem 0 1.3rem;font-size:.92rem;color:rgba(255,255,255,.75)}
+.pk-cta{display:inline-flex;align-items:center;gap:.5rem;background:#fff;color:#111;font-weight:700;text-decoration:none;border-radius:14px;padding:.85rem 1.3rem;transition:transform .3s}
+.pk-cta:hover{transform:translateY(-3px)}
+.tile-pkg{border-color:rgba(255,255,255,.45)!important}
+@media (max-width:560px){.pkg{padding:1.4rem 1.1rem 1.5rem;border-radius:22px}.pk-list{grid-template-columns:1fr}}
+@media (min-width:561px) and (max-width:999px){.offer .tile:nth-child(3),.offer .tile:nth-child(4){grid-column:auto}}
+@media (min-width:1000px){main>.pkg{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:48px;align-items:center;padding:2.4rem 2.6rem}.pkg>.pk-top,.pkg>h2,.pkg>p{grid-column:1}.pkg>.pk-list{grid-column:2;grid-row:1/5;margin:0}.pkg>.pk-buy{grid-column:1}.hero .offer{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.pk-list li{opacity:1;transform:none;transition:none}.pk-cta{transition:none}}
 </style>
 </head>
 <body>
@@ -367,11 +391,33 @@ main>section{align-self:start}
         <ul class="tl"><li>Grafika 500 Kč</li><li>Logo 1000 Kč</li></ul>
         <i class="go">→</i>
       </a>
+      <a class="tile tile-pkg" href="#balicek" style="--d:.6s">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 12 4l9 4.5v7L12 20l-9-4.5z"/><path d="M3 8.5 12 13l9-4.5M12 13v7"/></svg></span>
+        <strong>Balíček pro firmy</strong>
+        <ul class="tl"><li>Web, videa, logo, plakáty</li><li>11 999 Kč, ušetříte 2 000 Kč</li></ul>
+        <i class="go">→</i>
+      </a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
+  <section class="pkg rv" id="balicek">
+    <div class="pk-top"><span class="pk-badge">Výhodný balíček</span></div>
+    <h2>Kompletní start pro Vaši firmu</h2>
+    <p>Vše, co firma potřebuje, aby vypadala profesionálně a přivedla víc zákazníků. Na jednom místě, v jednom stylu.</p>
+    <ul class="pk-list">
+      <li><b>1</b>Nový web na míru</li>
+      <li><b>1</b>Nové logo</li>
+      <li><b>3</b>Krátká prodejní videa</li>
+      <li><b>3</b>Plakáty nebo grafiky</li>
+    </ul>
+    <div class="pk-buy">
+      <div class="pk-price"><strong>11 999 Kč</strong><s>13 999 Kč</s><span class="pk-save">Ušetříte 2 000 Kč</span></div>
+      <p class="pk-note">Jednorázová platba, bez měsíčních poplatků. Platíte jen doménu.</p>
+      <a class="pk-cta" href="#kontakt">Chci balíček →</a>
+    </div>
+  </section>
   <div class="svc svc-web" id="weby">
     <header class="svc-h">
       <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
