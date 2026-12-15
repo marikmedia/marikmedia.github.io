@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marik Media</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Marik Media: webové stránky na míru, krátká prodejní videa a profesionální grafika a loga pro malé firmy a podnikatele.">
+<meta name="description" content="Marik Media: webové stránky na míru a krátká prodejní videa pro malé firmy a podnikatele.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -271,7 +271,7 @@ footer{border-top:1px solid var(--line);padding-block:1.2rem 2rem;color:var(--mu
 .cbox a{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
 .cbox a:hover{background:rgba(255,255,255,.12)}
 .cbox a i{color:#111}
-.svc-web,.svc-vid,.svc-gfx{--acc:var(--fg);--grad:var(--fg);--tint:transparent;--sh:rgba(0,0,0,.14);background:var(--surface)}
+.svc-web,.svc-vid{--acc:var(--fg);--grad:var(--fg);--tint:transparent;--sh:rgba(0,0,0,.14);background:var(--surface)}
 .svc{box-shadow:0 20px 50px -40px rgba(0,0,0,.35)}
 .svc-ic,.svc ul:not(.types):not(.tl) li::before{color:var(--on)}
 .svc-ic{box-shadow:none}
@@ -314,29 +314,11 @@ main>section{align-self:start}
 .svc-vid>section:nth-of-type(3){grid-column:1;grid-row:3}
 }
 
-/* Grafika (8.12) */
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 1.4rem}
-.gal figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
-.gal img{display:block;width:100%;height:auto;transition:transform .4s ease}
-.gal figure:hover img{transform:scale(1.03)}
-.gal-l img{aspect-ratio:1/1;object-fit:contain}
-.svc-gfx .price .amount{margin:.2rem 0 .9rem}
-.svc-gfx .amount small{display:block;margin-top:.35rem;font-family:var(--body);font-weight:500}
-.svc-gfx .price ul{margin-top:.6rem}
-@media (max-width:560px){.gal-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.gal-g figure{flex:0 0 70%;scroll-snap-align:start}.gal-l{gap:8px}}
-@media (min-width:561px) and (max-width:999px){.offer .tile:nth-child(3){grid-column:1/-1}}
-@media (prefers-reduced-motion:reduce){.gal img{transition:none}}
 @media (min-width:1000px){
 .hero .wrap{grid-template-columns:1fr;row-gap:0}
 .hero .brand{align-self:start}
 .hero h1{margin-bottom:2rem}
-.hero .offer{grid-column:1;grid-row:3;grid-template-columns:repeat(3,minmax(0,1fr))}
-.svc-gfx{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:start}
-.svc-gfx>.svc-h{grid-column:1/-1}
-.svc-gfx>section:nth-of-type(1){grid-column:1;grid-row:2}
-.svc-gfx>section:nth-of-type(2){grid-column:2;grid-row:2/4}
-.svc-gfx>section:nth-of-type(3){grid-column:1;grid-row:3}
-.gal:last-child{margin-bottom:0}
+.hero .offer{grid-column:1;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -359,12 +341,6 @@ main>section{align-self:start}
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg></span>
         <strong>Krátká prodejní videa</strong>
         <ul class="tl"><li>15–30 s, český dabing</li><li>500 Kč za video</li></ul>
-        <i class="go">→</i>
-      </a>
-      <a class="tile" href="#grafika" style="--d:.45s">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></svg></span>
-        <strong>Grafika a loga</strong>
-        <ul class="tl"><li>Grafika 500 Kč</li><li>Logo 1000 Kč</li></ul>
         <i class="go">→</i>
       </a>
     </div>
@@ -433,40 +409,6 @@ main>section{align-self:start}
   </section>
   </div>
 
-
-  <div class="svc-sep" aria-hidden="true"><span>a také</span></div>
-
-  <div class="svc svc-gfx" id="grafika">
-    <header class="svc-h">
-      <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></svg></span>
-      <div><h2>Profesionální grafika a loga</h2></div>
-      <span class="svc-tag">od 500 Kč</span>
-    </header>
-  <section class="rv">
-    <ul>
-      <li>Letáky, story, posty a loga</li>
-    </ul>
-  </section>
-  <section class="rv">
-    <h3 class="sub-h">Ukázky grafiky</h3>
-    <div class="gal gal-g">
-      <figure><img src="https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@efdc308ee48764e9cccc75d6a059b99acc1bc6a9/deploy/videa/grafika-focaccia.jpg" alt="Grafika na sociální sítě: focaccia s mortadellou, Střídka 28" loading="lazy" width="800" height="1000"></figure>
-      <figure><img src="https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@efdc308ee48764e9cccc75d6a059b99acc1bc6a9/deploy/videa/grafika-ramen.jpg" alt="Grafika na sociální sítě: Miso ramen" loading="lazy" width="800" height="1000"></figure>
-      <figure><img src="https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@efdc308ee48764e9cccc75d6a059b99acc1bc6a9/deploy/videa/grafika-pomeranc.jpg" alt="Grafika na sociální sítě: limonáda Krvavý pomeranč" loading="lazy" width="800" height="1000"></figure>
-    </div>
-    <h3 class="sub-h">Ukázky log</h3>
-    <div class="gal gal-l">
-      <figure><img src="https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@efdc308ee48764e9cccc75d6a059b99acc1bc6a9/deploy/videa/logo-stridka.jpg" alt="Logo Střídka 28" loading="lazy" width="640" height="640"></figure>
-      <figure><img src="https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@efdc308ee48764e9cccc75d6a059b99acc1bc6a9/deploy/videa/logo-vlnora.jpg" alt="Logo Vlnora" loading="lazy" width="640" height="640"></figure>
-      <figure><img src="https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@efdc308ee48764e9cccc75d6a059b99acc1bc6a9/deploy/videa/logo-severni-tah.jpg" alt="Logo Severní tah" loading="lazy" width="640" height="640"></figure>
-    </div>
-  </section>
-  <section class="price rv">
-    <div class="label">Ceník grafiky</div>
-    <div class="amount">500 Kč <small>/ grafika</small></div>
-    <div class="amount">1000 Kč <small>/ logo</small></div>
-  </section>
-  </div>
 
   <section class="rv">
     <h2>Připravujeme</h2>
