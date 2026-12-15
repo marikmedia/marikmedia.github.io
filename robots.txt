@@ -4,6 +4,5 @@ Disallow: /ukazka-web/
 Disallow: /ukazka-web-2/
 Disallow: /ukazka-web-3/
 Disallow: /videa/
-Disallow: /test-predani/
 
 Sitemap: https://marikmedia.cz/sitemap.xml
