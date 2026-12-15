@@ -665,12 +665,12 @@ footer a{color:inherit;text-underline-offset:3px}
           <label><input type="radio" name="sluzba" value="Krátká videa"> Krátká videa</label>
         </fieldset>
         <div class="qf-g">
-          <label>Jméno a příjmení *<input name="name" required autocomplete="name" minlength="2" maxlength="80" pattern="[A-Za-zÀ-žА-яЁё][A-Za-zÀ-žА-яЁё .'’\-]{1,79}" placeholder="Jan Novák"><em class="qf-e">Zadejte jméno (jen písmena, 2–80 znaků).</em></label>
-          <label>E‑mail *<input name="email" type="email" required autocomplete="email" maxlength="120" inputmode="email" placeholder="jan@firma.cz"><em class="qf-e">Zadejte platný e‑mail, např. jan@firma.cz.</em></label>
-          <label>Firma / obor *<input name="firma" required autocomplete="organization" minlength="2" maxlength="120" placeholder="Truhlářství Novák"><em class="qf-e">Zadejte název firmy nebo obor (2–120 znaků).</em></label>
+          <label>Jméno a příjmení *<input name="name" required autocomplete="name" minlength="2" maxlength="60" pattern="[A-Za-zÀ-žА-яЁё][A-Za-zÀ-žА-яЁё .'’\-]{1,79}" placeholder="Jan Novák"><em class="qf-e">Zadejte skutečné jméno (jen písmena, 2–60 znaků).</em></label>
+          <label>E‑mail *<input name="email" type="email" required autocomplete="email" maxlength="80" inputmode="email" placeholder="jan@firma.cz"><em class="qf-e">Zadejte platný e‑mail, např. jan@firma.cz.</em></label>
+          <label>Firma / obor *<input name="firma" required autocomplete="organization" minlength="2" maxlength="80" placeholder="Truhlářství Novák"><em class="qf-e">Zadejte skutečný název firmy nebo obor (2–80 znaků).</em></label>
           <label>Telefon *<input name="telefon" type="tel" required autocomplete="tel" inputmode="tel" maxlength="20" pattern="\+?[0-9 ]{9,19}" placeholder="777 123 456 nebo +420 777 123 456"><em class="qf-e">Zadejte telefon: 9–15 číslic, předvolba s + je dobrovolná.</em></label>
         </div>
-        <label>Zpráva *<textarea name="zprava" rows="3" required minlength="10" maxlength="1500" placeholder="Co potřebujete? Např. současný web, produkt do videa…"></textarea><em class="qf-e">Napište nám pár slov (10–1500 znaků).</em></label>
+        <label>Zpráva *<textarea name="zprava" rows="3" required minlength="20" maxlength="1000" placeholder="Co potřebujete? Např. současný web, produkt do videa…"></textarea><em class="qf-e">Napište nám pár vět, co potřebujete (20–1000 znaků, aspoň 3 slova).</em></label>
         <label class="qf-ok"><input type="checkbox" name="souhlas" value="Ano" required> <span>Souhlasím se zpracováním uvedených údajů za účelem vyřízení poptávky podle <a href="/soukromi/">Zásad ochrany osobních údajů</a>.</span></label>
         <div class="qf-cap"><div class="h-captcha" data-captcha="true" data-theme="dark" data-lang="cs"></div><em class="qf-e">Potvrďte prosím, že nejste robot.</em></div>
         <p class="qf-req">* Povinné pole</p>
@@ -872,11 +872,23 @@ var MAIL="marikmedia.cz@gmail.com";
 function setSub(){var v=(f.querySelector("[name=sluzba]:checked")||{}).value;sub.value=v==="Krátká videa"?"Ukázka prodejního videa zdarma":"Ukázka webu zdarma"}
 f.querySelectorAll("[name=sluzba]").forEach(function(r){r.addEventListener("change",setSub)});setSub();
 function fallback(t){m.className="qf-msg err";m.innerHTML=t+' Napište nám prosím přímo na <a href="mailto:'+MAIL+'?subject='+encodeURIComponent(sub.value)+'">'+MAIL+'</a>.'}
-var RX={name:/^[\p{L}][\p{L} .'’-]{1,79}$/u,email:/^[^@\s]{1,64}@[^@\s]+\.[a-z]{2,}$/i,firma:/^[\p{L}\p{N}][\p{L}\p{N} .,&'’"„“\/()+-]{1,119}$/u};
+var V="aeiouyáéěíóúůýäöürl",T0=Date.now();
+function junk(t){var x=t.toLowerCase();
+if(/(.)\1{3,}/.test(x))return 1;
+if(/(.{3,})\1{2,}/.test(x.replace(/\s/g,"")))return 1;
+var w=x.match(/[\p{L}]+/gu)||[];
+for(var k=0;k<w.length;k++){var y=w[k];if(y.length>24)return 1;var run=0,vow=0;
+for(var c=0;c<y.length;c++){if(V.indexOf(y[c])<0){run++;if(run>=5)return 1}else{run=0;vow++}}
+if(y.length>=8&&vow/y.length<.2)return 1}
+return 0}
+var RX={name:/^[\p{L}][\p{L} .'’-]{1,59}$/u,email:/^[a-z0-9._%+-]{1,40}@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/i,firma:/^[\p{L}\p{N}][\p{L}\p{N} .,&'’"„“\/()+-]{1,79}$/u};
 function okField(i){var v=(i.value||"").trim();if(i.type==="checkbox")return i.checked;
-if(i.name==="telefon"){var d=v.replace(/\D/g,"");return /^\+?[0-9 ]+$/.test(v)&&d.length>=9&&d.length<=15}
-if(i.name==="zprava")return v.length>=10&&v.length<=1500;
-if(RX[i.name])return RX[i.name].test(v);return !!v}
+if(i.name==="telefon"){var d=v.replace(/\D/g,"");return /^\+?[0-9 ]+$/.test(v)&&d.length>=9&&d.length<=15&&!/(\d)\1{6,}/.test(d)}
+if(i.name==="zprava"){var ws=(v.toLowerCase().match(/[\p{L}\p{N}]{2,}/gu)||[]).filter(function(a,b,c){return c.indexOf(a)===b});return v.length>=20&&v.length<=1000&&ws.length>=3&&!junk(v)}
+if(i.name==="name")return RX.name.test(v)&&/[aeiouyáéěíóúůý]/i.test(v)&&!/(.)\1{2,}/i.test(v)&&!junk(v);
+if(i.name==="email"){if(!RX.email.test(v))return false;var lp=v.split("@")[0].toLowerCase().replace(/[^a-z]/g,"");return !/(.)\1{3,}/.test(v.toLowerCase())&&!junk(lp)&&!junk(v.split("@")[1].split(".")[0])}
+if(i.name==="firma")return RX.firma.test(v)&&!junk(v);
+return !!v}
 function mark(i){var ok=okField(i);i.classList.toggle("bad",!ok);var l=i.closest("label");if(l)l.classList.toggle("has-e",!ok);return ok}
 var tel=f.telefon;tel.addEventListener("input",function(){var v=tel.value,p=v.charAt(0)==="+";v=v.replace(/[^0-9 ]/g,"");tel.value=(p?"+":"")+v});
 f.querySelectorAll("[required]").forEach(function(i){i.addEventListener("blur",function(){if(i.value||i.type==="checkbox")mark(i)});i.addEventListener("input",function(){if(i.classList.contains("bad"))mark(i)});i.addEventListener("change",function(){if(i.classList.contains("bad"))mark(i)})});
@@ -884,10 +896,11 @@ f.addEventListener("submit",function(e){e.preventDefault();setSub();var bad=null
 f.querySelectorAll("[required]").forEach(function(i){if(!mark(i)&&!bad)bad=i});
 var cap=f.querySelector("[name=h-captcha-response]"),cw=f.querySelector(".qf-cap"),capOk=!!(cap&&cap.value);cw.classList.toggle("has-e",!capOk);
 if(bad||!capOk){m.className="qf-msg err";var empty=[].some.call(f.querySelectorAll("[required]"),function(i){return i.type!=="checkbox"&&!i.value.trim()});
-m.textContent=empty?"Vyplňte prosím všechna povinná pole.":bad&&bad.type==="checkbox"?"Pro odeslání prosím potvrďte souhlas se zpracováním osobních údajů.":bad?"Zkontrolujte prosím červeně označená pole.":"Potvrďte prosím, že nejste robot.";
+m.textContent=empty?"Vyplňte prosím všechna povinná pole.":bad&&bad.type==="checkbox"?"Pro odeslání prosím potvrďte souhlas se zpracováním osobních údajů.":bad?"Zkontrolujte prosím, zda jsou údaje vyplněné správně (červeně označená pole).":"Potvrďte prosím, že nejste robot.";
 if(!bad&&!window.hcaptcha){fallback("Ochranu proti robotům se nepodařilo načíst.");return}
 (bad||cw).scrollIntoView({behavior:"smooth",block:"center"});if(bad)bad.focus({preventScroll:true});return}
 if(f.botcheck.checked)return;
+if(Date.now()-T0<5000){m.className="qf-msg err";m.textContent="Chvilku prosím, zkuste to znovu za pár sekund.";return}
 b.disabled=true;m.className="qf-msg";m.textContent="Odesílám…";
 var d=new FormData(f);d.set("replyto",f.email.value.trim());
 var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},15000);
