@@ -908,7 +908,7 @@ b.disabled=true;m.className="qf-msg";m.textContent="Odesílám…";
 var d=new FormData(f);d.set("replyto",f.email.value.trim());
 var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},15000);
 fetch(f.action,{method:"POST",body:d,headers:{Accept:"application/json"},signal:ctl&&ctl.signal}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||j.success===false)throw 0})}).then(function(){
-f.reset();setSub();if(window.hcaptcha)try{hcaptcha.reset()}catch(x){}m.className="qf-msg ok";m.textContent="Děkujeme! Poptávka dorazila, ozveme se Vám obvykle do 24 hodin.";if(window.gtag)gtag("event","generate_lead",{form:"poptavka"})})
+f.reset();setSub();if(window.hcaptcha)try{hcaptcha.reset()}catch(x){}m.className="qf-msg";m.textContent="";window.mmSent&&mmSent(f);if(window.gtag)gtag("event","generate_lead",{form:"poptavka"})})
 .catch(function(){if(window.hcaptcha)try{hcaptcha.reset()}catch(x){}fallback("Poptávku se teď nepodařilo odeslat.")}).then(function(){clearTimeout(tm);b.disabled=false})});})();
 </script>
 <style>.team .person{background:none;border:0;padding:0;border-radius:0}.team .person img{width:84px;height:84px;box-shadow:none}</style>
@@ -921,5 +921,36 @@ var n=f.querySelector("input[name=name]");if(n&&matchMedia("(min-width:700px)").
 document.querySelectorAll('a[href="#poptavka"]').forEach(function(a){a.addEventListener("click",go)});})();
 </script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
+<style>
+.qf[hidden]{display:none!important}
+.qf-done{position:relative;overflow:hidden;margin:.6rem 0 .4rem;padding:2rem 1.4rem 1.6rem;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(255,255,255,.04);text-align:center;max-width:640px}
+.qf-done .sky{position:absolute;inset:0;pointer-events:none}
+.qf-done .rk3{position:absolute;left:-90px;bottom:-50px;transform:rotate(-32deg);animation:qdfly 1.15s cubic-bezier(.45,0,.25,1) forwards}
+.qf-done .rk3 .fl{animation:qdflame .12s ease-in-out infinite alternate;transform-origin:14px 16px}
+.qf-done .tr{position:absolute;left:0;bottom:0;width:140%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55));transform-origin:0 50%;transform:rotate(-32deg) scaleX(0);animation:qdtrail 1.15s cubic-bezier(.45,0,.25,1) forwards,qdfade .8s 1.1s forwards}
+.qf-done .ok{width:64px;height:64px;margin:0 auto 1rem;border-radius:50%;background:#fff;display:grid;place-items:center;transform:scale(0);animation:qdpop .5s .85s cubic-bezier(.2,1.5,.4,1) forwards}
+.qf-done .ok svg{width:30px;height:30px}.qf-done .ok path{stroke-dasharray:30;stroke-dashoffset:30;animation:qddraw .35s 1.2s forwards}
+.qf-done h3{margin:0 0 .5rem;font-size:clamp(1.4rem,4.5vw,1.9rem)!important;line-height:1.15}
+.qf-done p{margin:0 auto;max-width:42ch;opacity:.85}
+.qf-done h3,.qf-done p,.qf-done button{opacity:0;transform:translateY(12px);animation:qdup .5s forwards}
+.qf-done h3{animation-delay:1.05s}.qf-done p{animation-delay:1.2s}.qf-done button{animation-delay:1.4s}
+.qf-done button{margin-top:1.2rem;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;font:500 .9rem var(--body);padding:.6rem 1rem;border-radius:8px;cursor:pointer}
+.qf-done button:hover{border-color:#fff}
+@keyframes qdfly{0%{left:-90px;bottom:-50px}100%{left:110%;bottom:120%}}
+@keyframes qdtrail{to{transform:rotate(-32deg) scaleX(1)}}
+@keyframes qdfade{to{opacity:0}}
+@keyframes qdflame{to{transform:scaleX(1.35)}}
+@keyframes qdpop{to{transform:scale(1)}}
+@keyframes qddraw{to{stroke-dashoffset:0}}
+@keyframes qdup{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.qf-done .sky{display:none}.qf-done .ok,.qf-done h3,.qf-done p,.qf-done button,.qf-done .ok path{animation:none;opacity:1;transform:none;stroke-dashoffset:0}}
+</style>
+<script>
+window.mmSent=function(f){var d=document.createElement("div");d.className="qf-done";d.setAttribute("role","status");d.setAttribute("aria-live","polite");
+d.innerHTML='<div class="sky" aria-hidden="true"><i class="tr"></i><i class="rk3"><svg viewBox="0 0 64 32" width="84" height="42" aria-hidden="true"><path class="fl" d="M14 16 L0 9 L5 16 L0 23 Z" fill="#D4D4D4"/><path class="fl" d="M14 16 L5 12 L8 16 L5 20 Z" fill="#fff"/><path d="M14 9 H40 Q58 9 63 16 Q58 23 40 23 H14 Z" fill="#fff"/><path d="M40 9 Q58 9 63 16 Q58 23 40 23 Z" fill="#8A8A8A"/><circle cx="31" cy="16" r="4" fill="#4A4A4A" stroke="#8A8A8A" stroke-width="1.5"/><path d="M18 9 L12 2 H22 L28 9 Z M18 23 L12 30 H22 L28 23 Z" fill="#4A4A4A"/></svg></i></div><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Poptávka byla úspěšně odeslána!</h3><p>Děkujeme, těšíme se na spolupráci. Ozveme se Vám obvykle do 24 hodin.</p><button type="button">Odeslat další poptávku</button>';
+f.hidden=true;f.parentNode.insertBefore(d,f.nextSibling);d.scrollIntoView({behavior:"smooth",block:"center"});
+d.querySelector("button").onclick=function(){d.remove();f.hidden=false;f.scrollIntoView({behavior:"smooth",block:"start"})};
+if(window.gtag)gtag("event","form_success_view")};
+</script>
 </body>
 </html>
