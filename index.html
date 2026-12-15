@@ -446,6 +446,19 @@ h2{font-size:clamp(1.6rem,5vw,2rem);line-height:1.1}
 .steps li b{font:700 1.15rem var(--display);letter-spacing:-.02em}
 .steps li span{color:var(--muted);font-size:.95rem}
 @media (min-width:1000px){.steps ol{grid-template-columns:repeat(3,1fr);column-gap:40px;border-top:0}.steps li{border-top:1px solid var(--line);border-bottom:0;padding-top:1.4rem}.steps li b{font-size:1.3rem}.hero .cta{grid-column:1;grid-row:4;justify-self:start;margin-top:2rem}}
+.pick{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;animation:pkin .2s ease both}
+.pick[hidden]{display:none}
+@keyframes pkin{from{opacity:0}}
+.pick-in{position:relative;width:min(440px,100%);background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:1.5rem 1.4rem 1.4rem;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.pick-in h3{margin:0 0 .3rem;font:700 1.5rem var(--display);letter-spacing:-.02em}
+.pick-in p{margin:0 0 1.1rem;color:var(--muted);font-size:.95rem}
+.pick-o{position:relative;display:grid;gap:.1rem;padding:1rem 3rem 1rem 1.1rem;margin-top:.6rem;border:1px solid var(--line);border-radius:10px;color:var(--fg);text-decoration:none;transition:border-color .2s,background .2s}
+.pick-o:hover,.pick-o:focus-visible{border-color:var(--fg);background:var(--bg)}
+.pick-o b{font:700 1.15rem var(--display);letter-spacing:-.015em}
+.pick-o span{color:var(--muted);font-size:.9rem}
+.pick-o i{position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);font-style:normal}
+.pick-x{position:absolute;top:.6rem;right:.6rem;width:34px;height:34px;border:0;border-radius:50%;background:var(--bg);color:var(--muted);font-size:1.2rem;cursor:pointer}
+body.pick-open .pop{display:none}
 </style>
 </head>
 <body>
@@ -689,6 +702,23 @@ document.getElementById("cc-set").onclick=function(){cc.classList.add("open")};
 document.getElementById("cc-save").onclick=function(){save(box.checked)};
 window.mmCookies=function(){show(true)};
 var c=get();if(c&&typeof c.a==="boolean"&&Date.now()-c.t<31536000000){apply(c.a)}else{show(false)}})();
+</script>
+<div class="pick" id="pick" role="dialog" aria-modal="true" aria-labelledby="pickh" hidden>
+  <div class="pick-in">
+    <button class="pick-x" type="button" aria-label="Zavřít">×</button>
+    <h3 id="pickh">Co Vás zajímá?</h3>
+    <p>Vyberte a otevře se Vám předvyplněný e‑mail.</p>
+    <a class="pick-o" href="mailto:marikmedia.cz@gmail.com?subject=Uk%C3%A1zka%20webu%20zdarma&body=Dobr%C3%BD%20den%2C%0A%0Am%C3%A1m%20z%C3%A1jem%20o%20uk%C3%A1zku%20webov%C3%BDch%20str%C3%A1nek%20zdarma.%0A%0AFirma%3A%20%0ACo%20nab%C3%ADz%C3%ADme%20%28obor%29%3A%20%0ASou%C4%8Dasn%C3%BD%20web%20%28pokud%20m%C3%A1me%29%3A%20%0ATelefon%3A%20%0A%0AD%C4%9Bkuji%0A"><b>Webové stránky</b><span>Ukázka webu pro Vaši firmu</span><i>→</i></a>
+    <a class="pick-o" href="mailto:marikmedia.cz@gmail.com?subject=Uk%C3%A1zka%20prodejn%C3%ADho%20videa%20zdarma&body=Dobr%C3%BD%20den%2C%0A%0Am%C3%A1m%20z%C3%A1jem%20o%20uk%C3%A1zku%20kr%C3%A1tk%C3%A9ho%20prodejn%C3%ADho%20videa%20zdarma.%0A%0AFirma%3A%20%0AProdukt%20nebo%20slu%C5%BEba%20do%20videa%3A%20%0AWeb%20/%20Instagram%3A%20%0ATelefon%3A%20%0A%0AD%C4%9Bkuji%0A"><b>Prodejní videa</b><span>Ukázka krátkého videa</span><i>→</i></a>
+  </div>
+</div>
+<script>
+(function(){var d=document.getElementById("pick");if(!d)return;var last;
+function open(e){e.preventDefault();last=e.currentTarget;d.hidden=false;document.body.classList.add("pick-open");d.querySelector(".pick-o").focus()}
+function close(){d.hidden=true;document.body.classList.remove("pick-open");if(last)last.focus()}
+document.querySelectorAll(".cta").forEach(function(b){b.addEventListener("click",open)});
+d.addEventListener("click",function(e){if(e.target===d||e.target.closest(".pick-x"))close();else if(e.target.closest(".pick-o"))setTimeout(close,300)});
+addEventListener("keydown",function(e){if(e.key==="Escape"&&!d.hidden)close()});})();
 </script>
 </body>
 </html>
