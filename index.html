@@ -914,7 +914,9 @@ f.reset();setSub();if(window.hcaptcha)try{hcaptcha.reset()}catch(x){}m.className
 <style>.team .person{background:none;border:0;padding:0;border-radius:0}.team .person img{width:84px;height:84px;box-shadow:none}</style>
 <script>
 (function(){var f=document.getElementById("poptavka");if(!f)return;
-function go(e){var v=e.currentTarget.getAttribute("data-sluzba");e.preventDefault();
+function go(e){var el=e.currentTarget,v=el.getAttribute("data-sluzba");e.preventDefault();
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){el.classList.remove("cta-go");void el.offsetWidth;el.classList.add("cta-go");setTimeout(function(){el.classList.remove("cta-go")},700);
+var cb=document.getElementById("cbox");setTimeout(function(){cb.classList.remove("qf-hl");void cb.offsetWidth;cb.classList.add("qf-hl");setTimeout(function(){cb.classList.remove("qf-hl")},1500)},650)}
 if(v){f.querySelectorAll(".qf-s").forEach(function(c){c.checked=c.value===v});f.querySelector(".qf-s").dispatchEvent(new Event("change"))}
 f.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
 var n=f.querySelector("input[name=name]");if(n&&matchMedia("(min-width:700px)").matches)setTimeout(function(){n.focus({preventScroll:true})},700)}
@@ -952,5 +954,26 @@ f.hidden=true;f.parentNode.insertBefore(d,f.nextSibling);d.scrollIntoView({behav
 d.querySelector("button").onclick=function(){d.remove();f.hidden=false;f.scrollIntoView({behavior:"smooth",block:"start"})};
 if(window.gtag)gtag("event","form_success_view")};
 </script>
+<style>
+/* form wide on PC + CTA animation (15.12) */
+@media (min-width:1000px){
+main>#kontakt{grid-column:1/-1;grid-row:5}main>.team{grid-row:6}#kontakt .cbox{max-width:1040px}#kontakt .cbox>a{max-width:520px}
+.qf{max-width:none;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:1.4rem;row-gap:.9rem;align-items:stretch}
+.qf>.qf-sel,.qf>.qf-req,.qf>.qf-btn,.qf>.qf-msg{grid-column:1/-1}
+.qf>label:has(textarea){grid-template-rows:auto 1fr auto}.qf>label textarea{height:100%;min-height:120px}
+.qf>.qf-ok{align-self:center}.qf>.qf-cap{align-self:center}
+.qf-done{max-width:none}
+}
+.cta-go{animation:ctago .6s cubic-bezier(.2,.9,.3,1)}
+.cta-go span{display:inline-block;animation:ctaarrow .6s cubic-bezier(.2,.9,.3,1)}
+@keyframes ctago{0%{transform:scale(1)}25%{transform:scale(.95)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes ctaarrow{0%{transform:none;opacity:1}45%{transform:translateX(14px);opacity:0}46%{transform:translateX(-10px);opacity:0}100%{transform:none;opacity:1}}
+.cbox.qf-hl{animation:qfring 1.4s ease-out}
+.cbox.qf-hl .qf>*{animation:qfin .55s cubic-bezier(.2,.9,.3,1) both}
+.cbox.qf-hl .qf>*:nth-child(5){animation-delay:.04s}.cbox.qf-hl .qf>*:nth-child(6){animation-delay:.08s}.cbox.qf-hl .qf>*:nth-child(7){animation-delay:.12s}.cbox.qf-hl .qf>*:nth-child(8){animation-delay:.16s}.cbox.qf-hl .qf>*:nth-child(9){animation-delay:.2s}.cbox.qf-hl .qf>*:nth-child(10){animation-delay:.24s}.cbox.qf-hl .qf>*:nth-child(n+11){animation-delay:.28s}
+@keyframes qfring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}35%{box-shadow:0 0 0 10px rgba(255,255,255,.22)}100%{box-shadow:0 0 0 22px rgba(255,255,255,0)}}
+@keyframes qfin{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cta-go,.cta-go span,.cbox.qf-hl,.cbox.qf-hl .qf>*{animation:none}}
+</style>
 </body>
 </html>
