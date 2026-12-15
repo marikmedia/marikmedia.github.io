@@ -20,7 +20,7 @@ footer{text-align:center;font-size:.8rem;color:#999;padding:20px}
 (async()=>{const id='1bh9W3iAP3oGwYtlbcB654aENSMQr9DLvikSvUUF3vMA';try{
 const t=await(await fetch('https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq?tqx=out:json&headers=1&_='+Date.now())).text();
 const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
-(j.table.rows||[]).forEach(r=>{const k=r.c[0]&&r.c[0].v,v=r.c[1]&&r.c[1].v;if(!k||v==null||String(v).trim()==='')return;v=String(v);
+(j.table.rows||[]).forEach(r=>{const k=r.c[0]&&r.c[0].v;let v=r.c[1]&&r.c[1].v;if(!k||v==null||String(v).trim()==='')return;v=String(v);
 document.querySelectorAll('[data-k="'+k+'"]').forEach(e=>e.textContent=v);
 if(k==='telefon')document.getElementById('tel').href='tel:'+v.replace(/[^\d+]/g,'');
 if(k==='email')document.getElementById('mail').href='mailto:'+v.trim();});
