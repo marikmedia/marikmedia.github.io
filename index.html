@@ -428,10 +428,24 @@ h2{font-size:clamp(1.6rem,5vw,2rem);line-height:1.1}
 .amount{font-size:2.6rem}.amount-sm{font-size:clamp(1.7rem,5.5vw,2.1rem)}
 .rev blockquote{font-weight:500;font-size:1.15rem;line-height:1.45;letter-spacing:-.005em}
 @media (min-width:1000px){h1,.hero h1{font-size:clamp(3.4rem,5.2vw,4.6rem);line-height:1.02;max-width:14ch}.svc-h h2{font-size:2.5rem}h2{font-size:2.2rem}.rev blockquote{font-size:1.25rem}}
-@media (min-width:1000px){main>#kontakt{grid-column:2;grid-row:4}main>.team{grid-column:1;grid-row:4;align-self:start;display:block}main>.team>h2{margin-bottom:1rem}}
+@media (min-width:1000px){main>#kontakt{grid-column:2;grid-row:5}main>.team{grid-column:1;grid-row:5;align-self:start;display:block}main>.team>h2{margin-bottom:1rem}}
 .team>h2{flex-basis:100%;margin:0 0 .2rem}
 .stars{color:var(--fg);font-size:1rem;letter-spacing:.12em;line-height:1}
 .rev{align-content:start}
+.cta{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.4rem;padding:.9rem 1.4rem;border-radius:8px;background:#fff;color:#111;font:600 1rem var(--body);letter-spacing:-.01em;text-decoration:none;transition:opacity .2s}
+.cta:hover{opacity:.88}.cta span{transition:transform .2s}.cta:hover span{transform:translateX(3px)}
+.cbox .cta.cta-inv{display:inline-flex;width:fit-content;font:600 1rem var(--body);background:#fff;color:#111;border:0;padding:.9rem 1.4rem;margin:.2rem 0 .4rem;border-radius:8px}
+.cbox .cta.cta-inv:hover{background:#fff;opacity:.88}
+.care{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.care li{padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.95rem;color:var(--muted)}
+.care li b{color:var(--fg);font-weight:600}
+.steps{grid-column:1/-1}
+.steps ol{list-style:none;padding:0;margin:0;display:grid;gap:0;counter-reset:st;border-top:1px solid var(--line)}
+.steps li{counter-increment:st;display:grid;grid-template-columns:2.6rem 1fr;row-gap:.15rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(st,decimal-leading-zero);grid-row:1/3;font:600 .85rem var(--body);color:var(--muted);padding-top:.25rem}
+.steps li b{font:700 1.15rem var(--display);letter-spacing:-.02em}
+.steps li span{color:var(--muted);font-size:.95rem}
+@media (min-width:1000px){.steps ol{grid-template-columns:repeat(3,1fr);column-gap:40px;border-top:0}.steps li{border-top:1px solid var(--line);border-bottom:0;padding-top:1.4rem}.steps li b{font-size:1.3rem}.hero .cta{grid-column:1;grid-row:4;justify-self:start;margin-top:2rem}}
 </style>
 </head>
 <body>
@@ -456,6 +470,7 @@ h2{font-size:clamp(1.6rem,5vw,2rem);line-height:1.1}
         <i class="go">→</i>
       </a>
     </div>
+    <a class="cta" href="#kontakt">Chci ukázku zdarma <span>→</span></a>
   </div>
 </header>
 
@@ -464,7 +479,7 @@ h2{font-size:clamp(1.6rem,5vw,2rem);line-height:1.1}
     <header class="svc-h">
       <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
       <div><h2>Webové stránky na míru</h2></div>
-      <span class="svc-tag">Cena podle rozsahu</span>
+      <span class="svc-tag">9 999 Kč jednorázově</span>
     </header>
   <section class="rv">
     <p class="lead">Ukázky</p>
@@ -486,10 +501,23 @@ h2{font-size:clamp(1.6rem,5vw,2rem);line-height:1.1}
 
   <section class="price rv">
     <div class="label">Cena webu</div>
-    <div class="amount amount-sm">Podle rozsahu webu</div>
-    <p class="note"><b>Platíte jen jednou</b>, bez měsíčních poplatků.</p>
+    <div class="amount">9 999 Kč <small>jednorázově</small></div>
+    <p class="note">+ doména cca 200 Kč za rok. <b>Žádný měsíční paušál.</b></p>
+    <ul class="care">
+      <li><b>Drobné změny</b> (texty, ceny, popisky, otevírací doba) si uděláte sami v jednoduché Google tabulce, kterou k webu dodáme i s návodem.</li>
+      <li><b>Větší změny</b> Vám rádi uděláme za malý jednorázový poplatek.</li>
+    </ul>
   </section>
   </div>
+
+  <section class="rv steps" id="postup">
+    <h2>Jak to probíhá</h2>
+    <ol>
+      <li><b>Ozvete se</b><span>Napíšete nám e‑mail, stačí pár vět o firmě.</span></li>
+      <li><b>Do 48 h ukázka</b><span>Pošleme Vám návrh webu zdarma a nezávazně.</span></li>
+      <li><b>Zaplatíte a spustíme</b><span>Web dáme na Vaši doménu a je hotovo.</span></li>
+    </ol>
+  </section>
 
   <div class="svc-sep" aria-hidden="true"><span>a k tomu</span></div>
 
@@ -530,6 +558,7 @@ h2{font-size:clamp(1.6rem,5vw,2rem);line-height:1.1}
       <i class="orb o1"></i><i class="orb o2"></i>
       <h3>Pojďme to probrat</h3>
       <p>Napište nám e‑mail, ozveme se:</p>
+      <a class="cta cta-inv" href="mailto:marikmedia.cz@gmail.com?subject=Chci%20uk%C3%A1zku%20webu%20zdarma">Chci ukázku zdarma <span>→</span></a>
       <a href="mailto:marikmedia.cz@gmail.com"><i>@</i><div><span>E‑mail</span>marikmedia.cz@gmail.com</div></a>
     </div>
 
