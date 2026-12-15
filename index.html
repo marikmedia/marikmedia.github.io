@@ -660,9 +660,9 @@ footer a{color:inherit;text-underline-offset:3px}
         <input type="hidden" name="subject" value="Ukázka webu zdarma">
         <input type="hidden" name="from_name" value="Poptávka z marikmedia.cz">
         <input type="checkbox" name="botcheck" class="qf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <fieldset class="qf-sel"><legend>Co Vás zajímá?</legend>
-          <label><input type="radio" name="sluzba" value="Web" checked> Web</label>
-          <label><input type="radio" name="sluzba" value="Krátká videa"> Krátká videa</label>
+        <fieldset class="qf-sel"><legend>Co Vás zajímá? <small>(můžete vybrat obě)</small></legend>
+          <input type="hidden" name="sluzba" value="Web"><label><input type="checkbox" class="qf-s" value="Web" checked> Web</label>
+          <label><input type="checkbox" class="qf-s" value="Krátká videa"> Krátká videa</label><em class="qf-e">Vyberte prosím aspoň jednu možnost (můžete obě).</em>
         </fieldset>
         <div class="qf-g">
           <label>Jméno a příjmení *<input name="name" required autocomplete="name" minlength="2" maxlength="60" pattern="[A-Za-zÀ-žА-яЁё][A-Za-zÀ-žА-яЁё .'’\-]{1,79}" placeholder="Jan Novák"><em class="qf-e">Zadejte skutečné jméno (jen písmena, 2–60 znaků).</em></label>
@@ -847,6 +847,7 @@ var b=document.getElementById("ccl");if(b)b.addEventListener("click",function(){
 .qf-sel{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem}
 .qf-sel legend{font:500 .85rem var(--body);color:rgba(255,255,255,.85);margin-bottom:.35rem;padding:0}
 .qf-sel label{display:flex;align-items:center;gap:.45rem;border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:.5rem .85rem;cursor:pointer;font-size:.95rem;color:#fff}
+.qf-sel .qf-e{flex-basis:100%}.qf-sel legend small{font-weight:400;opacity:.7}
 .qf-sel label:has(input:checked){background:#fff;color:#111;border-color:#fff}
 .qf-sel input{accent-color:#111;margin:0}
 .qf .qf-ok{display:flex;align-items:flex-start;gap:.55rem;font-size:.8rem;line-height:1.45;color:rgba(255,255,255,.75)}
@@ -869,8 +870,9 @@ var b=document.getElementById("ccl");if(b)b.addEventListener("click",function(){
 <script>
 (function(){var f=document.getElementById("poptavka");if(!f)return;var m=f.querySelector(".qf-msg"),b=f.querySelector(".qf-btn"),sub=f.querySelector("[name=subject]");
 var MAIL="marikmedia.cz@gmail.com";
-function setSub(){var v=(f.querySelector("[name=sluzba]:checked")||{}).value;sub.value=v==="Krátká videa"?"Ukázka prodejního videa zdarma":"Ukázka webu zdarma"}
-f.querySelectorAll("[name=sluzba]").forEach(function(r){r.addEventListener("change",setSub)});setSub();
+var SL=f.querySelectorAll(".qf-s"),slH=f.querySelector("[name=sluzba]");
+function setSub(){var v=[].filter.call(SL,function(c){return c.checked}).map(function(c){return c.value});slH.value=v.length===2?"Web + Krátká videa":v[0]||"";sub.value=v.length===1&&v[0]==="Krátká videa"?"Ukázka prodejního videa zdarma":"Ukázka webu zdarma";var fs=f.querySelector(".qf-sel");if(v.length&&fs.classList.contains("has-e"))fs.classList.remove("has-e")}
+SL.forEach(function(r){r.addEventListener("change",setSub)});setSub();
 function fallback(t){m.className="qf-msg err";m.innerHTML=t+' Napište nám prosím přímo na <a href="mailto:'+MAIL+'?subject='+encodeURIComponent(sub.value)+'">'+MAIL+'</a>.'}
 var V="aeiouyáéěíóúůýäöürl",T0=Date.now();
 function junk(t){var x=t.toLowerCase();
@@ -893,10 +895,11 @@ function mark(i){var ok=okField(i);i.classList.toggle("bad",!ok);var l=i.closest
 var tel=f.telefon;tel.addEventListener("input",function(){var v=tel.value,p=v.charAt(0)==="+";v=v.replace(/[^0-9 ]/g,"");tel.value=(p?"+":"")+v});
 f.querySelectorAll("[required]").forEach(function(i){i.addEventListener("blur",function(){if(i.value||i.type==="checkbox")mark(i)});i.addEventListener("input",function(){if(i.classList.contains("bad"))mark(i)});i.addEventListener("change",function(){if(i.classList.contains("bad"))mark(i)})});
 f.addEventListener("submit",function(e){e.preventDefault();setSub();var bad=null;
+var fs=f.querySelector(".qf-sel"),slOk=!!slH.value;fs.classList.toggle("has-e",!slOk);if(!slOk)bad=SL[0];
 f.querySelectorAll("[required]").forEach(function(i){if(!mark(i)&&!bad)bad=i});
 var cap=f.querySelector("[name=h-captcha-response]"),cw=f.querySelector(".qf-cap"),capOk=!!(cap&&cap.value);cw.classList.toggle("has-e",!capOk);
 if(bad||!capOk){m.className="qf-msg err";var empty=[].some.call(f.querySelectorAll("[required]"),function(i){return i.type!=="checkbox"&&!i.value.trim()});
-m.textContent=empty?"Vyplňte prosím všechna povinná pole.":bad&&bad.type==="checkbox"?"Pro odeslání prosím potvrďte souhlas se zpracováním osobních údajů.":bad?"Zkontrolujte prosím, zda jsou údaje vyplněné správně (červeně označená pole).":"Potvrďte prosím, že nejste robot.";
+m.textContent=empty?"Vyplňte prosím všechna povinná pole.":bad&&bad.classList.contains("qf-s")?"Vyberte prosím, co Vás zajímá (Web, Krátká videa nebo obojí).":bad&&bad.name==="souhlas"?"Pro odeslání prosím potvrďte souhlas se zpracováním osobních údajů.":bad?"Zkontrolujte prosím, zda jsou údaje vyplněné správně (červeně označená pole).":"Potvrďte prosím, že nejste robot.";
 if(!bad&&!window.hcaptcha){fallback("Ochranu proti robotům se nepodařilo načíst.");return}
 (bad||cw).scrollIntoView({behavior:"smooth",block:"center"});if(bad)bad.focus({preventScroll:true});return}
 if(f.botcheck.checked)return;
@@ -912,7 +915,7 @@ f.reset();setSub();if(window.hcaptcha)try{hcaptcha.reset()}catch(x){}m.className
 <script>
 (function(){var f=document.getElementById("poptavka");if(!f)return;
 function go(e){var v=e.currentTarget.getAttribute("data-sluzba");e.preventDefault();
-if(v){var r=f.querySelector('[name=sluzba][value="'+v+'"]');if(r&&!r.checked){r.checked=true;r.dispatchEvent(new Event("change"))}}
+if(v){f.querySelectorAll(".qf-s").forEach(function(c){c.checked=c.value===v});f.querySelector(".qf-s").dispatchEvent(new Event("change"))}
 f.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
 var n=f.querySelector("input[name=name]");if(n&&matchMedia("(min-width:700px)").matches)setTimeout(function(){n.focus({preventScroll:true})},700)}
 document.querySelectorAll('a[href="#poptavka"]').forEach(function(a){a.addEventListener("click",go)});})();
