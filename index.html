@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://marikmedia.cz/og-image.jpg?v=2">
 <link rel="canonical" href="https://marikmedia.cz/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Geist:wght@400;500;600&display=swap">
 <style>
 /* Layout: one narrow column, gradient band on top (from the logo), offer, contact. */
 :root{
@@ -339,7 +339,7 @@ main>section{align-self:start}
 }
 
 /* Designer pass (15.12): editorial type pairing, calmer shapes, less "template" look. */
-:root{--display:"Instrument Serif",Georgia,"Times New Roman",serif;--body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--r:10px}
+:root{--display:"Plus Jakarta Sans",system-ui,sans-serif;--body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--r:10px}
 body{font-size:16.5px;line-height:1.62;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"ss01","cv11"}
 h1,h2,.svc-h h2,.amount,.cbox h3,.cel h2{font-family:var(--display);font-weight:400;letter-spacing:-.015em}
 h1{font-size:clamp(2.5rem,9.5vw,3.4rem);line-height:1.02;margin:1.6rem 0 .4rem}
@@ -392,7 +392,7 @@ main{gap:3rem}
 .cbox a{border-radius:8px;font-family:var(--body);font-weight:500;letter-spacing:-.01em}
 .cbox a i{border-radius:6px}
 .person{border-radius:var(--r)}
-.person img{width:64px;height:64px;filter:grayscale(1)}
+.person img{width:64px;height:64px}
 .pop{border-radius:12px}
 .pop .go{border-radius:8px;font-family:var(--body);font-weight:600}
 .cc{border-radius:12px}.cc button{border-radius:8px}
@@ -418,6 +418,16 @@ h2{font-size:2.6rem}
 .rev blockquote::before{content:"„"}.rev blockquote::after{content:"“"}
 .rev figcaption{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;font-weight:500;color:var(--muted)}
 @media (min-width:1000px){.revs{margin-top:1rem}.rlist{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}.rev{align-content:space-between;padding:1.8rem 0 2rem}.rev blockquote{font-size:1.6rem}}
+/* Sans headings (15.12, user disliked serif) */
+h1,h2,.svc-h h2,.amount,.cbox h3,.cel h2{font-weight:700;letter-spacing:-.02em}
+h1 em,h2 em{font-style:normal}
+h1{font-size:clamp(2.2rem,8.5vw,3rem);line-height:1.05}
+h2{font-size:clamp(1.6rem,5vw,2rem);line-height:1.1}
+.svc-h h2{font-size:clamp(1.6rem,5vw,2.1rem);line-height:1.1}
+.cbox h3{font-size:clamp(1.6rem,5vw,2.1rem)}
+.amount{font-size:2.6rem}.amount-sm{font-size:clamp(1.7rem,5.5vw,2.1rem)}
+.rev blockquote{font-weight:500;font-size:1.15rem;line-height:1.45;letter-spacing:-.005em}
+@media (min-width:1000px){h1,.hero h1{font-size:clamp(3.4rem,5.2vw,4.6rem);line-height:1.02;max-width:14ch}.svc-h h2{font-size:2.5rem}h2{font-size:2.2rem}.rev blockquote{font-size:1.25rem}}
 </style>
 </head>
 <body>
