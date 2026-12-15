@@ -411,6 +411,13 @@ h1,.hero h1{font-size:clamp(4rem,6.2vw,5.6rem);line-height:.98;max-width:13ch;ma
 h2{font-size:2.6rem}
 .types{grid-template-columns:1fr 1fr;column-gap:28px}
 }
+.revs{grid-column:1/-1}
+.rlist{display:grid;gap:0;border-top:1px solid var(--line)}
+.rev{margin:0;padding:1.4rem 0 1.5rem;border-bottom:1px solid var(--line);display:grid;gap:.8rem}
+.rev blockquote{margin:0;font-family:var(--display);font-size:1.45rem;line-height:1.25;letter-spacing:-.01em;text-wrap:pretty}
+.rev blockquote::before{content:"„"}.rev blockquote::after{content:"“"}
+.rev figcaption{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;font-weight:500;color:var(--muted)}
+@media (min-width:1000px){.revs{margin-top:1rem}.rlist{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}.rev{align-content:space-between;padding:1.8rem 0 2rem}.rev blockquote{font-size:1.6rem}}
 </style>
 </head>
 <body>
@@ -522,6 +529,14 @@ h2{font-size:2.6rem}
     <div><strong>Filip Mařík (CEO)</strong><span>MarikMedia.cz</span></div>
   </section>
 </div>
+<section class="rv revs" id="recenze">
+  <h2>Co o nás říkají <em>klienti</em></h2>
+  <div class="rlist">
+    <figure class="rev"><blockquote>S firmou marikmedia mám skvělou zkušenost, pomohli mi vytvořit nadčasové webové stránky a videa pro propagaci, díky nim moje malá firmička dosáhla na vyšší metu. Děkuji.</blockquote><figcaption>Jan Stránský</figcaption></figure>
+    <figure class="rev"><blockquote>Skvělý přístup, vše profesionální, příjemná domluva.</blockquote><figcaption>Adéla Slováčková</figcaption></figure>
+    <figure class="rev"><blockquote>Rychlá a příjemná komunikace, spolehlivá služba, web jsme zaplatili jednou a funguje skvěle dodnes. Děkuji za skvělou službu firmy marikmedia.cz</blockquote><figcaption>Petr Tomek</figcaption></figure>
+  </div>
+</section>
 </main>
 
 <footer><div class="wrap">© 2026 Marik Media · Filip Mařík · <button class="ccl" type="button" onclick="mmCookies()">Nastavení cookies</button></div></footer>
