@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://cdn.jsdelivr.net https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://*.google.cz; media-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://cdn.jsdelivr.net https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://*.google.cz; media-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com mailto:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0b0b0b">
@@ -656,7 +656,28 @@ footer a{color:inherit;text-underline-offset:3px}
     <div class="cbox" id="cbox">
       <i class="orb o1"></i><i class="orb o2"></i>
       <h3>Pojďme to probrat</h3>
-      <p>Napište nám e‑mail, ozveme se:</p>
+      <p>Vyplňte krátkou poptávku, ozveme se obvykle do 24 hodin:</p>
+      <form class="qf" id="poptavka" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="W3F_KEY">
+        <input type="hidden" name="subject" value="Ukázka webu zdarma">
+        <input type="hidden" name="from_name" value="Poptávka z marikmedia.cz">
+        <input type="checkbox" name="botcheck" class="qf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <fieldset class="qf-sel"><legend>Co Vás zajímá?</legend>
+          <label><input type="radio" name="sluzba" value="Web" checked> Web</label>
+          <label><input type="radio" name="sluzba" value="Krátká videa"> Krátká videa</label>
+        </fieldset>
+        <div class="qf-g">
+          <label>Jméno<input name="name" required autocomplete="name" maxlength="100"></label>
+          <label>E‑mail<input name="email" type="email" required autocomplete="email" maxlength="150"></label>
+          <label>Firma / obor<input name="firma" autocomplete="organization" maxlength="150"></label>
+          <label>Telefon <small>(nepovinné)</small><input name="telefon" type="tel" autocomplete="tel" maxlength="30"></label>
+        </div>
+        <label>Zpráva <small>(nepovinné: současný web, produkt…)</small><textarea name="zprava" rows="3" maxlength="2000"></textarea></label>
+        <label class="qf-ok"><input type="checkbox" name="souhlas" value="Ano" required> <span>Souhlasím se zpracováním uvedených údajů za účelem vyřízení poptávky podle <a href="/soukromi/">Zásad ochrany osobních údajů</a>.</span></label>
+        <button class="cta-inv qf-btn" type="submit">Odeslat poptávku <span>→</span></button>
+        <p class="qf-msg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="qf-or">Nebo nám rovnou napište e‑mail:</p>
       <a class="cta cta-inv" href="mailto:marikmedia.cz@gmail.com?subject=Chci%20uk%C3%A1zku%20webu%20zdarma&body=Dobr%C3%BD%20den%2C%0A%0A%0A%0A(Odesl%C3%A1n%C3%ADm%20souhlas%C3%ADm%20se%20zpracov%C3%A1n%C3%ADm%20uveden%C3%BDch%20kontaktn%C3%ADch%20%C3%BAdaj%C5%AF%20za%20%C3%BA%C4%8Delem%20vy%C5%99%C3%ADzen%C3%AD%20popt%C3%A1vky%20podle%20z%C3%A1sad%20na%20marikmedia.cz/soukromi)%0A">Chci ukázku zdarma <span>→</span></a>
       <a href="mailto:marikmedia.cz@gmail.com"><i>@</i><div><span>E‑mail</span>marikmedia.cz@gmail.com</div></a>
       <p class="gdpr">Odesláním e‑mailu souhlasíte se zpracováním Vašich kontaktních údajů za účelem vyřízení poptávky. Více v <a href="/soukromi/">Zásadách ochrany osobních údajů</a>.</p>
@@ -706,7 +727,7 @@ function burst(el){var r=(el&&el.nodeType?el:cb).getBoundingClientRect(),x=r.lef
 var g=document.createElement("i");g.className="ring";g.style.left=x+"px";g.style.top=y+"px";document.body.appendChild(g);setTimeout(function(){g.remove()},1000);
 for(var i=0;i<26;i++){var d=document.createElement("i"),a=Math.random()*6.283,dist=120+Math.random()*260,sz=6+Math.random()*10;d.className="spark";d.style.left=x+"px";d.style.top=y+"px";d.style.width=d.style.height=sz+"px";d.style.background=cols[i%5];d.style.setProperty("--dx",Math.cos(a)*dist+"px");d.style.setProperty("--dy",Math.sin(a)*dist+"px");document.body.appendChild(d);(function(e){setTimeout(function(){e.remove()},1100)})(d)}}
 if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;if(want){want=false;play(true);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setTimeout(burst,450);setTimeout(riseForm,1250)}else if(!cb.dataset.p){play(false)}cb.dataset.p=1})},{threshold:.5}).observe(cb)}
-function riseForm(){var lf=document.getElementById("poptavka");if(!lf)return;lf.classList.remove("wait","rise");void lf.offsetWidth;lf.classList.add("rise","in","glow");lf.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){lf.classList.remove("glow")},2600);var i=lf.querySelector("input[name=jmeno]");if(i&&matchMedia("(min-width:700px)").matches)setTimeout(function(){i.focus({preventScroll:true})},1100)}
+function riseForm(){var lf=document.getElementById("poptavka");if(!lf)return;lf.classList.remove("wait","rise");void lf.offsetWidth;lf.classList.add("rise","in","glow");lf.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){lf.classList.remove("glow")},2600);var i=lf.querySelector("input[name=name]");if(i&&matchMedia("(min-width:700px)").matches)setTimeout(function(){i.focus({preventScroll:true})},1100)}
 function go(ev){if(ev.target.closest("a,.x"))return;var lf=document.getElementById("poptavka");if(lf&&!lf.classList.contains("sent"))lf.classList.add("wait");want=true;pop.classList.add("fly");setTimeout(function(){pop.classList.remove("fly")},700);kon.scrollIntoView({behavior:"smooth",block:"center"})}
 pop.addEventListener("click",go);window.mmBurst=burst;
 document.getElementById("popx").onclick=function(){closed=true;try{sessionStorage.setItem("popx","1")}catch(e){}upd()};})();
@@ -816,6 +837,47 @@ if(!("IntersectionObserver" in window)){vs.forEach(on);return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!save||!v.dataset.auto)on(v);}else if(!v.paused&&v.dataset.auto){v.pause()}})},{rootMargin:"200px 0px"});
 vs.forEach(function(v){io.observe(v)});})();
 var b=document.getElementById("ccl");if(b)b.addEventListener("click",function(){window.mmCookies&&window.mmCookies()});
+</script>
+<style>
+.qf{display:grid;gap:.75rem;margin:.6rem 0 .4rem;max-width:640px}
+.qf label{display:grid;gap:.3rem;font:500 .85rem var(--body);color:rgba(255,255,255,.85)}
+.qf small{font-weight:400;opacity:.7}
+.qf input:not([type=radio]):not([type=checkbox]),.qf textarea{font:400 1rem var(--body);color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:.7rem .8rem;width:100%;box-sizing:border-box}
+.qf input:focus,.qf textarea:focus{outline:2px solid #fff;outline-offset:1px}
+.qf textarea{resize:vertical;min-height:84px}
+.qf-g{display:grid;gap:.75rem}@media (min-width:700px){.qf-g{grid-template-columns:1fr 1fr}}
+.qf-sel{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.qf-sel legend{font:500 .85rem var(--body);color:rgba(255,255,255,.85);margin-bottom:.35rem;padding:0}
+.qf-sel label{display:flex;align-items:center;gap:.45rem;border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:.5rem .85rem;cursor:pointer;font-size:.95rem;color:#fff}
+.qf-sel label:has(input:checked){background:#fff;color:#111;border-color:#fff}
+.qf-sel input{accent-color:#111;margin:0}
+.qf .qf-ok{display:flex;align-items:flex-start;gap:.55rem;font-size:.8rem;line-height:1.45;color:rgba(255,255,255,.75)}
+.qf-ok input{margin-top:.15rem;accent-color:#fff;flex:none;width:16px;height:16px}
+.cbox .qf a{display:inline;background:none!important;border:0!important;padding:0;font:inherit;color:inherit;text-decoration:underline;transform:none!important}
+.qf-hp{position:absolute!important;left:-9999px;opacity:0;height:0;width:0}
+.cbox .qf-btn{cursor:pointer;margin:.2rem 0 0;justify-self:start;display:inline-flex;align-items:center;gap:.6rem;font:600 1rem var(--body);background:#fff;color:#111;border:0;padding:.9rem 1.4rem;border-radius:8px}.cbox .qf-btn:hover{opacity:.88}
+.cbox .qf-ok span{text-transform:none;letter-spacing:normal;font:400 .8rem/1.45 var(--body);color:rgba(255,255,255,.75);opacity:1}
+.qf-btn[disabled]{opacity:.6;cursor:wait}
+.qf-msg{margin:0;font-size:.95rem;min-height:1px}.qf-msg.err{color:#ffb4b4}.qf-msg.ok{color:#fff;font-weight:600}
+.qf .bad{border-color:#ff8a8a!important}
+.cbox .qf-or{margin-top:.8rem;opacity:.8;font-size:.9rem}
+</style>
+<script>
+(function(){var f=document.getElementById("poptavka");if(!f)return;var m=f.querySelector(".qf-msg"),b=f.querySelector(".qf-btn"),sub=f.querySelector("[name=subject]");
+var MAIL="marikmedia.cz@gmail.com";
+function setSub(){var v=(f.querySelector("[name=sluzba]:checked")||{}).value;sub.value=v==="Krátká videa"?"Ukázka prodejního videa zdarma":"Ukázka webu zdarma"}
+f.querySelectorAll("[name=sluzba]").forEach(function(r){r.addEventListener("change",setSub)});setSub();
+function fallback(t){m.className="qf-msg err";m.innerHTML=t+' Napište nám prosím přímo na <a href="mailto:'+MAIL+'?subject='+encodeURIComponent(sub.value)+'">'+MAIL+'</a>.'}
+f.addEventListener("submit",function(e){e.preventDefault();setSub();var bad=null;
+f.querySelectorAll("[required]").forEach(function(i){var ok=i.type==="checkbox"?i.checked:i.value.trim()&&(i.type!=="email"||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim()));i.classList.toggle("bad",!ok);if(!ok&&!bad)bad=i});
+if(bad){m.className="qf-msg err";m.textContent=bad.type==="checkbox"?"Pro odeslání prosím potvrďte souhlas se zpracováním údajů.":"Vyplňte prosím jméno a platný e‑mail.";bad.focus();return}
+if(f.botcheck.checked)return;
+b.disabled=true;m.className="qf-msg";m.textContent="Odesílám…";
+var d=new FormData(f);d.set("replyto",f.email.value.trim());
+var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},15000);
+fetch(f.action,{method:"POST",body:d,headers:{Accept:"application/json"},signal:ctl&&ctl.signal}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||j.success===false)throw 0})}).then(function(){
+f.reset();setSub();m.className="qf-msg ok";m.textContent="Děkujeme! Poptávka dorazila, ozveme se Vám obvykle do 24 hodin.";if(window.gtag)gtag("event","generate_lead",{form:"poptavka"})})
+.catch(function(){fallback("Poptávku se teď nepodařilo odeslat.")}).then(function(){clearTimeout(tm);b.disabled=false})});})();
 </script>
 </body>
 </html>
