@@ -418,15 +418,22 @@ h1,.hero h1{font-size:clamp(4rem,6.2vw,5.6rem);line-height:.98;max-width:13ch;ma
 h2{font-size:2.6rem}
 .types{grid-template-columns:1fr 1fr;column-gap:28px}
 }
-.revs{grid-column:1/-1}
-.rlist{display:grid;gap:0;border-top:1px solid var(--line)}
-.rev{margin:0;padding:1.4rem 0 1.5rem;border-bottom:1px solid var(--line);display:grid;gap:.8rem}
+.revs{grid-column:1/-1;min-width:0;max-width:100%}
+.rlist{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overscroll-behavior-x:contain}
+.rlist::-webkit-scrollbar{display:none}
+.rev{margin:0;padding:1.4rem 0 1.5rem;display:grid;gap:.8rem;align-content:start;flex:0 0 100%;scroll-snap-align:start}
+.rnav{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem}
+.rnav button.rarr{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:1.1rem;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.rnav button.rarr:hover{background:var(--fg);color:var(--bg)}
+.rdots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rdots button{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer;transition:width .25s,background .25s}
+.rdots button[aria-current="true"]{width:22px;border-radius:4px;background:var(--fg)}
 .rev blockquote{margin:0;font-family:var(--display);font-size:1.45rem;line-height:1.25;letter-spacing:-.01em;text-wrap:pretty}
 .rev blockquote::before{content:"„"}.rev blockquote::after{content:"“"}
 .rev figcaption{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;font-weight:500;color:var(--muted)}
 .no-eshop{margin:1rem 0 0;font-size:.95rem;font-weight:600}
 .rev figcaption .obor{display:block;margin-top:.3rem;font-size:.85rem;text-transform:none;letter-spacing:0;font-weight:400}
-@media (min-width:1000px){.revs{margin-top:1rem}.rlist{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}.rev{align-content:space-between;padding:1.8rem 0 2rem}.rev blockquote{font-size:1.6rem}}
+@media (min-width:1000px){.revs{margin-top:1rem}.rlist{gap:40px}.rev{flex-basis:calc((100% - 80px)/3);padding:1.8rem 0 2rem}.rev blockquote{font-size:1.6rem}}
 /* Sans headings (15.12, user disliked serif) */
 h1,h2,.svc-h h2,.amount,.cbox h3,.cel h2{font-weight:700;letter-spacing:-.02em}
 h1 em,h2 em{font-style:normal}
@@ -440,7 +447,7 @@ h2{font-size:clamp(1.6rem,5vw,2rem);line-height:1.1}
 @media (min-width:1000px){main>#kontakt{grid-column:2;grid-row:5}main>.team{grid-column:1;grid-row:5;align-self:start;display:block}main>.team>h2{margin-bottom:1rem}}
 .team>h2{flex-basis:100%;margin:0 0 .2rem}
 .stars{color:var(--fg);font-size:1rem;letter-spacing:.12em;line-height:1}
-.rev{align-content:start}
+
 .cta{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.4rem;padding:.9rem 1.4rem;border-radius:8px;background:#fff;color:#111;font:600 1rem var(--body);letter-spacing:-.01em;text-decoration:none;transition:opacity .2s}
 .cta:hover{opacity:.88}.cta span{transition:transform .2s}.cta:hover span{transform:translateX(3px)}
 .cbox .cta.cta-inv{display:inline-flex;width:fit-content;font:600 1rem var(--body);background:#fff;color:#111;border:0;padding:.9rem 1.4rem;margin:.2rem 0 .4rem;border-radius:8px}
@@ -705,6 +712,7 @@ footer a{color:inherit;text-underline-offset:3px}
     <figure class="rev"><span class="stars" role="img" aria-label="Hodnocení 5 z 5">★★★★★</span><blockquote>Spokojenost, rychlá služba, videa se chytly na soc. sítích. Děkuji</blockquote><figcaption>Adam<span class="obor">Mýdlárna</span></figcaption></figure>
     <figure class="rev"><span class="stars" role="img" aria-label="Hodnocení 5 z 5">★★★★★</span><blockquote>S webem jsem velmi spokojená, klientky se teď objednávají přes něj, ne přes WhatsApp. Skvělá domluva. Děkuji firmě Marik Media</blockquote><figcaption>Markéta<span class="obor">Nehtové studio</span></figcaption></figure>
   </div>
+  <div class="rnav"><button type="button" class="rarr" id="rprev" aria-label="Předchozí recenze">←</button><div class="rdots" id="rdots"></div><button type="button" class="rarr" id="rnext" aria-label="Další recenze">→</button></div>
 </section>
 </main>
 
@@ -985,5 +993,21 @@ main>#kontakt{grid-column:1/-1;grid-row:5}main>.team{grid-row:6}#kontakt .cbox{m
 @media (prefers-reduced-motion:reduce){.cta-go,.cta-go span,.cbox.qf-hl,.cbox.qf-hl .qf>*{animation:none}}
 </style>
 <style>.app .pick2{margin:.7rem 0 0;padding:0;list-style:none;display:grid;gap:.5rem}.app .pick2 li{font-size:.95rem!important;line-height:1.45;border:0!important;padding:0 0 0 1rem!important;position:relative;display:block!important}.app .pick2 li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.6}.app .pick2 li+li{margin-top:.55rem!important}.app .pick2 li b{display:inline!important;font:600 .95rem/1.45 var(--body)!important;letter-spacing:0!important;margin:0!important}</style>
+<script>
+(function(){var L=document.querySelector('#recenze .rlist');if(!L)return;var C=[].slice.call(L.children),D=document.getElementById('rdots'),t=null,idle=0;
+function per(){return Math.max(1,Math.round(L.clientWidth/C[0].getBoundingClientRect().width))}
+function max(){return Math.max(0,C.length-per())}
+function cur(){var x=L.scrollLeft,b=0,m=1e9;C.forEach(function(c,i){var d=Math.abs(c.offsetLeft-L.offsetLeft-x);if(d<m){m=d;b=i}});return Math.min(b,max())}
+function go(i){var n=max();if(i>n)i=0;if(i<0)i=n;L.scrollTo({left:C[i].offsetLeft-L.offsetLeft,behavior:'smooth'})}
+function dots(){var n=max()+1;if(D.children.length!==n){D.innerHTML='';for(var i=0;i<n;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Recenze '+(i+1));(function(k){b.onclick=function(){hold();go(k)}})(i);D.appendChild(b)}}var c=cur();[].forEach.call(D.children,function(b,i){b.setAttribute('aria-current',i===c?'true':'false')})}
+function hold(){idle=Date.now()+9000}
+function tick(){if(document.hidden||Date.now()<idle||L.matches(':hover'))return;go(cur()+1)}
+document.getElementById('rprev').onclick=function(){hold();go(cur()-1)};
+document.getElementById('rnext').onclick=function(){hold();go(cur()+1)};
+['pointerdown','touchstart','wheel','focusin'].forEach(function(e){L.addEventListener(e,hold,{passive:true})});
+var r;L.addEventListener('scroll',function(){cancelAnimationFrame(r);r=requestAnimationFrame(dots)},{passive:true});
+addEventListener('resize',dots);dots();t=setInterval(tick,5000);
+})();
+</script>
 </body>
 </html>
