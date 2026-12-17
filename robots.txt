@@ -3,6 +3,7 @@ Allow: /
 Disallow: /ukazka-web/
 Disallow: /ukazka-web-2/
 Disallow: /ukazka-web-3/
+Disallow: /ukazka-holzberg/
 Disallow: /videa/
 
 Sitemap: https://marikmedia.cz/sitemap.xml
