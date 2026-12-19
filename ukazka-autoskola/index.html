@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Autoškola Na Zelenou · Praha 4 – ukázkový web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--asf:#1c1e20;--asf2:#26292c;--line:#f2f0e8;--dim:#8d9196;--go:#22c27a;--amb:#ffb21a;--stop:#ef3b2d;--sign:#1659b8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--asf);color:var(--line);font-family:Overpass,system-ui,sans-serif;font-size:17px;line-height:1.5;overflow-x:hidden;
+ background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.2px),radial-gradient(rgba(0,0,0,.25) 1px,transparent 1.2px);background-size:5px 5px,7px 7px;background-position:0 0,2px 3px}
+a{color:inherit}
+.mono{font-family:"Overpass Mono",monospace}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:22px;padding:14px clamp(16px,4vw,48px);background:linear-gradient(var(--asf) 70%,transparent)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.02em;font-size:20px;text-decoration:none;white-space:nowrap}
+.brand .tl{display:grid;gap:3px;background:#0c0d0e;padding:4px 3px;border-radius:6px}
+.brand .tl i{width:8px;height:8px;border-radius:50%;background:#333}
+.brand .tl i:nth-child(3){background:var(--go);box-shadow:0 0 10px var(--go)}
+nav.menu{display:flex;gap:4px;margin-left:auto}
+nav.menu a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:4px;position:relative;color:#cfd2d6}
+nav.menu a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 16px);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+nav.menu a.on,nav.menu a:hover{color:#fff}
+nav.menu a.on::after{transform:scaleX(1)}
+.pill{background:var(--go);color:#062414;text-decoration:none;font-weight:800;padding:10px 18px;border-radius:999px;font-size:15px;white-space:nowrap;transition:transform .2s}
+.pill:hover{transform:translateY(-2px)}
+.burger{display:none;margin-left:auto;background:none;border:2px solid #444;color:#fff;border-radius:6px;padding:6px 10px;font:inherit;font-weight:800}
+@media(max-width:860px){nav.menu{display:none;position:fixed;top:64px;left:12px;right:12px;flex-direction:column;background:#111;padding:10px;border-radius:10px;border:1px solid #333}nav.menu.open{display:flex}.burger{display:block}.top .pill{display:none}}
+
+/* views */
+.view{display:none;min-height:100vh;padding:96px clamp(16px,5vw,64px) 80px}
+.view.on{display:block;animation:enter .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{clip-path:inset(0 0 0 100%);transform:translateX(40px)}to{clip-path:inset(0 0 0 0);transform:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,72px);align-items:center;min-height:calc(100vh - 176px)}
+.light{background:#0b0c0d;border-radius:28px;padding:16px 14px;display:grid;gap:14px;box-shadow:inset 0 0 0 3px #2c2f33,0 30px 60px -20px #000;position:relative}
+.light::before{content:"";position:absolute;left:50%;bottom:-120px;width:14px;height:120px;background:#2c2f33;transform:translateX(-50%);z-index:-1}
+.light i{width:clamp(64px,9vw,104px);aspect-ratio:1;border-radius:50%;background:#1a1b1d;box-shadow:inset 0 -6px 12px rgba(0,0,0,.6);transition:background .25s,box-shadow .25s}
+.light.r i:nth-child(1){background:var(--stop);box-shadow:0 0 40px var(--stop)}
+.light.a i:nth-child(1){background:var(--stop);box-shadow:0 0 40px var(--stop)}
+.light.a i:nth-child(2){background:var(--amb);box-shadow:0 0 40px var(--amb)}
+.light.g i:nth-child(3){background:var(--go);box-shadow:0 0 50px var(--go),0 0 120px rgba(34,194,122,.35)}
+.hero h1{font-weight:900;font-size:clamp(52px,10vw,148px);line-height:.86;letter-spacing:-.045em}
+.hero h1 span{display:block;transform:translateY(110%);opacity:0;transition:transform .8s cubic-bezier(.2,.9,.2,1),opacity .4s}
+.hero h1 span:nth-child(2){transition-delay:.12s;color:var(--go)}
+.ready .hero h1 span{transform:none;opacity:1}
+.hero .sub{max-width:520px;margin-top:22px;color:#c6c9cd;font-size:clamp(17px,1.6vw,20px);opacity:0;transition:opacity .6s .4s}
+.ready .hero .sub{opacity:1}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;opacity:0;transition:opacity .6s .55s}
+.ready .hero .row{opacity:1}
+.ghost{border:2px solid #4a4e53;color:#fff;text-decoration:none;font-weight:800;padding:10px 18px;border-radius:999px;font-size:15px}
+.ghost:hover{border-color:#fff}
+
+/* road strip */
+.road{position:relative;height:120px;margin:0 calc(-1*clamp(16px,5vw,64px));background:#151719;overflow:hidden;border-block:4px solid #e9e6dc}
+.road .dash{position:absolute;top:50%;left:0;width:200%;height:6px;margin-top:-3px;background:repeating-linear-gradient(90deg,var(--line) 0 60px,transparent 60px 110px);animation:drive 1.6s linear infinite}
+@keyframes drive{to{transform:translateX(-110px)}}
+.road .facts{position:relative;display:flex;justify-content:space-around;height:100%;align-items:center;gap:12px;padding:0 16px}
+.road .facts div{background:#151719;padding:4px 14px;text-align:center}
+.road b{display:block;font-weight:900;font-size:clamp(24px,3.4vw,40px);line-height:1}
+.road small{color:var(--dim);font-size:13px}
+
+/* blocks */
+h2.big{font-weight:900;font-size:clamp(40px,6.5vw,88px);letter-spacing:-.04em;line-height:.92;max-width:14ch}
+.kick{font-family:"Overpass Mono",monospace;font-size:13px;color:var(--go);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;display:block}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;margin-top:72px;align-items:start}
+@media(max-width:860px){.two,.hero{grid-template-columns:1fr}.hero{min-height:0;padding-top:30px}.light{grid-auto-flow:column;width:max-content;border-radius:22px}.light::before{display:none}.light i{width:58px}}
+.why{list-style:none;border-top:1px solid #3a3d41}
+.why li{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid #3a3d41}
+.why svg{width:40px;height:40px}
+.why b{display:block;font-size:19px}
+.why span{color:#b4b8bc}
+
+/* courses as signs */
+.signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;margin-top:42px}
+.sg{background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0}
+.sg .plate{aspect-ratio:1.15;justify-items:start;display:grid;place-items:center;position:relative;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.sg:hover .plate{transform:rotate(-4deg) scale(1.03)}
+.sg.on .plate{transform:scale(1.06)}
+.sg .plate svg{width:min(78%,170px);height:min(78%,170px)}
+.sg .t{display:block;font-weight:800;font-size:19px;margin-top:10px}
+.sg .p{display:block;white-space:nowrap;color:var(--dim);font-family:"Overpass Mono",monospace;font-size:14px}
+.sg.on .t{color:var(--go)}
+.calc{margin-top:46px;background:#f2f0e8;color:#141516;border-radius:14px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:1.3fr 1fr;gap:30px}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+.calc h3{font-weight:900;font-size:28px;letter-spacing:-.02em}
+.calc p{color:#4d5156;margin:.3em 0 1em}
+.calc label{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #d6d3c9;cursor:pointer;font-weight:600}
+.calc input[type=checkbox]{width:20px;height:20px;accent-color:#141516}
+.calc input[type=range]{width:100%;accent-color:#141516}
+.calc .tot{background:#141516;color:#f2f0e8;border-radius:10px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.calc .tot b{font-weight:900;font-size:clamp(40px,5vw,60px);letter-spacing:-.03em;line-height:1}
+.calc .tot small{color:#9a9ea3}
+.calc .tot a{margin-top:18px;text-align:center}
+
+/* path view */
+.route{position:relative;margin-top:30px}
+.route svg.rd{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.stop{position:relative;z-index:1;width:min(420px,78%);padding:26px 0;min-height:250px;display:flex;flex-direction:column;justify-content:center}
+.stop:nth-child(odd){margin-left:auto;text-align:right}
+.stop .km{font-family:"Overpass Mono",monospace;color:var(--amb);font-size:14px}
+.stop h3{font-weight:900;font-size:clamp(26px,3vw,38px);letter-spacing:-.02em;line-height:1.05;margin:4px 0}
+.stop p{color:#b9bdc1}
+.stop{opacity:.25;transition:opacity .5s}
+.stop.seen{opacity:1}
+#car{position:absolute;z-index:2;width:44px;height:80px;left:0;top:0;transform-origin:50% 50%;pointer-events:none;filter:drop-shadow(0 10px 10px rgba(0,0,0,.6))}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;margin-top:40px}
+@media(max-width:860px){.quiz{grid-template-columns:1fr}}
+.q{border-top:4px solid var(--line);padding-top:18px}
+.q .n{font-family:"Overpass Mono",monospace;color:var(--dim);font-size:14px}
+.q h3{font-weight:800;font-size:clamp(22px,2.4vw,30px);line-height:1.15;margin:6px 0 18px}
+.ans{display:grid;gap:10px}
+.ans button{font:inherit;font-weight:600;text-align:left;background:var(--asf2);color:#fff;border:2px solid #3a3d41;border-radius:8px;padding:14px 16px;cursor:pointer;transition:border-color .2s,background .2s}
+.ans button:hover{border-color:#8d9196}
+.ans button.ok{background:#0f3b27;border-color:var(--go)}
+.ans button.bad{background:#3d1512;border-color:var(--stop)}
+.ans button:disabled{cursor:default}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;min-height:46px}
+.gauge{background:#0f1011;border-radius:16px;padding:22px;text-align:center;align-self:start}
+.gauge svg{width:100%;max-width:300px}
+.gauge b{display:block;font-weight:900;font-size:44px;line-height:1}
+.gauge small{color:var(--dim)}
+#needle{transform-origin:150px 150px;transition:transform 1.1s cubic-bezier(.3,1.5,.5,1)}
+
+/* contact */
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+.ct dl{display:grid;grid-template-columns:120px 1fr;gap:14px 18px;border-top:1px solid #3a3d41;padding-top:20px}
+.ct dt{color:var(--dim);font-family:"Overpass Mono",monospace;font-size:14px}
+.ct dd{font-weight:600}
+form.f{display:grid;gap:12px}
+form.f input,form.f select,form.f textarea{width:100%;font:inherit;background:#f2f0e8;color:#141516;border:0;border-radius:8px;padding:14px 16px}
+form.f button{justify-self:start;border:0;cursor:pointer;font:inherit}
+.map{margin-top:28px;height:220px;border-radius:12px;background:#151719;position:relative;overflow:hidden}
+.map svg{width:100%;height:100%}
+
+footer{padding:34px clamp(16px,5vw,64px) 80px;color:var(--dim);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #33363a}
+.toast{position:fixed;left:50%;bottom:70px;transform:translate(-50%,30px);opacity:0;background:#f2f0e8;color:#141516;padding:14px 20px;border-radius:10px;font-weight:600;z-index:90;transition:.35s;max-width:90vw;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mm{position:fixed;left:12px;bottom:12px;z-index:99;background:rgba(17,17,17,.92);color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:8px 12px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.25)}
+@media(max-width:699px){.route .stop{width:auto;margin-left:0;padding-left:74px;text-align:left;min-height:190px}.signs{grid-template-columns:1fr 1fr;gap:14px}.sg .t{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 span,.hero .sub,.hero .row{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#uvod" data-go="uvod"><span class="tl"><i></i><i></i><i></i></span>Na Zelenou</a>
+  <nav class="menu" id="menu">
+    <a href="#uvod" data-go="uvod">Úvod</a>
+    <a href="#kurzy" data-go="kurzy">Kurzy a ceny</a>
+    <a href="#cesta" data-go="cesta">Cesta k řidičáku</a>
+    <a href="#testy" data-go="testy">Testy nanečisto</a>
+    <a href="#kontakt" data-go="kontakt">Kontakt</a>
+  </nav>
+  <a class="pill" href="#kontakt" data-go="kontakt">Přihlásit se</a>
+  <button class="burger" id="burger" aria-label="Menu">MENU</button>
+</header>
+
+<!-- ÚVOD -->
+<section class="view" id="v-uvod">
+  <div class="hero">
+    <div class="light" id="light" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div>
+      <h1><span>Za volant</span><span>na zelenou.</span></h1>
+      <p class="sub">Autoškola v Praze 4, kde se řídit učíte v klidu, v reálném provozu a s instruktorem, který na Vás nekřičí. Zkoušku u nás 87 % žáků dá napoprvé.</p>
+      <div class="row"><a class="pill" href="#kurzy" data-go="kurzy">Vybrat kurz</a><a class="ghost" href="#testy" data-go="testy">Zkusit testy nanečisto</a></div>
+    </div>
+  </div>
+  <div class="road">
+    <div class="dash"></div>
+    <div class="facts">
+      <div><b class="num" data-count="87">0</b><small>% zkoušek napoprvé</small></div>
+      <div><b class="num" data-count="1240">0</b><small>vyškolených řidičů</small></div>
+      <div><b class="num" data-count="7">0</b><small>dní v týdnu jízdy</small></div>
+    </div>
+  </div>
+  <div class="two">
+    <div>
+      <span class="kick">Proč k nám</span>
+      <h2 class="big">Řídit se naučíte tam, kde budete jezdit.</h2>
+    </div>
+    <ul class="why">
+      <li><svg viewBox="0 0 40 40" fill="none" stroke="#22c27a" stroke-width="2.4"><circle cx="20" cy="20" r="16"/><path d="M20 10v10l7 4"/></svg><div><b>Jízdy i večer a o víkendu</b><span>Termíny si rezervujete sami v aplikaci, i v 6 ráno nebo v neděli.</span></div></li>
+      <li><svg viewBox="0 0 40 40" fill="none" stroke="#22c27a" stroke-width="2.4"><path d="M6 26h28l-3-9H9z"/><circle cx="12" cy="29" r="3"/><circle cx="28" cy="29" r="3"/></svg><div><b>Škoda Scala i automat</b><span>Učíte se na nových autech. Automat Toyota Yaris pro kurz s omezením.</span></div></li>
+      <li><svg viewBox="0 0 40 40" fill="none" stroke="#22c27a" stroke-width="2.4"><path d="M8 32V8h24v24zM14 16h12M14 22h8"/></svg><div><b>Teorie online</b><span>E-learning se stejnými otázkami jako u zkoušky. Ve škole jen to podstatné.</span></div></li>
+      <li><svg viewBox="0 0 40 40" fill="none" stroke="#22c27a" stroke-width="2.4"><path d="M10 21l7 7 13-15"/></svg><div><b>Platba na splátky</b><span>Kurz můžete zaplatit ve třech částech bez navýšení.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- KURZY -->
+<section class="view" id="v-kurzy">
+  <span class="kick">Kurzy a ceny</span>
+  <h2 class="big">Vyberte si svou značku.</h2>
+  <div class="signs" id="signs">
+    <button class="sg on" data-k="b" data-price="18900" data-name="Skupina B" data-d="28 jízd po 45 min, teorie online i v učebně, zkouška v ceně.">
+      <span class="plate"><svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="10" fill="#1659b8" stroke="#fff" stroke-width="4"/><text x="50" y="70" text-anchor="middle" font-family="Overpass" font-weight="900" font-size="58" fill="#fff">B</text></svg></span>
+      <span class="t">Řidičák skupiny B</span><span class="p">18 900 Kč</span>
+    </button>
+    <button class="sg" data-k="auto" data-price="20900" data-name="Skupina B, automat" data-d="Výcvik na automatu Toyota Yaris. V řidičáku bude kód 78.">
+      <span class="plate"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#ef3b2d" stroke-width="9"/><text x="50" y="62" text-anchor="middle" font-family="Overpass" font-weight="900" font-size="34" fill="#141516">AT</text></svg></span>
+      <span class="t">Automat</span><span class="p">20 900 Kč</span>
+    </button>
+    <button class="sg" data-k="kond" data-price="890" data-name="Kondiční jízda" data-d="Pro řidiče, kteří řidičák mají, ale dlouho neřídili. Cena za 1 jízdu (60 min)." data-unit="1">
+      <span class="plate"><svg viewBox="0 0 100 100"><path d="M50 8 94 86H6z" fill="#fff" stroke="#ef3b2d" stroke-width="8" stroke-linejoin="round"/><path d="M50 38v24" stroke="#141516" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="74" r="5" fill="#141516"/></svg></span>
+      <span class="t">Kondiční jízdy</span><span class="p">890 Kč / 60 min</span>
+    </button>
+    <button class="sg" data-k="vrac" data-price="6900" data-name="Vrácení řidičáku" data-d="Přezkoušení po zákazu řízení: příprava na test, jízdy a zkouška.">
+      <span class="plate"><svg viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" rx="6" transform="rotate(45 50 50)" fill="#ffcc00" stroke="#fff" stroke-width="5"/></svg></span>
+      <span class="t">Vrácení řidičáku</span><span class="p">od 6 900 Kč</span>
+    </button>
+  </div>
+  <div class="calc">
+    <div>
+      <h3 id="cName">Skupina B</h3>
+      <p id="cDesc">28 jízd po 45 min, teorie online i v učebně, zkouška v ceně.</p>
+      <label><input type="checkbox" id="xInt" data-add="2500"> Intenzivní kurz za 4 týdny <span class="mono" style="margin-left:auto;white-space:nowrap">+2 500 Kč</span></label>
+      <label><input type="checkbox" id="xNight" data-add="1200"> Noční jízda a jízda na dálnici navíc <span class="mono" style="margin-left:auto;white-space:nowrap">+1 200 Kč</span></label>
+      <label style="display:block"><span style="display:flex;justify-content:space-between">Jízdy navíc <span class="mono" id="extraOut">0 × 790 Kč</span></span><input type="range" id="extra" min="0" max="10" value="0"></label>
+    </div>
+    <div class="tot">
+      <div><small>Celkem</small><br><b class="num" id="total">18 900 Kč</b><br><small id="split">nebo 3 splátky po 6 300 Kč</small></div>
+      <a class="pill" href="#kontakt" data-go="kontakt">Chci tento kurz</a>
+    </div>
+  </div>
+</section>
+
+<!-- CESTA -->
+<section class="view" id="v-cesta">
+  <span class="kick">Cesta k řidičáku</span>
+  <h2 class="big">Od přihlášky ke zkoušce za 10 týdnů.</h2>
+  <div class="route" id="route">
+    <svg class="rd" id="rd" preserveAspectRatio="none"></svg>
+    <svg id="car" viewBox="0 0 44 80"><rect x="3" y="2" width="38" height="76" rx="12" fill="#22c27a"/><rect x="8" y="16" width="28" height="14" rx="4" fill="#0e2a1c"/><rect x="8" y="52" width="28" height="11" rx="4" fill="#0e2a1c"/><rect x="6" y="2" width="8" height="5" rx="2" fill="#fffbe0"/><rect x="30" y="2" width="8" height="5" rx="2" fill="#fffbe0"/></svg>
+    <div class="stop"><span class="km">km 0</span><h3>Přihláška</h3><p>Vyplníte přihlášku online nebo u nás. Stačí občanka a podpis.</p></div>
+    <div class="stop"><span class="km">km 2</span><h3>Posudek od lékaře</h3><p>Praktický lékař potvrdí, že můžete řídit. Formulář Vám dáme.</p></div>
+    <div class="stop"><span class="km">km 5</span><h3>Teorie</h3><p>Pravidla, zdravověda a údržba auta. Online kdykoli, v učebně každé úterý.</p></div>
+    <div class="stop"><span class="km">km 18</span><h3>Jízdy</h3><p>Nejdřív prázdné parkoviště, pak sídliště, centrum, dálnice a noc.</p></div>
+    <div class="stop"><span class="km">km 40</span><h3>Zkouška</h3><p>Test na počítači, jízda s komisařem. Na zkoušku jedete naším autem.</p></div>
+    <div class="stop"><span class="km">cíl</span><h3>Řidičák v ruce</h3><p>Do 5 pracovních dnů si ho vyzvednete na úřadě. Šťastnou cestu.</p></div>
+  </div>
+</section>
+
+<!-- TESTY -->
+<section class="view" id="v-testy">
+  <span class="kick">Testy nanečisto</span>
+  <h2 class="big">Dali byste to dnes?</h2>
+  <div class="quiz">
+    <div class="q" id="q"></div>
+    <div class="gauge">
+      <svg viewBox="0 0 300 180"><path d="M30 150a120 120 0 0 1 240 0" fill="none" stroke="#2c2f33" stroke-width="22"/><path id="arc" d="M30 150a120 120 0 0 1 240 0" fill="none" stroke="#22c27a" stroke-width="22" pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray 1.1s"/><g id="needle"><path d="M150 150 L150 44" stroke="#f2f0e8" stroke-width="5" stroke-linecap="round"/></g><circle cx="150" cy="150" r="10" fill="#f2f0e8"/></svg>
+      <b class="num" id="score">0 / 4</b><small>správných odpovědí</small>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="view" id="v-kontakt">
+  <span class="kick">Kontakt</span>
+  <h2 class="big">Zastavte se, nebo napište.</h2>
+  <div class="ct">
+    <div>
+      <dl>
+        <dt>Učebna</dt><dd>Na Strži 1702/65, Praha 4 (2 min od metra Budějovická)</dd>
+        <dt>Kancelář</dt><dd>Po–Pá 9–18, So 9–12</dd>
+        <dt>Telefon</dt><dd><a href="#" class="demo">+420 734 218 903</a></dd>
+        <dt>E-mail</dt><dd><a href="#" class="demo">info@autoskolanazelenou.cz</a></dd>
+      </dl>
+      <div class="map"><svg viewBox="0 0 600 220"><g stroke="#2e3236" stroke-width="16" fill="none"><path d="M0 160 600 120M180 0 230 220M420 0 380 220M0 40 600 70"/></g><g stroke="#3b4045" stroke-width="5" fill="none"><path d="M60 0 90 220M520 0 560 220M0 200 600 180"/></g><circle cx="330" cy="98" r="11" fill="#22c27a"/><circle cx="330" cy="98" r="26" fill="none" stroke="#22c27a" stroke-width="2"><animate attributeName="r" values="12;36" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.8s" repeatCount="indefinite"/></circle><text x="350" y="92" fill="#f2f0e8" font-family="Overpass" font-weight="800" font-size="17">Na Zelenou</text><text x="236" y="210" fill="#8d9196" font-family="Overpass Mono" font-size="12">Budějovická</text></svg></div>
+    </div>
+    <form class="f" id="form">
+      <input required placeholder="Jméno a příjmení">
+      <input required placeholder="Telefon" inputmode="tel">
+      <select><option>Skupina B</option><option>Automat</option><option>Kondiční jízdy</option><option>Vrácení řidičáku</option></select>
+      <textarea rows="4" placeholder="Kdy by se Vám jízdy hodily?"></textarea>
+      <button class="pill" type="submit">Odeslat přihlášku</button>
+    </form>
+  </div>
+</section>
+
+<footer><span>© 2026 Autoškola Na Zelenou s.r.o. · Praha 4</span><span class="mono">Řidičák bez stresu.</span></footer>
+<div class="toast" id="toast"></div>
+<a class="mm" href="https://marikmedia.cz/">Ukázkový web · vytvořil Marik Media</a>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)};
+const fmt=n=>n.toLocaleString('cs-CZ').replace(/\u00a0/g,' ')+' Kč';
+
+/* router */
+const views=['uvod','kurzy','cesta','testy','kontakt'];
+function show(id){
+  if(!views.includes(id))id='uvod';
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
+  $$('nav.menu a').forEach(a=>a.classList.toggle('on',a.dataset.go===id));
+  $('#menu').classList.remove('open');
+  window.scrollTo(0,0);
+  if(id==='uvod')intro();
+  if(id==='cesta')setTimeout(buildRoad,60);
+}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+$('#burger').addEventListener('click',()=>$('#menu').classList.toggle('open'));
+
+/* intro: traffic light */
+let introDone=false;
+function intro(){
+  const L=$('#light');
+  if(introDone){document.body.classList.add('ready');L.className='light g';return}
+  introDone=true;L.className='light r';
+  setTimeout(()=>L.className='light a',500);
+  setTimeout(()=>{L.className='light g';document.body.classList.add('ready');count()},1000);
+}
+function count(){$$('[data-count]').forEach(e=>{const n=+e.dataset.count,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1400);e.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('cs-CZ');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+
+/* courses + calc */
+let cur=$('.sg.on');
+function calc(){
+  const unit=cur.dataset.unit;const base=+cur.dataset.price;
+  const ex=+$('#extra').value;
+  let t=base+ex*790;
+  ['#xInt','#xNight'].forEach(s=>{const c=$(s);c.disabled=!!unit;if(unit)c.checked=false;if(c.checked)t+=+c.dataset.add});
+  $('#extraOut').textContent=ex+' × 790 Kč';
+  animTo($('#total'),t);
+  $('#split').textContent=t>=6000?'nebo 3 splátky po '+fmt(Math.ceil(t/3/10)*10):'platba po jízdě';
+}
+function animTo(el,to){const from=el._v||0,t0=performance.now();el._v=to;const f=t=>{const p=Math.min(1,(t-t0)/450);el.textContent=fmt(Math.round(from+(to-from)*p));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+$$('.sg').forEach(b=>b.addEventListener('click',()=>{cur.classList.remove('on');cur=b;b.classList.add('on');$('#cName').textContent=b.dataset.name;$('#cDesc').textContent=b.dataset.d;calc()}));
+['#xInt','#xNight','#extra'].forEach(s=>$(s).addEventListener('input',calc));
+calc();
+
+/* road with car */
+let road=null;
+function buildRoad(){
+  const R=$('#route'),svg=$('#rd'),w=R.clientWidth,h=R.clientHeight,stops=$$('.stop');
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const pts=stops.map((s,i)=>{const y=s.offsetTop+s.offsetHeight/2;const x=i%2?w*.18:w*.82;return[x,y]});
+  const nar=w<700,c=nar?30:w*.5,off=nar?14:w*.1;
+  let d=`M ${c} 0`,px=c,py=0;
+  pts.forEach(([x,y],i)=>{const nx=c+(i%2?-off:off);const dy=y-py;d+=` C ${px} ${py+dy*.55}, ${nx} ${y-dy*.55}, ${nx} ${y}`;px=nx;py=y});
+  d+=` C ${px} ${py+(h-py)*.6}, ${c} ${h-(h-py)*.4}, ${c} ${h}`;
+  svg.innerHTML=`<path d="${d}" fill="none" stroke="#151719" stroke-width="64" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#e9e6dc" stroke-width="68" stroke-opacity=".12"/><path d="${d}" fill="none" stroke="#f2f0e8" stroke-width="4" stroke-dasharray="22 18"/>`;
+  road=svg.querySelector('path');onScroll();
+}
+function onScroll(){
+  if(!road||!$('#v-cesta').classList.contains('on'))return;
+  const R=$('#route'),r=R.getBoundingClientRect();
+  const p=Math.max(0,Math.min(1,(innerHeight*.55-r.top)/r.height));
+  const L=road.getTotalLength(),pt=road.getPointAtLength(p*L),pt2=road.getPointAtLength(Math.min(L,p*L+2));
+  const a=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI+90;
+  $('#car').style.transform=`translate(${pt.x-22}px,${pt.y-40}px) rotate(${a}deg)`;
+  $$('.stop').forEach(s=>{if(s.offsetTop+s.offsetHeight/2<pt.y+40)s.classList.add('seen')});
+}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{if($('#v-cesta').classList.contains('on'))buildRoad()});
+
+/* quiz */
+const Q=[
+ ['Jakou nejvyšší rychlostí smíte jet v obci, pokud značka neříká jinak?',['40 km/h','50 km/h','60 km/h'],1],
+ ['Kdy musíte mít za jízdy rozsvícená světla?',['Jen za snížené viditelnosti','Od 1. listopadu do konce března','Vždy, celý rok'],2],
+ ['Odbočujete vlevo na křižovatce bez značek. Komu dáte přednost?',['Jen vozidlům zprava','Vozidlům zprava i protijedoucím','Nikomu, jedete po hlavní'],1],
+ ['Jaká je nejvyšší povolená rychlost osobního auta na dálnici?',['110 km/h','130 km/h','150 km/h'],1]
+];
+let qi=0,sc=0;
+function renderQ(){
+  const q=$('#q');
+  if(qi>=Q.length){q.innerHTML=`<span class="n">Hotovo</span><h3>${sc===4?'Čistá jízda. Zkouška Vás nezaskočí.':sc>=2?'Slušné. Pár hodin teorie a je to.':'Nevadí, přesně proto jsme tady.'}</h3><div class="qnav"><button class="ghost" id="again" style="background:none;cursor:pointer;font:inherit;font-weight:800">Znovu</button><a class="pill" href="#kurzy" data-go="kurzy">Vybrat kurz</a></div>`;$('#again').onclick=()=>{qi=0;sc=0;gauge();renderQ()};return}
+  const [t,a,c]=Q[qi];
+  q.innerHTML=`<span class="n">Otázka ${qi+1} ze ${Q.length}</span><h3>${t}</h3><div class="ans">${a.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div><div class="qnav"></div>`;
+  q.querySelectorAll('.ans button').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;q.querySelectorAll('.ans button').forEach(x=>x.disabled=true);
+    q.querySelectorAll('.ans button')[c].classList.add('ok');if(i!==c)b.classList.add('bad');else sc++;
+    gauge();
+    const n=document.createElement('button');n.className='pill';n.style.cssText='border:0;cursor:pointer;font:inherit;font-weight:800;margin-left:auto';n.textContent=qi<Q.length-1?'Další otázka →':'Výsledek';n.onclick=()=>{qi++;renderQ()};q.querySelector('.qnav').appendChild(n);
+  });
+}
+function gauge(){const p=sc/Q.length;$('#needle').style.transform=`rotate(${-90+180*p}deg)`;$('#arc').style.strokeDasharray=`${p*100} 100`;$('#score').textContent=`${sc} / ${Q.length}`}
+$('#needle').style.transform='rotate(-90deg)';renderQ();
+
+/* demo links + form */
+document.addEventListener('click',e=>{const a=e.target.closest('a.demo');if(a){e.preventDefault();toast('Toto je ukázkový web od Marik Media. Kontakty jsou smyšlené.')}});
+$('#form').addEventListener('submit',e=>{e.preventDefault();toast('Ukázka: přihláška by teď odešla autoškole.');e.target.reset()});
+
+show(location.hash.slice(1)||'uvod');
+</script>
+</body>
+</html>

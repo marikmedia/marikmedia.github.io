@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Elektro Kolář · Kladno – ukázkový web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--box:#d6d8d3;--panel:#f2f2ee;--ink:#121314;--mid:#5d6166;--org:#ff5a1f;--led:#3ddc63;--rail:#b9bcb7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--box);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.55}
+a{color:inherit}
+.m{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+
+/* panel head = breakers */
+.board{position:sticky;top:0;z-index:40;background:var(--box);padding:14px 0 0;border-bottom:2px solid var(--ink)}
+.bhead{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-stretch:125%;font-size:19px;letter-spacing:-.01em;text-transform:uppercase}
+.logo svg{width:28px;height:28px}
+.bhead .m{font-size:12px;color:var(--mid);margin-left:auto}
+.rail{display:flex;gap:2px;background:var(--rail);padding:8px 8px 0;border-radius:4px 4px 0 0;position:relative;overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail::before{content:"";position:absolute;left:0;right:0;top:50%;height:12px;background:repeating-linear-gradient(90deg,#a7aaa5 0 6px,#c3c6c1 6px 12px);opacity:.6}
+.brk{position:relative;flex:1 0 116px;background:var(--panel);border:1px solid #a5a8a3;border-bottom:0;border-radius:3px 3px 0 0;padding:8px 10px 10px;text-decoration:none;display:grid;grid-template-columns:30px 1fr;gap:4px 10px;align-items:center;cursor:pointer}
+.brk .lev{grid-row:span 2;width:30px;height:46px;background:#e3e4e0;border:1px solid #9a9d98;border-radius:3px;position:relative}
+.brk .lev::after{content:"";position:absolute;left:4px;right:4px;height:20px;background:var(--ink);border-radius:2px;bottom:3px;transition:bottom .22s cubic-bezier(.5,1.8,.5,1),background .2s}
+.brk.on .lev::after{bottom:21px;background:var(--org)}
+.brk .id{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mid);display:flex;justify-content:space-between;align-items:center}
+.brk .id i{width:7px;height:7px;border-radius:50%;background:#9a9d98}
+.brk.on .id i{background:var(--led);box-shadow:0 0 8px var(--led)}
+.brk .tape{background:#fff;border:1px solid #d1d2cd;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;padding:2px 6px;text-transform:uppercase;white-space:nowrap;transform:rotate(-.6deg)}
+.brk:hover .lev::after{background:#3a3c3f}
+.brk.on:hover .lev::after{background:var(--org)}
+
+/* wire */
+#wire{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:39}
+#wire path{fill:none;stroke:var(--org);stroke-width:3;stroke-linecap:round}
+
+main{padding:48px 0 100px}
+.view{display:none}
+.view.on{display:block;animation:pw .5s steps(1) , up .55s .05s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pw{0%{opacity:.2}30%{opacity:1}45%{opacity:.4}60%{opacity:1}}
+@keyframes up{from{transform:translateY(16px)}to{transform:none}}
+h1{font-weight:900;font-stretch:125%;font-size:clamp(44px,8vw,118px);line-height:.88;letter-spacing:-.03em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--org)}
+h2{font-weight:900;font-stretch:118%;font-size:clamp(34px,5vw,64px);line-height:.95;letter-spacing:-.025em;text-transform:uppercase}
+.k{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mid);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:12px}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end;padding:6vh 0 30px}
+.hero p{font-size:clamp(18px,1.6vw,21px);max-width:46ch;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--panel);text-decoration:none;font-weight:700;padding:14px 20px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--org);color:var(--ink)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+
+/* emergency */
+.emg{background:var(--panel);border:2px solid var(--ink);padding:22px;display:grid;justify-items:center;text-align:center;gap:10px;position:relative}
+.emg::before,.emg::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#888);top:8px;left:8px}
+.emg::after{left:auto;right:8px}
+.mush{width:150px;height:150px;border-radius:50%;background:#ffd200;display:grid;place-items:center;border:2px solid var(--ink);cursor:pointer}
+.mush span{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ff6a5a,#d0140a 60%,#8f0c05);box-shadow:0 8px 0 #6b0903,0 10px 14px rgba(0,0,0,.35);display:block;transition:transform .12s,box-shadow .12s}
+.mush:active span,.mush.p span{transform:translateY(6px);box-shadow:0 2px 0 #6b0903,0 3px 5px rgba(0,0,0,.35)}
+.emg b{font-weight:900;font-stretch:125%;text-transform:uppercase;font-size:20px}
+.emg .num{display:block;text-decoration:none;font-family:"JetBrains Mono",monospace;font-weight:600;font-size:22px;max-height:0;overflow:hidden;transition:max-height .35s}
+.emg.open .num{max-height:60px}
+
+.specs{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);margin-top:40px}
+.specs div{padding:18px 16px 18px 0;border-right:1px solid #a9aca7}
+.specs div+div{padding-left:16px}
+.specs div:last-child{border-right:0}
+.specs b{display:block;font-weight:900;font-stretch:125%;font-size:clamp(26px,3vw,40px);line-height:1}
+.specs span{font-size:14px;color:var(--mid)}
+
+/* services */
+.circ{margin-top:36px;border-top:2px solid var(--ink)}
+.cr{display:grid;grid-template-columns:150px 1fr 1.2fr 40px;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid #a9aca7;cursor:pointer}
+.cr .tape{justify-self:start;background:#fff;border:1px solid #c9cac5;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;padding:3px 8px;text-transform:uppercase;transform:rotate(-1deg)}
+.cr h3{font-weight:800;font-stretch:112%;font-size:clamp(20px,2vw,26px);line-height:1.1}
+.cr p{color:#3c4045;font-size:16px}
+.cr .sw{width:40px;height:22px;border-radius:11px;background:#a9aca7;position:relative;transition:background .2s}
+.cr .sw::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s}
+.cr.open .sw{background:var(--org)}
+.cr.open .sw::after{left:21px}
+.cr .more{grid-column:2/4;max-height:0;overflow:hidden;transition:max-height .4s}
+.cr.open .more{max-height:240px}
+.cr .more ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.cr .more li{background:var(--panel);border:1px solid #b5b8b3;font-size:14px;padding:4px 10px}
+
+/* price */
+.tabs{display:inline-flex;border:2px solid var(--ink);margin-top:30px}
+.tabs button{font:inherit;font-weight:700;background:none;border:0;padding:10px 18px;cursor:pointer}
+.tabs button.on{background:var(--ink);color:var(--panel)}
+.plist{margin-top:24px;max-width:860px;background:var(--panel);border:2px solid var(--ink);padding:10px 26px 18px}
+.pl{display:flex;align-items:baseline;gap:10px;padding:13px 0;border-bottom:1px dashed #a9aca7}
+.pl:last-child{border-bottom:0}
+.pl span:first-child{font-weight:600}
+.pl .dots{flex:1;border-bottom:2px dotted #9ea19c;transform:translateY(-4px)}
+.pl .pr{font-family:"JetBrains Mono",monospace;font-weight:600;white-space:nowrap}
+.note{margin-top:16px;color:var(--mid);font-size:15px;max-width:70ch}
+
+/* revize */
+.rv{display:grid;grid-template-columns:1fr 380px;gap:50px;margin-top:36px;align-items:start}
+.rv ol{list-style:none;counter-reset:a;border-top:2px solid var(--ink)}
+.rv li{counter-increment:a;display:grid;grid-template-columns:54px 1fr;padding:16px 0;border-bottom:1px solid #a9aca7}
+.rv li::before{content:counter(a,decimal-leading-zero);font-family:"JetBrains Mono",monospace;color:var(--org);font-weight:600}
+.stk{background:#fff;border:2px solid var(--ink);padding:18px;transform:rotate(-1.2deg);box-shadow:6px 6px 0 var(--ink)}
+.stk .hd{display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:8px;font-weight:900;font-stretch:125%;text-transform:uppercase}
+.stk label{display:block;margin-top:14px;font-size:14px;color:var(--mid)}
+.stk select{width:100%;font:inherit;padding:8px;border:2px solid var(--ink);background:var(--panel);margin-top:4px}
+.stk .out{margin-top:16px;padding:14px;background:var(--ink);color:var(--panel)}
+.stk .out b{display:block;font-family:"JetBrains Mono",monospace;font-size:30px;color:var(--org)}
+
+/* contact */
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}
+.ct dl{display:grid;grid-template-columns:120px 1fr;border-top:2px solid var(--ink)}
+.ct dt,.ct dd{padding:14px 0;border-bottom:1px solid #a9aca7}
+.ct dt{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mid);text-transform:uppercase;padding-top:17px}
+.ct dd{font-weight:600}
+form.f{display:grid;gap:10px;background:var(--panel);border:2px solid var(--ink);padding:22px}
+form.f input,form.f textarea,form.f select{font:inherit;border:2px solid #b5b8b3;background:#fff;padding:12px;width:100%}
+form.f input:focus,form.f textarea:focus{outline:0;border-color:var(--org)}
+form.f .btn{justify-self:start}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{cursor:pointer}
+.chips input{display:none}
+.chips span{display:inline-block;border:2px solid var(--ink);padding:6px 10px;font-size:14px;font-weight:600}
+.chips input:checked+span{background:var(--ink);color:var(--panel)}
+
+footer{border-top:2px solid var(--ink);padding:22px 0 80px;font-size:14px;color:var(--mid)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.toast{position:fixed;right:16px;top:150px;background:var(--ink);color:var(--panel);padding:14px 18px;font-weight:600;border-left:6px solid var(--org);z-index:60;transform:translateX(calc(100% + 40px));visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.2,1),visibility .35s;max-width:340px}
+.toast.on{transform:none;visibility:visible}
+.mm{position:fixed;left:12px;bottom:12px;z-index:99;background:rgba(17,17,17,.92);color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:8px 12px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.25)}
+@media(max-width:900px){.hero,.rv,.ct{grid-template-columns:1fr}.specs{grid-template-columns:1fr 1fr}.specs div:nth-child(2){border-right:0}.specs div:nth-child(3){padding-left:0}.specs div:nth-child(-n+2){border-bottom:1px solid #a9aca7}.cr{grid-template-columns:1fr 40px;gap:8px 16px}.cr .tape{grid-column:1/-1}.cr p{grid-column:1}.cr .sw{grid-row:2/4;grid-column:2}.cr .more{grid-column:1/-1}.bhead .m{display:none}.brk{flex-basis:104px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg id="wire"><path id="wp"/></svg>
+<div class="board">
+  <div class="wrap">
+    <div class="bhead">
+      <a class="logo" href="#uvod"><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#121314"/><path d="M16 4 8 16h6l-2 8 8-12h-6z" fill="#ff5a1f"/></svg>Elektro Kolář</a>
+      <span class="m">230 V · 50 Hz · Kladno a okolí</span>
+    </div>
+    <nav class="rail" id="rail">
+      <a class="brk" href="#uvod" data-v="uvod"><span class="lev"></span><span class="id">F1 <i></i></span><span class="tape">Úvod</span></a>
+      <a class="brk" href="#sluzby" data-v="sluzby"><span class="lev"></span><span class="id">F2 <i></i></span><span class="tape">Služby</span></a>
+      <a class="brk" href="#cenik" data-v="cenik"><span class="lev"></span><span class="id">F3 <i></i></span><span class="tape">Ceník</span></a>
+      <a class="brk" href="#revize" data-v="revize"><span class="lev"></span><span class="id">F4 <i></i></span><span class="tape">Revize</span></a>
+      <a class="brk" href="#kontakt" data-v="kontakt"><span class="lev"></span><span class="id">F5 <i></i></span><span class="tape">Kontakt</span></a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+<section class="view" id="v-uvod">
+  <div class="hero">
+    <div>
+      <span class="k">Elektroinstalace · revize · rozvaděče</span>
+      <h1>Zapojeno <em>pořádně.</em><br>Napoprvé.</h1>
+      <p>Jsem Vlastimil Kolář, elektrikář s 18 lety praxe. Dělám elektroinstalace v bytech a domech na Kladensku, revize a výměny starých rozvaděčů. Po mně se nic nepředělává.</p>
+      <div class="row"><a class="btn" href="#kontakt">Domluvit termín →</a><a class="btn o" href="#cenik">Ceník</a></div>
+    </div>
+    <div class="emg" id="emg">
+      <span class="k" style="margin:0">Havárie · 24/7</span>
+      <button class="mush" id="mush" aria-label="Havarijní linka"><span></span></button>
+      <b>Vypadl proud?</b>
+      <span style="font-size:14px;color:var(--mid)">Stiskněte tlačítko</span>
+      <a class="num demo" href="#">+420 602 517 340</a>
+    </div>
+  </div>
+  <div class="specs">
+    <div><b class="m">18</b><span>let praxe</span></div>
+    <div><b class="m">2 400+</b><span>zakázek</span></div>
+    <div><b class="m">do 60 min</b><span>u havárie v Kladně</span></div>
+    <div><b class="m">§ 6</b><span>osvědčení vyhl. 50/78 Sb.</span></div>
+  </div>
+</section>
+
+<section class="view" id="v-sluzby">
+  <span class="k">Služby</span>
+  <h2>Co zapojím.</h2>
+  <div class="circ" id="circ">
+    <div class="cr"><span class="tape">Byty a domy</span><h3>Nová elektroinstalace</h3><p>Kompletní rozvody při stavbě nebo rekonstrukci. Od návrhu rozmístění zásuvek po revizi.</p><span class="sw"></span><div class="more"><ul><li>Zásuvky a vypínače</li><li>Osvětlení a LED pásky</li><li>Datové rozvody</li><li>Venkovní osvětlení</li></ul></div></div>
+    <div class="cr"><span class="tape">Rozvaděče</span><h3>Výměna starého rozvaděče</h3><p>Pojistky ze 70. let za jističe a proudový chránič. Obvykle za jeden den.</p><span class="sw"></span><div class="more"><ul><li>Proudový chránič</li><li>Přepěťová ochrana</li><li>Popisky obvodů</li><li>Úklid po práci</li></ul></div></div>
+    <div class="cr"><span class="tape">Auto</span><h3>Nabíječka pro elektroauto</h3><p>Montáž wallboxu do garáže nebo na fasádu včetně posouzení příkonu.</p><span class="sw"></span><div class="more"><ul><li>Wallbox 11 i 22 kW</li><li>Samostatný jistič</li><li>Nastavení v aplikaci</li></ul></div></div>
+    <div class="cr"><span class="tape">Chytrý dům</span><h3>Chytrá domácnost</h3><p>Ovládání světel, žaluzií a topení z mobilu. Bez zbytečných krabiček.</p><span class="sw"></span><div class="more"><ul><li>Chytré vypínače</li><li>Žaluzie a rolety</li><li>Termostaty</li></ul></div></div>
+    <div class="cr"><span class="tape">Poruchy</span><h3>Hledání a oprava závad</h3><p>Vyhazuje jistič, nesvítí půlka bytu, jiskří zásuvka. Najdu příčinu, ne jen projev.</p><span class="sw"></span><div class="more"><ul><li>Měření izolačního odporu</li><li>Termokamera</li><li>Havarijní výjezd</li></ul></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-cenik">
+  <span class="k">Ceník</span>
+  <h2>Kolik to stojí.</h2>
+  <div class="tabs" id="tabs"><button class="on" data-t="byt">Byt</button><button data-t="dum">Rodinný dům</button><button data-t="firma">Firma</button></div>
+  <div class="plist" id="plist"></div>
+  <p class="note">Ceny jsou bez materiálu. Výjezd po Kladně zdarma, mimo Kladno 12 Kč/km. Přesnou cenu řeknu po prohlídce, která je zdarma.</p>
+</section>
+
+<section class="view" id="v-revize">
+  <span class="k">Revize</span>
+  <h2>Kdy potřebujete revizi.</h2>
+  <div class="rv">
+    <ol>
+      <li><div><b>Při kolaudaci nebo prodeji</b><br>Výchozí revize je potřeba u každé nové instalace.</div></li>
+      <li><div><b>Když pronajímáte</b><br>Pronajímatel ručí za bezpečnost elektroinstalace v bytě.</div></li>
+      <li><div><b>Kvůli pojišťovně</b><br>Po požáru nebo škodě se pojišťovna na revizi zeptá jako první.</div></li>
+      <li><div><b>U firem pravidelně</b><br>Podle prostředí každé 1 až 5 let, stejně tak spotřebiče.</div></li>
+    </ol>
+    <div class="stk">
+      <div class="hd"><span>Revizní štítek</span><span class="m" style="color:var(--org)">●</span></div>
+      <label>Typ objektu<select id="rType"><option value="5">Byt nebo rodinný dům</option><option value="3">Kancelář, obchod</option><option value="2">Dílna, garáž</option><option value="1">Venkovní prostory, staveniště</option></select></label>
+      <label>Poslední revize<select id="rYear"></select></label>
+      <div class="out"><span style="font-size:14px">Další revize nejpozději</span><b id="rNext">2029</b><span id="rState" style="font-size:14px"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-kontakt">
+  <span class="k">Kontakt</span>
+  <h2>Ozvěte se.</h2>
+  <div class="ct">
+    <dl>
+      <dt>Telefon</dt><dd><a href="#" class="demo">+420 602 517 340</a></dd>
+      <dt>E-mail</dt><dd><a href="#" class="demo">kolar@elektro-kolar.cz</a></dd>
+      <dt>Sídlo</dt><dd>Huťská 2711, Kladno</dd>
+      <dt>Kdy</dt><dd>Po–Pá 7–17, havárie nonstop</dd>
+    </dl>
+    <form class="f" id="form">
+      <div class="chips"><label><input type="checkbox" checked><span>Elektroinstalace</span></label><label><input type="checkbox"><span>Rozvaděč</span></label><label><input type="checkbox"><span>Revize</span></label><label><input type="checkbox"><span>Wallbox</span></label><label><input type="checkbox"><span>Porucha</span></label></div>
+      <input required placeholder="Jméno">
+      <input required placeholder="Telefon" inputmode="tel">
+      <input placeholder="Obec">
+      <textarea rows="4" placeholder="Co je potřeba udělat?"></textarea>
+      <button class="btn" type="submit">Odeslat poptávku →</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Vlastimil Kolář · elektroinstalace Kladno</span><span class="m">Bezpečně. Čistě. Napoprvé.</span></div></footer>
+<div class="toast" id="toast"></div>
+<a class="mm" href="https://marikmedia.cz/">Ukázkový web · vytvořil Marik Media</a>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3400)};
+const V=['uvod','sluzby','cenik','revize','kontakt'];
+function wire(from){
+  const b=from.getBoundingClientRect(),m=$('#main .view.on h1, #main .view.on h2'),t=m?m.getBoundingClientRect():{left:40,top:200};
+  const x1=b.left+b.width/2,y1=b.bottom,x2=t.left-6,y2=t.top+18,midY=y1+(y2-y1)*.5;
+  const p=$('#wp');p.setAttribute('d',`M${x1} ${y1} V ${midY} H ${Math.max(8,x2-14)} V ${y2} H ${x2}`);
+  const L=p.getTotalLength();p.style.transition='none';p.style.strokeDasharray=`${L} ${L}`;p.style.strokeDashoffset=L;p.style.opacity=1;
+  requestAnimationFrame(()=>{p.style.transition='stroke-dashoffset .45s ease-in, opacity .5s .7s';p.style.strokeDashoffset=0;p.style.opacity=0});
+}
+function show(id,anim){
+  if(!V.includes(id))id='uvod';
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
+  let cur;$$('.brk').forEach(b=>{const on=b.dataset.v===id;b.classList.toggle('on',on);if(on)cur=b});
+  scrollTo(0,0);const r=$('#rail');r.scrollLeft=cur.offsetLeft-r.clientWidth/2+cur.offsetWidth/2;
+  if(anim)requestAnimationFrame(()=>wire(cur));
+}
+addEventListener('hashchange',()=>show(location.hash.slice(1),true));
+
+/* emergency */
+$('#mush').addEventListener('click',()=>{$('#mush').classList.add('p');setTimeout(()=>$('#mush').classList.remove('p'),180);$('#emg').classList.add('open')});
+
+/* services */
+$$('.cr').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
+
+/* price */
+const PR={
+ byt:[['Hodinová sazba','650 Kč/h'],['Montáž zásuvky nebo vypínače','350 Kč/ks'],['Výměna rozvaděče v bytě','od 9 800 Kč'],['Nová elektroinstalace bytu 2+kk','od 48 000 Kč'],['Revize bytu','od 2 500 Kč']],
+ dum:[['Hodinová sazba','650 Kč/h'],['Výměna rozvaděče v domě','od 14 900 Kč'],['Nová elektroinstalace RD','od 120 000 Kč'],['Montáž wallboxu','od 6 900 Kč'],['Revize rodinného domu','od 4 200 Kč']],
+ firma:[['Hodinová sazba','750 Kč/h'],['Revize elektroinstalace kanceláře','od 5 500 Kč'],['Revize spotřebičů','45 Kč/ks'],['Servisní smlouva','dohodou'],['Havarijní výjezd mimo pracovní dobu','+50 %']]};
+function plist(t){$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#plist').innerHTML=PR[t].map(([a,b])=>`<div class="pl"><span>${a}</span><span class="dots"></span><span class="pr">${b}</span></div>`).join('')}
+$$('#tabs button').forEach(b=>b.onclick=()=>plist(b.dataset.t));plist('byt');
+
+/* revize */
+const Y=new Date().getFullYear();$('#rYear').innerHTML=Array.from({length:12},(_,i)=>`<option ${i===2?'selected':''}>${Y-i}</option>`).join('');
+function rev(){const n=+$('#rYear').value+ +$('#rType').value;$('#rNext').textContent=n;const s=$('#rState');if(n<Y){s.textContent='Revize je prošlá. Ozvěte se.';s.style.color='#ff8a63'}else if(n===Y){s.textContent='Letos je potřeba revize.';s.style.color='#ffd200'}else{s.textContent='Zatím v pořádku.';s.style.color='#3ddc63'}}
+$('#rType').onchange=rev;$('#rYear').onchange=rev;rev();
+
+document.addEventListener('click',e=>{if(e.target.closest('a.demo')){e.preventDefault();toast('Toto je ukázkový web od Marik Media. Kontakty jsou smyšlené.')}});
+$('#form').addEventListener('submit',e=>{e.preventDefault();toast('Ukázka: poptávka by teď odešla elektrikáři.');e.target.reset()});
+show(location.hash.slice(1)||'uvod',false);
+</script>
+</body>
+</html>
