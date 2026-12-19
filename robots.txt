@@ -8,5 +8,6 @@ Disallow: /ukazka-autoskola/
 Disallow: /ukazka-elektro/
 Disallow: /ukazka-zahrady/
 Disallow: /videa/
+Disallow: /nahled/
 
 Sitemap: https://marikmedia.cz/sitemap.xml
