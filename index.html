@@ -295,7 +295,7 @@ footer{border-top:1px solid var(--line);padding-block:1.2rem 2rem;color:var(--mu
 .cbox a{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
 .cbox a:hover{background:rgba(255,255,255,.12)}
 .cbox a i{color:#111}
-.svc-web,.svc-vid{--acc:var(--fg);--grad:var(--fg);--tint:transparent;--sh:rgba(0,0,0,.14);background:var(--surface)}
+.svc-web,.svc-vid,.svc-auto{--acc:var(--fg);--grad:var(--fg);--tint:transparent;--sh:rgba(0,0,0,.14);background:var(--surface)}
 .svc{box-shadow:0 20px 50px -40px rgba(0,0,0,.35)}
 .svc-ic,.svc ul:not(.types):not(.tl) li::before{color:var(--on)}
 .svc-ic{box-shadow:none}
@@ -527,6 +527,14 @@ body.pick-open .pop{display:none}
 .pick .gdpr{margin-top:.8rem!important}
 footer a{color:inherit;text-underline-offset:3px}
 .demo .shot{display:block}.demo .shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:opacity .3s}.demo .shot:hover img{opacity:.88}
+.offer.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.offer.three,.hero .offer.three{grid-template-columns:1fr}}
+.au-lead{font-size:1.08rem;max-width:62ch;margin:0 0 1.6rem}
+.au-list{list-style:none;padding:0;margin:.8rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.au-list li{padding:.9rem 0;border-top:1px solid var(--line);display:grid;gap:.15rem}
+.au-list li::before{display:none}
+.au-list span{color:var(--muted);font-size:.95rem}
+@media (max-width:700px){.au-list{grid-template-columns:1fr}}
 .amount.amount-txt{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.15}
 </style>
 </head>
@@ -538,9 +546,15 @@ footer a{color:inherit;text-underline-offset:3px}
   <div class="wrap">
     <div class="brand"><img decoding="async" src="data:image/jpeg;base64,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" alt="Logo Marik Media"><span>Marik Media</span></div>
     <h1><span class="hw"><span class="ht">Weby a videa, které <em>prodávají</em>.</span><i class="rk"><svg viewBox="0 0 64 32" aria-hidden="true"><path class="fl" d="M14 16 L0 9 L5 16 L0 23 Z" fill="#D4D4D4"/><path class="fl" d="M14 16 L5 12 L8 16 L5 20 Z" fill="#fff"/><path d="M14 9 H40 Q58 9 63 16 Q58 23 40 23 H14 Z" fill="#fff"/><path d="M40 9 Q58 9 63 16 Q58 23 40 23 Z" fill="#8A8A8A"/><circle cx="31" cy="16" r="4" fill="#4A4A4A" stroke="#8A8A8A" stroke-width="1.5"/><path d="M18 9 L12 2 H22 L28 9 Z M18 23 L12 30 H22 L28 23 Z" fill="#4A4A4A"/></svg></i></span></h1>
-    <p class="hsub">Moderní web a krátká videa, které Vaší firmě přivedou <b>nové zákazníky</b>.</p>
+    <p class="hsub">Programy na míru, které Vašim zaměstnancům ušetří desítky hodin práce. Moderní web a krátká videa, které Vaší firmě přivedou <b>nové zákazníky</b>.</p>
     <div class="hact"><a class="cta cta-big" href="#poptavka">Chci ukázku zdarma <span>→</span></a><small>Ukázka zdarma obvykle do 48 h · <b>plně funkční web obvykle do 7 dnů</b></small></div>
-    <div class="offer">
+    <div class="offer three">
+      <a class="tile" href="#automatizace" style="--d:.05s">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span>
+        <strong>Automatizace firemních procesů</strong>
+        <ul class="tl"><li>Programy na míru pro Vaši firmu</li><li>Ušetří desítky hodin práce</li></ul>
+        <i class="go">→</i>
+      </a>
       <a class="tile" href="#weby" style="--d:.15s">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><path d="M8 14l2.5 2.5L16 12"/></svg></span>
         <strong>Webové stránky na míru</strong>
@@ -558,6 +572,40 @@ footer a{color:inherit;text-underline-offset:3px}
 </header>
 
 <main class="wrap">
+  <div class="svc svc-auto" id="automatizace">
+    <header class="svc-h">
+      <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span>
+      <div><h2>Automatizace firemních procesů</h2></div>
+      <span class="svc-tag">Cena dle rozsahu</span>
+    </header>
+  <section class="rv">
+    <p class="au-lead">Vytvoříme pro Vaši firmu program na míru, který za zaměstnance udělá opakovanou ruční práci. Ušetří jim <b>desítky hodin práce</b>, a firma tak se stejným týmem zvládne podstatně více.</p>
+    <h3 class="sub-h">Kde zaměstnanci často tráví zbytečně dlouho</h3>
+    <ul class="au-list">
+      <li><b>Přepisování dat</b><span>Údaje z faktur, objednávek, e-mailů a PDF se ručně opisují do tabulek.</span></li>
+      <li><b>Nabídky a dokumenty</b><span>Cenové nabídky, smlouvy a protokoly se pokaždé skládají znovu od nuly.</span></li>
+      <li><b>Reporty pro vedení</b><span>Týdenní a měsíční přehledy se ručně sbírají z několika tabulek.</span></li>
+      <li><b>Třídění poptávek</b><span>Poptávky a objednávky ze schránky se ručně třídí a přeposílají kolegům.</span></li>
+      <li><b>Schvalování žádostí</b><span>Žádosti, dovolené a nákupy se schvalují přes e-maily a papíry.</span></li>
+      <li><b>Hledání informací</b><span>Dohledávání údajů ve složkách, starých e-mailech a dokumentech.</span></li>
+    </ul>
+  </section>
+  <section class="price rv">
+    <div class="label">Cena</div>
+    <div class="amount amount-txt">Dle rozsahu</div>
+    <p class="fast">Ušetřené hodiny může tým věnovat práci, která firmě <b>skutečně vydělává</b>.</p>
+    <h3 class="inc-h">Jak to probíhá</h3>
+    <ul class="inc">
+      <li>Projdeme s Vámi, co zaměstnanci dělají ručně a kolik času jim to zabere</li>
+      <li>Navrhneme a vytvoříme program přesně pro Vaši firmu</li>
+      <li>Ukážeme týmu, jak s ním pracovat</li>
+    </ul>
+    <a class="cta-d" href="#poptavka" data-sluzba="Automatizace">Chci nezávaznou konzultaci <span>→</span></a>
+  </section>
+  </div>
+
+  <div class="svc-sep" aria-hidden="true"><span>dále nabízíme</span></div>
+
   <div class="svc svc-web" id="weby">
     <header class="svc-h">
       <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
@@ -682,10 +730,11 @@ footer a{color:inherit;text-underline-offset:3px}
         <input type="hidden" name="subject" value="Ukázka webu zdarma">
         <input type="hidden" name="from_name" value="Poptávka z marikmedia.cz">
         <input type="checkbox" name="botcheck" class="qf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <fieldset class="qf-sel"><legend>Co Vás zajímá? <small>(můžete vybrat obě)</small></legend>
+        <fieldset class="qf-sel"><legend>Co Vás zajímá? <small>(můžete vybrat více)</small></legend>
           <input type="hidden" name="sluzba" value="Web"><label><input type="checkbox" class="qf-s" value="Web" checked> Web</label>
-          <label><input type="checkbox" class="qf-s" value="Krátká videa"> Krátká videa</label><em class="qf-e">Vyberte prosím aspoň jednu možnost (můžete obě).</em>
+          <label><input type="checkbox" class="qf-s" value="Krátká videa"> Krátká videa</label><label><input type="checkbox" class="qf-s" value="Automatizace"> Automatizace</label><em class="qf-e">Vyberte prosím aspoň jednu možnost.</em>
         </fieldset>
+        <label class="qf-auto" hidden>Jaký problém nebo zdlouhavou práci by měl program za Vás řešit nebo urychlit? *<textarea name="problem" rows="3" maxlength="1000" placeholder="Např. ručně přepisujeme objednávky z e-mailů do tabulky, zabere to 2 hodiny denně…"></textarea><em class="qf-e">Popište prosím, co by měl program řešit (20–1000 znaků, aspoň 3 slova).</em></label>
         <div class="qf-g">
           <label>Jméno a příjmení *<input name="name" required autocomplete="name" minlength="2" maxlength="60" pattern="[A-Za-zÀ-žА-яЁё][A-Za-zÀ-žА-яЁё .'’\-]{1,79}" placeholder="Jan Novák"><em class="qf-e">Zadejte skutečné jméno (jen písmena, 2–60 znaků).</em></label>
           <label>E‑mail *<input name="email" type="email" required autocomplete="email" maxlength="80" inputmode="email" placeholder="jan@firma.cz"><em class="qf-e">Zadejte platný e‑mail, např. jan@firma.cz.</em></label>
@@ -891,13 +940,14 @@ var b=document.getElementById("ccl");if(b)b.addEventListener("click",function(){
 .qf-btn[disabled]{opacity:.6;cursor:wait}
 .qf-msg{margin:0;font-size:.95rem;min-height:1px}.qf-msg.err{color:#ffb4b4}.qf-msg.ok{color:#fff;font-weight:600}
 .qf .bad{border-color:#ff8a8a!important}
+.qf .qf-auto[hidden]{display:none!important}.qf>.qf-auto{grid-column:1/-1}
 .cbox .qf-or{margin-top:.8rem;opacity:.8;font-size:.9rem}
 </style>
 <script>
 (function(){var f=document.getElementById("poptavka");if(!f)return;var m=f.querySelector(".qf-msg"),b=f.querySelector(".qf-btn"),sub=f.querySelector("[name=subject]");
 var MAIL="marikmedia.cz@gmail.com";
 var SL=f.querySelectorAll(".qf-s"),slH=f.querySelector("[name=sluzba]");
-function setSub(){var v=[].filter.call(SL,function(c){return c.checked}).map(function(c){return c.value});slH.value=v.length===2?"Web + Krátká videa":v[0]||"";sub.value=v.length===1&&v[0]==="Krátká videa"?"Ukázka prodejního videa zdarma":"Ukázka webu zdarma";var fs=f.querySelector(".qf-sel");if(v.length&&fs.classList.contains("has-e"))fs.classList.remove("has-e")}
+function setSub(){var v=[].filter.call(SL,function(c){return c.checked}).map(function(c){return c.value});slH.value=v.join(" + ");sub.value=v.indexOf("Web")>=0?"Ukázka webu zdarma":v.indexOf("Krátká videa")>=0?"Ukázka prodejního videa zdarma":"Poptávka automatizace";var fs=f.querySelector(".qf-sel");if(v.length&&fs.classList.contains("has-e"))fs.classList.remove("has-e");var au=v.indexOf("Automatizace")>=0,AL=f.querySelector(".qf-auto"),AT=f.problem;AL.hidden=!au;AT.required=au;AT.disabled=!au;if(!au){AT.classList.remove("bad");AL.classList.remove("has-e")}}
 SL.forEach(function(r){r.addEventListener("change",setSub)});setSub();
 function fallback(t){m.className="qf-msg err";m.innerHTML=t+' Napište nám prosím přímo na <a href="mailto:'+MAIL+'?subject='+encodeURIComponent(sub.value)+'">'+MAIL+'</a>.'}
 var V="aeiouyáéěíóúůýäöürl",T0=Date.now();
@@ -912,7 +962,7 @@ return 0}
 var RX={name:/^[\p{L}][\p{L} .'’-]{1,59}$/u,email:/^[a-z0-9._%+-]{1,40}@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/i,firma:/^[\p{L}\p{N}][\p{L}\p{N} .,&'’"„“\/()+-]{1,79}$/u};
 function okField(i){var v=(i.value||"").trim();if(i.type==="checkbox")return i.checked;
 if(i.name==="telefon"){var d=v.replace(/\D/g,"");return /^\+?[0-9 ]+$/.test(v)&&d.length>=9&&d.length<=15&&!/(\d)\1{6,}/.test(d)}
-if(i.name==="zprava"){var ws=(v.toLowerCase().match(/[\p{L}\p{N}]{2,}/gu)||[]).filter(function(a,b,c){return c.indexOf(a)===b});return v.length>=20&&v.length<=1000&&ws.length>=3&&!junk(v)}
+if(i.name==="zprava"||i.name==="problem"){var ws=(v.toLowerCase().match(/[\p{L}\p{N}]{2,}/gu)||[]).filter(function(a,b,c){return c.indexOf(a)===b});return v.length>=20&&v.length<=1000&&ws.length>=3&&!junk(v)}
 if(i.name==="name")return RX.name.test(v)&&/[aeiouyáéěíóúůý]/i.test(v)&&!/(.)\1{2,}/i.test(v)&&!junk(v);
 if(i.name==="email"){if(!RX.email.test(v))return false;var lp=v.split("@")[0].toLowerCase().replace(/[^a-z]/g,"");return !/(.)\1{3,}/.test(v.toLowerCase())&&!junk(lp)&&!junk(v.split("@")[1].split(".")[0])}
 if(i.name==="firma")return RX.firma.test(v)&&!junk(v);
@@ -920,12 +970,13 @@ return !!v}
 function mark(i){var ok=okField(i);i.classList.toggle("bad",!ok);var l=i.closest("label");if(l)l.classList.toggle("has-e",!ok);return ok}
 var tel=f.telefon;tel.addEventListener("input",function(){var v=tel.value,p=v.charAt(0)==="+";v=v.replace(/[^0-9 ]/g,"");tel.value=(p?"+":"")+v});
 f.querySelectorAll("[required]").forEach(function(i){i.addEventListener("blur",function(){if(i.value||i.type==="checkbox")mark(i)});i.addEventListener("input",function(){if(i.classList.contains("bad"))mark(i)});i.addEventListener("change",function(){if(i.classList.contains("bad"))mark(i)})});
+var AT0=f.problem;AT0.addEventListener("blur",function(){if(AT0.value)mark(AT0)});AT0.addEventListener("input",function(){if(AT0.classList.contains("bad"))mark(AT0)});
 f.addEventListener("submit",function(e){e.preventDefault();setSub();var bad=null;
 var fs=f.querySelector(".qf-sel"),slOk=!!slH.value;fs.classList.toggle("has-e",!slOk);if(!slOk)bad=SL[0];
 f.querySelectorAll("[required]").forEach(function(i){if(!mark(i)&&!bad)bad=i});
 var cap=f.querySelector("[name=h-captcha-response]"),cw=f.querySelector(".qf-cap"),capOk=!!(cap&&cap.value);cw.classList.toggle("has-e",!capOk);
 if(bad||!capOk){m.className="qf-msg err";var empty=[].some.call(f.querySelectorAll("[required]"),function(i){return i.type!=="checkbox"&&!i.value.trim()});
-m.textContent=empty?"Vyplňte prosím všechna povinná pole.":bad&&bad.classList.contains("qf-s")?"Vyberte prosím, co Vás zajímá (Web, Krátká videa nebo obojí).":bad&&bad.name==="souhlas"?"Pro odeslání prosím potvrďte souhlas se zpracováním osobních údajů.":bad?"Zkontrolujte prosím, zda jsou údaje vyplněné správně (červeně označená pole).":"Potvrďte prosím, že nejste robot.";
+m.textContent=empty?"Vyplňte prosím všechna povinná pole.":bad&&bad.classList.contains("qf-s")?"Vyberte prosím, co Vás zajímá (Web, Krátká videa nebo Automatizace).":bad&&bad.name==="souhlas"?"Pro odeslání prosím potvrďte souhlas se zpracováním osobních údajů.":bad?"Zkontrolujte prosím, zda jsou údaje vyplněné správně (červeně označená pole).":"Potvrďte prosím, že nejste robot.";
 if(!bad&&!window.hcaptcha){fallback("Ochranu proti robotům se nepodařilo načíst.");return}
 (bad||cw).scrollIntoView({behavior:"smooth",block:"center"});if(bad)bad.focus({preventScroll:true});return}
 if(f.botcheck.checked)return;
