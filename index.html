@@ -538,6 +538,16 @@ footer a{color:inherit;text-underline-offset:3px}
 .au-list span{color:var(--muted);font-size:.95rem}
 @media (max-width:700px){.au-list{grid-template-columns:1fr}}
 .amount.amount-txt{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.15}
+
+/* Videa kompaktně (19.12) */
+.svc.vid-mini{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;padding:1.6rem 1.8rem;max-width:980px;margin-left:auto;margin-right:auto}
+.vid-mini h2{margin:0 0 .4rem;font-size:1.45rem}
+.vid-mini .vm-p{margin:0 0 .6rem;font-size:1.6rem;font-weight:700}.vid-mini .vm-p span{font-size:.9rem;font-weight:400;color:var(--muted)}
+.vid-mini .vm-t{margin:0 0 .6rem;font-size:.92rem;line-height:1.5;color:var(--muted)}.vid-mini .vm-t b{color:var(--fg)}
+.vid-mini .cta-d{margin-top:.5rem}
+.vid-mini .vm-r{grid-template-columns:repeat(3,110px);gap:10px}
+.vid-mini .vm-r figcaption{font-size:.7rem;line-height:1.3}
+@media (max-width:760px){.svc.vid-mini{grid-template-columns:1fr;padding:1.3rem 1.1rem;gap:1.2rem}.vid-mini .vm-r{display:grid;overflow:visible;grid-template-columns:repeat(3,minmax(0,1fr))}.vid-mini .vm-r figure{flex:none}}
 </style>
 </head>
 <body>
@@ -672,47 +682,19 @@ footer a{color:inherit;text-underline-offset:3px}
 
   <div class="svc-sep" aria-hidden="true"><span>a k tomu</span></div>
 
-  <div class="svc svc-vid" id="videa">
-    <header class="svc-h">
-      <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg></span>
-      <div><h2>Krátká prodejní videa</h2></div>
-      <span class="svc-tag">500 Kč / video</span>
-    </header>
-  <section class="rv">
-    <ul>
-      <li>15–30 s, český dabing</li>
-      <li>Pro Instagram, TikTok i Facebook</li>
-    </ul>
-  </section>
-
-  <section class="rv">
-    <h3 class="sub-h">Ukázky našich videí</h3>
-    <div class="reels">
+  <div class="svc svc-vid vid-mini" id="videa">
+    <div class="vm-l">
+      <h2>Krátká prodejní videa</h2>
+      <p class="vm-p"><b>500 Kč</b> <span>/ video</span></p>
+      <p class="vm-t">15–30 s na výšku s českým dabingem pro Instagram, TikTok i Facebook. Z Vašich produktů nebo fotek, čisté video bez vodoznaku po zaplacení.</p>
+      <p class="vm-t"><b>Více videí?</b> Při pravidelném odběru nebo při odběru většího počtu videí pro Vás máme speciální cenu.</p>
+      <a class="cta-d" href="#poptavka" data-sluzba="Krátká videa">Chci ukázku videa zdarma <span>→</span></a>
+    </div>
+    <div class="reels vm-r">
       <figure><video src="https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@efdc308ee48764e9cccc75d6a059b99acc1bc6a9/deploy/videa/kavamonro.mp4" poster="https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@efdc308ee48764e9cccc75d6a059b99acc1bc6a9/deploy/videa/kavamonro.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro pražírnu Káva Monro" title="Krátké prodejní video pro pražírnu Káva Monro"></video><figcaption>Káva Monro · pražírna kávy</figcaption></figure>
       <figure><video src="https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@efdc308ee48764e9cccc75d6a059b99acc1bc6a9/deploy/videa/mircinamydla.mp4" poster="https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@efdc308ee48764e9cccc75d6a059b99acc1bc6a9/deploy/videa/mircinamydla.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro Mirčina mýdla" title="Krátké prodejní video pro Mirčina mýdla"></video><figcaption>Mirčina mýdla · ruční mýdla</figcaption></figure>
       <figure><video src="https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@efdc308ee48764e9cccc75d6a059b99acc1bc6a9/deploy/videa/naturescandles.mp4" poster="https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@efdc308ee48764e9cccc75d6a059b99acc1bc6a9/deploy/videa/naturescandles.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro Nature’s Candles" title="Krátké prodejní video pro Nature’s Candles"></video><figcaption>Nature’s Candles · svíčky</figcaption></figure>
     </div>
-  </section>
-
-  <section class="price rv">
-    <div class="label">Cena za video</div>
-    <div class="amount">500 Kč <small>/ 1 video</small></div>
-    <div class="app">
-      <b>Proč se to vyplatí</b>
-      <p>Jedno video za 500 Kč může Vaší firmě přivést desítky nových zákazníků.</p>
-      <p>Zůstane na Vašich sítích a pracuje pro Vás dál, každý den.</p>
-    </div>
-    <h3 class="inc-h">V ceně je</h3>
-    <ul class="inc">
-      <li>Video 15–30 s na výšku pro Instagram, TikTok i Facebook</li>
-      <li>Námět, střih a český dabing</li>
-      <li>Z Vašich produktů nebo fotek</li>
-      <li>Čisté video bez vodoznaku po zaplacení</li>
-    </ul>
-    <p class="note">Platíte jen za hotová videa, žádný paušál.</p>
-    <p class="fast"><b>Více videí?</b> Při pravidelném odběru nebo při odběru většího počtu videí pro Vás máme speciální cenu.</p>
-    <a class="cta-d" href="#poptavka" data-sluzba="Krátká videa">Chci ukázku videa zdarma <span>→</span></a>
-  </section>
   </div>
 
 
