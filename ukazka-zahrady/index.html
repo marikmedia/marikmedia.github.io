@@ -100,6 +100,34 @@ form.f button{justify-self:start;background:var(--ink);color:var(--paper);border
 .toast.on{opacity:1}
 .mm{position:fixed;left:12px;bottom:12px;z-index:99;background:rgba(17,17,17,.92);color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:8px 12px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.25)}
 
+
+main{max-width:none}
+.view:not(#v-uvod),.after{max-width:1040px}
+.scene{height:420vh;margin:-44px calc(-1*clamp(22px,5vw,80px)) 0;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#e9e7dc}
+.L{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 64%;will-change:transform,opacity}
+.gate .leafL{transform-origin:640px 0;transform-box:view-box}
+.gate .leafR{transform-origin:960px 0;transform-box:view-box}
+.cap{position:absolute;left:0;right:0;text-align:center;padding:0 24px;opacity:0;will-change:opacity,transform}
+.cap h1{margin:0 auto;max-width:18ch}
+.c1{top:10vh;color:#f1ecdf}.c1 .lab,.c1 .hint{color:#cfd6c4}.c1 .hint::after{background:#f1ecdf}.c2{top:12vh}.c3{top:9vh}
+.c1 h1{font-size:clamp(48px,8vw,110px);margin-top:10px}
+.cap h2{margin:0 auto;max-width:22ch}
+.c3 .cta{background:var(--paper);padding:12px 20px;border:1px solid var(--ink);margin-top:22px}
+.hint{margin-top:14px;font-size:14px;color:var(--soft);letter-spacing:.02em}
+.hint::after{content:"";display:block;width:1px;height:40px;background:var(--ink);margin:12px auto 0;animation:hint 2.4s ease-in-out infinite;transform-origin:top}
+@keyframes hint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.after{padding-top:70px}
+.intro2{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;border-bottom:1px solid var(--hair);padding-bottom:40px}
+.intro2 .lede{margin:0}
+.sect{margin-top:80px}
+.rv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:40px}
+.rv3 blockquote{border-top:1px solid var(--ink);padding-top:18px}
+.rv3 p{font-size:19px;font-weight:300;line-height:1.45}
+.rv3 cite{display:block;margin-top:14px;font-style:normal}
+.rv3 cite .lab{display:block}
+@media(max-width:900px){.scene{margin:-44px -22px 0}.intro2,.rv3{grid-template-columns:1fr}.stage{top:0}}
+@media (prefers-reduced-motion:reduce){.scene{height:auto}.stage{position:relative}}
 @media(max-width:900px){
  .shell{grid-template-columns:1fr}
  aside{display:none}
@@ -140,23 +168,37 @@ form.f button{justify-self:start;background:var(--ink);color:var(--paper);border
 <main>
 
 <section class="view" id="v-uvod">
-  <div class="intro">
-    <div>
-      <span class="lab">Zahradní architektura · Říčany u Prahy</span>
-      <h1 style="margin-top:18px">Zahrady, které rostou s Vámi a ne proti Vám.</h1>
-      <p class="lede">Navrhuji klidné, přírodní zahrady pro rodinné domy. Takové, které nepotřebují každý víkend sekat, stříhat a zalévat, a přesto vypadají dobře v každém měsíci roku.</p>
-      <a class="cta" href="#zahrady">Prohlédnout zahrady</a>
+  <div class="scene" id="scene">
+    <div class="stage" id="stage">
+      <svg class="L" data-k=".12" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" id="L0"></svg>
+      <svg class="L" data-k=".4" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" id="L1"></svg>
+      <svg class="L" data-k=".95" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" id="L2"></svg>
+      <svg class="L" data-k="2.1" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" id="L3"></svg>
+      <svg class="L gate" data-k="4.2" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" id="L4"></svg>
+      <div class="cap c1"><span class="lab">Hana Podzimková · zahradní architektka</span><h1>Vstupte.</h1><p class="hint">Pomalu scrollujte</p></div>
+      <div class="cap c2"><h2>Každá zahrada začíná prvním krokem za branku.</h2></div>
+      <div class="cap c3"><h1>Zahrady, které rostou s Vámi a ne proti Vám.</h1><a class="cta" href="#zahrady">Prohlédnout realizace</a></div>
     </div>
-    <figure class="plate"><i class="tape l"></i><i class="tape r"></i>
-      <svg class="draw" id="hero-plant" viewBox="0 0 300 380" fill="none" stroke="#2b3027" stroke-width="1.1" stroke-linecap="round"></svg>
-      <figcaption class="tag"><span class="lab">druh</span><b>Dryopteris filix-mas</b><span class="lab">česky</span><span>kapraď samec</span><span class="lab">místo</span><span>stinná část zahrady, Mukařov</span></figcaption>
-    </figure>
   </div>
-  <div class="quote">
-    <span class="lab">Jak pracuji</span>
-    <div>
-      <p>Nejdřív se na zahradu jen dívám. Kudy jde slunce, kde stojí voda, kam chodíte nejčastěji. Teprve pak kreslím.</p>
+  <div class="after">
+    <div class="intro2">
+      <p class="lede">Navrhuji klidné, přírodní zahrady pro rodinné domy v Říčanech a okolí Prahy. Takové, které nepotřebují každý víkend sekat, stříhat a zalévat, a přesto vypadají dobře v každém měsíci roku.</p>
       <a class="cta" href="#sluzby">Co pro Vás udělám</a>
+    </div>
+    <div class="sect">
+      <span class="lab">Ukázky mé práce</span>
+      <h2 style="margin-top:12px">Vybrané realizace</h2>
+      <div class="proj" id="projHome"></div>
+    </div>
+    <div class="sect">
+      <span class="lab">Recenze</span>
+      <h2 style="margin-top:12px">Co říkají majitelé zahrad</h2>
+      <div class="rv3">
+        <blockquote><p>Ze svahu plného plevele je místo, kde trávíme celé léto. A na sekačku sahám jednou za měsíc.</p><cite>Kateřina<span class="lab">zahrada pod lesem, Mukařov</span></cite></blockquote>
+        <blockquote><p>Myslel jsem, že na 90 metrech se nedá nic vymyslet. Paní Podzimková nás přesvědčila o opaku.</p><cite>Tomáš<span class="lab">atrium v řadovce, Praha 10</span></cite></blockquote>
+        <blockquote><p>Louka místo trávníku byl nejlepší nápad. Kvete od dubna do září a bzučí to tam.</p><cite>Jitka a Pavel<span class="lab">louka u stodoly, Strančice</span></cite></blockquote>
+      </div>
+      <p class="lab" style="margin-top:18px">Ukázkové recenze pro účely vzorového webu.</p>
     </div>
   </div>
 </section>
@@ -235,7 +277,6 @@ function umbel(svg){svg.appendChild(el('path',{d:'M100 196 C 98 150, 104 110, 10
 function grass(svg){for(let i=0;i<9;i++){const x=70+i*7,h=120+((i*37)%50),b=(i-4)*9;svg.appendChild(el('path',{d:`M${x} 196 C ${x} ${196-h*.5}, ${x+b*.6} ${196-h*.8}, ${x+b} ${196-h}`}));
   if(i%2==0)for(let k=0;k<6;k++){const t=.78+k*.04,yy=196-h*t,xx=x+b*Math.pow(t,2.2);svg.appendChild(el('path',{d:`M${xx} ${yy} l ${6+k} ${-4}`}))}}}
 function drawIn(svg){svg.classList.remove('drawn');svg.querySelectorAll('path,line,circle,ellipse').forEach(p=>{let L=200;try{L=Math.ceil(p.getTotalLength())+2}catch(e){}p.style.setProperty('--len',L)});void svg.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.add('drawn')))}
-fern($('#hero-plant'),150,370,340,1.6);
 $$('[data-plant]').forEach(s=>{const k=s.dataset.plant;if(k==='fern')fern(s,100,196,180,.9);if(k==='twig')twig(s);if(k==='umbel')umbel(s);if(k==='grass')grass(s)});
 
 /* garden plans */
@@ -269,11 +310,61 @@ const mo=$('#months');M.forEach((m,i)=>{const b=document.createElement('button')
 function month(i){$$('#months button').forEach((b,j)=>b.classList.toggle('on',i===j));const m=M[i],d=$('#mdet');d.style.animation='none';void d.offsetWidth;d.style.animation='fade 1.2s ease';d.innerHTML=`<div><h3>${m[0]}</h3><p class="season">${m[1]}</p></div><ul>${m[2].map(x=>`<li>${x}</li>`).join('')}</ul>`}
 month(new Date().getMonth());
 
+
+/* garden scene */
+(function(){
+const S=(id,h)=>document.getElementById(id).innerHTML=h;
+const tree=(x,y,r,c1,c2)=>{let h=`<path d="M${x} ${y} v${r*1.1}" stroke="#4a3f33" stroke-width="${Math.max(2,r/9)}"/>`;const n=7;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=r*(.55+((i*37)%10)/25);h+=`<circle cx="${x+Math.cos(a)*r*.45}" cy="${y-r*.35+Math.sin(a)*r*.35}" r="${rr*.6}" fill="${i%2?c1:c2}"/>`}return h+`<circle cx="${x}" cy="${y-r*.4}" r="${r*.55}" fill="${c1}"/>`};
+let seedv=3;const R=()=>(seedv=(seedv*9301+49297)%233280)/233280;
+// L0 sky + far hills
+S('L0',`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6e7df"/><stop offset=".6" stop-color="#eeeadf"/><stop offset="1" stop-color="#e4e2d2"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#sky)"/><circle cx="1180" cy="300" r="70" fill="#f6efdc"/><path d="M0 610 C 260 540, 480 580, 700 560 S 1200 520, 1600 590 V1000 H0Z" fill="#c9cdb6"/><path d="M0 650 C 300 610, 600 640, 900 620 S 1350 600, 1600 640 V1000 H0Z" fill="#b5bd9d"/>`);
+// L1 distant: pavilion, pond, tree line
+let l1='';for(let i=0;i<16;i++){const x=40+i*100+R()*40;l1+=tree(x,600-R()*20,38+R()*18,'#8d9c78','#7f8f6c')}
+l1+=`<rect x="0" y="626" width="1600" height="400" fill="#a7b28d"/><rect x="560" y="636" width="180" height="14" rx="7" fill="#6d7f5d"/><rect x="860" y="636" width="180" height="14" rx="7" fill="#6d7f5d"/>
+<g transform="translate(800 560)"><path d="M-70 40 L0 -10 L70 40Z" fill="#5b5146"/><rect x="-56" y="40" width="112" height="46" fill="#efe9da"/><rect x="-50" y="40" width="6" height="46" fill="#5b5146"/><rect x="44" y="40" width="6" height="46" fill="#5b5146"/><rect x="-14" y="52" width="28" height="34" fill="#3f4a3a"/></g>`;
+S('L1',l1);
+// L2 mid: path, beds, trees
+let l2=`<path d="M780 640 L820 640 L1040 1000 L560 1000Z" fill="#ddd3bf"/>`;
+for(let i=0;i<9;i++){const t=i/9,y=650+t*t*360,w=20+t*230;l2+=`<path d="M${800-w} ${y} H${800+w}" stroke="#c8bda6" stroke-width="${1+t*3}"/>`}
+l2+=tree(470,640,90,'#5f7853','#6f8a5f')+tree(1150,630,110,'#56704b','#6f8a5f')+tree(300,700,70,'#6f8a5f','#7d9669')+tree(1330,700,80,'#5f7853','#7d9669');
+l2+=`<path d="M0 760 C 300 700, 560 690, 700 680 L 560 1000 H0Z" fill="#8fa27a"/><path d="M1600 760 C 1300 700, 1040 690, 900 680 L 1040 1000 H1600Z" fill="#8fa27a"/>`;
+for(let i=0;i<70;i++){const side=i%2?1:-1,t=R(),x=800+side*(150+t*600),y=700+R()*80+t*120;l2+=`<circle cx="${x}" cy="${y}" r="${3+t*5}" fill="${['#b8673f','#efe6d0','#8b86b5','#d9b54a'][i%4]}"/>`}
+S('L2',l2);
+// L3 near beds + grasses + stepping stones
+let l3=`<path d="M0 820 C 200 790, 420 790, 610 800 L 420 1000 H0Z" fill="#6f8a5f"/><path d="M1600 820 C 1400 790, 1180 790, 990 800 L 1180 1000 H1600Z" fill="#6f8a5f"/>`;
+for(let i=0;i<5;i++){const y=820+i*40,w=60+i*26;l3+=`<ellipse cx="${800+(i%2?14:-14)}" cy="${y}" rx="${w}" ry="${10+i*5}" fill="#cfc4ad" stroke="#b9ad95"/>`}
+for(let i=0;i<140;i++){const side=i%2?1:-1,x=800+side*(230+R()*620),y=800+R()*200,h=40+R()*90;l3+=`<path d="M${x} ${y} q ${side*8} ${-h*.5} ${side*(10+R()*16)} ${-h}" stroke="${i%3?'#4f6a45':'#a39a63'}" stroke-width="2" fill="none"/>`}
+for(let i=0;i<40;i++){const side=i%2?1:-1,x=800+side*(260+R()*560),y=780+R()*180;l3+=`<circle cx="${x}" cy="${y}" r="${5+R()*5}" fill="${['#c37b4e','#f1ebdb','#9790c2'][i%3]}"/>`}
+S('L3',l3);
+// L4 hedge wall with arch + gate
+let g=`<path d="M0 0 H1600 V1000 H0Z M560 1000 V430 C 560 260, 1040 260, 1040 430 V1000Z" fill="#2f4532" fill-rule="evenodd"/>`;
+for(let i=0;i<1400;i++){const x=R()*1600,y=R()*1000;if(x>548&&x<1052&&y>262)continue;const a=R()*180;g+=`<ellipse cx="${x}" cy="${y}" rx="${5+R()*5}" ry="${2+R()*2}" transform="rotate(${a} ${x} ${y})" fill="${['#34503a','#2a4130','#3d5a3f','#28392b'][i%4]}"/>`}
+g+=`<path d="M560 1000 V430 C 560 260, 1040 260, 1040 430 V1000" fill="none" stroke="#1f2f22" stroke-width="18"/>`;
+const leaf=(x0,dir,cls)=>{let h=`<g class="${cls}"><rect x="${dir>0?x0:x0-240}" y="470" width="240" height="530" fill="none" stroke="#1b1d1a" stroke-width="10"/>`;for(let k=1;k<8;k++){const x=dir>0?x0+k*30:x0-k*30;h+=`<line x1="${x}" y1="470" x2="${x}" y2="1000" stroke="#1b1d1a" stroke-width="5"/>`}h+=`<path d="M${dir>0?x0:x0-240} 600 H${dir>0?x0+240:x0}" stroke="#1b1d1a" stroke-width="8"/>`;return h+'</g>'};
+g+=leaf(560,1,'leafL')+leaf(1040,-1,'leafR');
+S('L4',g);
+const Ls=[...document.querySelectorAll('.L')],cap=[...document.querySelectorAll('.cap')],lL=document.querySelector('.leafL'),lR=document.querySelector('.leafR');
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),seg=(p,a,b)=>cl((p-a)/(b-a),0,1),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const fade=(p,a,b,c,d)=>Math.min(seg(p,a,b),1-seg(p,c,d));
+function frame(){if(!document.getElementById('v-uvod').classList.contains('on'))return;
+ const sc=document.getElementById('scene'),r=sc.getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight),0,1);
+ const open=ease(seg(p,.05,.3));lL.style.transform=`scaleX(${1-open*.92})`;lR.style.transform=`scaleX(${1-open*.92})`;
+ const z=ease(seg(p,.2,.95));
+ Ls.forEach(l=>{const k=+l.dataset.k;l.style.transform=`scale(${1+z*k})`;});
+ Ls[4].style.opacity=1-seg(p,.5,.7);Ls[3].style.opacity=1-seg(p,.85,1)*.9;
+ cap[0].style.opacity=1-seg(p,.03,.12);cap[1].style.opacity=fade(p,.3,.4,.55,.65);cap[2].style.opacity=seg(p,.8,.92);
+ cap[1].style.transform=`translateY(${(1-seg(p,.3,.4))*20}px)`;cap[2].style.transform=`translateY(${(1-seg(p,.8,.92))*20}px)`;
+ cap[2].style.pointerEvents=p>.85?'auto':'none'}
+addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});addEventListener('resize',frame);
+window._gardenFrame=frame;frame();
+})();
+const ph=document.getElementById('projHome');P.forEach((p,i)=>{const b=document.createElement('a');b.className='pj';b.href='#zahrady';b.style.textDecoration='none';b.innerHTML=`<div class="plate"></div><h3>${p.n}</h3><span class="lab">${p.m}</span>`;b.querySelector('.plate').appendChild(plan(p,false));b.addEventListener('click',()=>setTimeout(()=>openP(i,true),50));ph.appendChild(b)});
+
 /* router */
 const V=['uvod','sluzby','zahrady','kalendar','kontakt'];const drawnOnce={};
 function show(id){if(!V.includes(id))id='uvod';$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));$$('#idx a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));$('#mnav').classList.remove('open');scrollTo(0,0);
  const v=$('#v-'+id);if(!drawnOnce[id]){drawnOnce[id]=1;v.querySelectorAll('svg.draw').forEach(drawIn)}
- if(id==='zahrady'&&!$('#detail').innerHTML)openP(0)}
+ if(id==='zahrady'&&!$('#detail').innerHTML)openP(0);if(id==='uvod'&&window._gardenFrame)window._gardenFrame()}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 $('#mb').onclick=()=>$('#mnav').classList.toggle('open');
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3500)};
