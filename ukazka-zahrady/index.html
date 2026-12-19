@@ -362,7 +362,7 @@ addEventListener('keydown',e=>{if(playing&&/^(ArrowDown|PageDown|Space| |End)$/.
 addEventListener('scroll',()=>{if(!played&&!playing&&scrollY>20)play()},{passive:true});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){played=true;P=1}
 addEventListener('resize',()=>{size();last=-1;frame()});
-window._gardenFrame=()=>{size();last=-1;frame()};frame();
+window._gardenFrame=()=>{size();last=-1;frame()};window._setP=v=>{P=v;last=-1;frame()};frame();
 })();
 const ph=document.getElementById('projHome');P.forEach((p,i)=>{const b=document.createElement('a');b.className='pj';b.href='#zahrady';b.style.textDecoration='none';b.innerHTML=`<div class="pimg"><img src="https://images.unsplash.com/${p.img}?auto=format&fit=crop&w=900&h=640&q=75" alt="${p.n}" loading="lazy"></div><h3>${p.n}</h3><span class="lab">${p.m}</span>`;b.addEventListener('click',()=>setTimeout(()=>openP(i,true),50));ph.appendChild(b)});
 
