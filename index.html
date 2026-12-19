@@ -734,7 +734,7 @@ footer a{color:inherit;text-underline-offset:3px}
           <input type="hidden" name="sluzba" value="Web"><label><input type="checkbox" class="qf-s" value="Web" checked> Web</label>
           <label><input type="checkbox" class="qf-s" value="Krátká videa"> Krátká videa</label><label><input type="checkbox" class="qf-s" value="Automatizace"> Automatizace</label><em class="qf-e">Vyberte prosím aspoň jednu možnost.</em>
         </fieldset>
-        <label class="qf-auto" hidden>Jaký problém nebo zdlouhavou práci by měl program za Vás řešit nebo urychlit? *<textarea name="problem" rows="3" maxlength="1000" placeholder="Např. ručně přepisujeme objednávky z e-mailů do tabulky, zabere to 2 hodiny denně…"></textarea><em class="qf-e">Popište prosím, co by měl program řešit (20–1000 znaků, aspoň 3 slova).</em></label>
+        <label class="qf-auto" hidden>Jaký proces ve Vaší firmě byste potřebovali urychlit? *<textarea name="proces" rows="3" maxlength="1000" placeholder="Např. ručně přepisujeme objednávky z e-mailů do tabulky, zabere to 2 hodiny denně…"></textarea><em class="qf-e">Popište prosím proces, který chcete urychlit (20–1000 znaků, aspoň 3 slova).</em></label>
         <div class="qf-g">
           <label>Jméno a příjmení *<input name="name" required autocomplete="name" minlength="2" maxlength="60" pattern="[A-Za-zÀ-žА-яЁё][A-Za-zÀ-žА-яЁё .'’\-]{1,79}" placeholder="Jan Novák"><em class="qf-e">Zadejte skutečné jméno (jen písmena, 2–60 znaků).</em></label>
           <label>E‑mail *<input name="email" type="email" required autocomplete="email" maxlength="80" inputmode="email" placeholder="jan@firma.cz"><em class="qf-e">Zadejte platný e‑mail, např. jan@firma.cz.</em></label>
@@ -947,7 +947,7 @@ var b=document.getElementById("ccl");if(b)b.addEventListener("click",function(){
 (function(){var f=document.getElementById("poptavka");if(!f)return;var m=f.querySelector(".qf-msg"),b=f.querySelector(".qf-btn"),sub=f.querySelector("[name=subject]");
 var MAIL="marikmedia.cz@gmail.com";
 var SL=f.querySelectorAll(".qf-s"),slH=f.querySelector("[name=sluzba]");
-function setSub(){var v=[].filter.call(SL,function(c){return c.checked}).map(function(c){return c.value});slH.value=v.join(" + ");sub.value=v.indexOf("Web")>=0?"Ukázka webu zdarma":v.indexOf("Krátká videa")>=0?"Ukázka prodejního videa zdarma":"Poptávka automatizace";var fs=f.querySelector(".qf-sel");if(v.length&&fs.classList.contains("has-e"))fs.classList.remove("has-e");var au=v.indexOf("Automatizace")>=0,AL=f.querySelector(".qf-auto"),AT=f.problem;AL.hidden=!au;AT.required=au;AT.disabled=!au;if(!au){AT.classList.remove("bad");AL.classList.remove("has-e")}}
+function setSub(){var v=[].filter.call(SL,function(c){return c.checked}).map(function(c){return c.value});slH.value=v.join(" + ");sub.value=v.indexOf("Web")>=0?"Ukázka webu zdarma":v.indexOf("Krátká videa")>=0?"Ukázka prodejního videa zdarma":"Poptávka automatizace";var fs=f.querySelector(".qf-sel");if(v.length&&fs.classList.contains("has-e"))fs.classList.remove("has-e");var au=v.indexOf("Automatizace")>=0,AL=f.querySelector(".qf-auto"),AT=f.proces;AL.hidden=!au;AT.required=au;AT.disabled=!au;if(!au){AT.classList.remove("bad");AL.classList.remove("has-e")}}
 SL.forEach(function(r){r.addEventListener("change",setSub)});setSub();
 function fallback(t){m.className="qf-msg err";m.innerHTML=t+' Napište nám prosím přímo na <a href="mailto:'+MAIL+'?subject='+encodeURIComponent(sub.value)+'">'+MAIL+'</a>.'}
 var V="aeiouyáéěíóúůýäöürl",T0=Date.now();
@@ -962,7 +962,7 @@ return 0}
 var RX={name:/^[\p{L}][\p{L} .'’-]{1,59}$/u,email:/^[a-z0-9._%+-]{1,40}@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/i,firma:/^[\p{L}\p{N}][\p{L}\p{N} .,&'’"„“\/()+-]{1,79}$/u};
 function okField(i){var v=(i.value||"").trim();if(i.type==="checkbox")return i.checked;
 if(i.name==="telefon"){var d=v.replace(/\D/g,"");return /^\+?[0-9 ]+$/.test(v)&&d.length>=9&&d.length<=15&&!/(\d)\1{6,}/.test(d)}
-if(i.name==="zprava"||i.name==="problem"){var ws=(v.toLowerCase().match(/[\p{L}\p{N}]{2,}/gu)||[]).filter(function(a,b,c){return c.indexOf(a)===b});return v.length>=20&&v.length<=1000&&ws.length>=3&&!junk(v)}
+if(i.name==="zprava"||i.name==="proces"){var ws=(v.toLowerCase().match(/[\p{L}\p{N}]{2,}/gu)||[]).filter(function(a,b,c){return c.indexOf(a)===b});return v.length>=20&&v.length<=1000&&ws.length>=3&&!junk(v)}
 if(i.name==="name")return RX.name.test(v)&&/[aeiouyáéěíóúůý]/i.test(v)&&!/(.)\1{2,}/i.test(v)&&!junk(v);
 if(i.name==="email"){if(!RX.email.test(v))return false;var lp=v.split("@")[0].toLowerCase().replace(/[^a-z]/g,"");return !/(.)\1{3,}/.test(v.toLowerCase())&&!junk(lp)&&!junk(v.split("@")[1].split(".")[0])}
 if(i.name==="firma")return RX.firma.test(v)&&!junk(v);
@@ -970,7 +970,7 @@ return !!v}
 function mark(i){var ok=okField(i);i.classList.toggle("bad",!ok);var l=i.closest("label");if(l)l.classList.toggle("has-e",!ok);return ok}
 var tel=f.telefon;tel.addEventListener("input",function(){var v=tel.value,p=v.charAt(0)==="+";v=v.replace(/[^0-9 ]/g,"");tel.value=(p?"+":"")+v});
 f.querySelectorAll("[required]").forEach(function(i){i.addEventListener("blur",function(){if(i.value||i.type==="checkbox")mark(i)});i.addEventListener("input",function(){if(i.classList.contains("bad"))mark(i)});i.addEventListener("change",function(){if(i.classList.contains("bad"))mark(i)})});
-var AT0=f.problem;AT0.addEventListener("blur",function(){if(AT0.value)mark(AT0)});AT0.addEventListener("input",function(){if(AT0.classList.contains("bad"))mark(AT0)});
+var AT0=f.proces;AT0.addEventListener("blur",function(){if(AT0.value)mark(AT0)});AT0.addEventListener("input",function(){if(AT0.classList.contains("bad"))mark(AT0)});
 f.addEventListener("submit",function(e){e.preventDefault();setSub();var bad=null;
 var fs=f.querySelector(".qf-sel"),slOk=!!slH.value;fs.classList.toggle("has-e",!slOk);if(!slOk)bad=SL[0];
 f.querySelectorAll("[required]").forEach(function(i){if(!mark(i)&&!bad)bad=i});
