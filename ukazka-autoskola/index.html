@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Fotografie: Unsplash (unsplash.com), Unsplash License: volne pouziti vc. komercniho, bez nutnosti uvedeni autora. -->
 <html lang="cs">
 <head>
 <meta charset="utf-8">
@@ -149,6 +150,10 @@ footer{padding:34px clamp(16px,5vw,64px) 80px;color:var(--dim);font-size:14px;di
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .mm{position:fixed;left:12px;bottom:12px;z-index:99;background:rgba(17,17,17,.92);color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:8px 12px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.25)}
 
+.ph{margin-top:34px;border-radius:14px;overflow:hidden;position:relative}
+.ph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.ph figcaption{position:absolute;left:14px;bottom:14px;background:var(--go);color:#062414;font-weight:800;padding:6px 12px;border-radius:999px;font-size:14px}
+.aph{display:block;width:100%;aspect-ratio:15/7;object-fit:cover;border-radius:12px;margin-top:16px}
 .pill.big{font-size:17px;padding:15px 26px}
 .revs{margin-top:90px}
 .rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -235,6 +240,7 @@ form.apply .bad{border-color:var(--stop)!important;background:#fff4f2!important}
     <div>
       <span class="kick">Proč k nám</span>
       <h2 class="big">Řídit se naučíte tam, kde budete jezdit.</h2>
+      <figure class="ph"><img src="https://images.unsplash.com/photo-1590415018064-0722190fe4cd?auto=format&fit=crop&w=1100&h=760&q=75" alt="Žák autoškoly za volantem"><figcaption>Jízdy v reálném provozu od první hodiny</figcaption></figure>
     </div>
     <ul class="why">
       <li><svg viewBox="0 0 40 40" fill="none" stroke="#22c27a" stroke-width="2.4"><circle cx="20" cy="20" r="16"/><path d="M20 10v10l7 4"/></svg><div><b>Jízdy i večer a o víkendu</b><span>Termíny si rezervujete sami v aplikaci, i v 6 ráno nebo v neděli.</span></div></li>
@@ -324,7 +330,7 @@ form.apply .bad{border-color:var(--stop)!important;background:#fff4f2!important}
 <section class="view" id="v-prihlaska">
   <div class="app-head">
     <div><span class="kick">Přihláška do kurzu</span><h2 class="big">Přihlaste se za 2 minuty.</h2></div>
-    <p>Vyplňte přihlášku a do 24 hodin Vám zavoláme s termínem první jízdy. Nic se neplatí předem.</p>
+    <div><p>Vyplňte přihlášku a do 24 hodin Vám zavoláme s termínem první jízdy. Nic se neplatí předem.</p><img class="aph" src="https://images.unsplash.com/photo-1667020854803-0305af085242?auto=format&fit=crop&w=900&h=420&q=75" alt="Instruktor se žákyní v autě"></div>
   </div>
   <form class="apply" id="apply" novalidate>
     <fieldset class="grp"><legend>Na jakou skupinu chcete řidičské oprávnění? *</legend>

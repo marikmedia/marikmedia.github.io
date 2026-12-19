@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Fotografie: Unsplash (unsplash.com), Unsplash License: volne pouziti vc. komercniho, bez nutnosti uvedeni autora. -->
 <html lang="cs">
 <head>
 <meta charset="utf-8">
@@ -126,6 +127,19 @@ main{max-width:none}
 .rv3 p{font-size:19px;font-weight:300;line-height:1.45}
 .rv3 cite{display:block;margin-top:14px;font-style:normal}
 .rv3 cite .lab{display:block}
+
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 58%;will-change:transform,opacity}
+#ph1,#ph2{opacity:0}
+.shade{position:absolute;inset:0;background:linear-gradient(rgba(20,24,18,.55),rgba(20,24,18,0) 45%,rgba(20,24,18,0) 75%,rgba(20,24,18,.25));pointer-events:none}
+.cap{color:#f4f1e8;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.cap .lab,.cap .hint{color:#e3e6da}.cap .hint::after{background:#f4f1e8}
+.c3 .cta{color:var(--ink);text-shadow:none}
+.sv{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pimg{overflow:hidden;background:var(--paper2)}
+.pimg img{display:block;width:100%;aspect-ratio:7/5;object-fit:cover;transition:transform 1.6s ease}
+.pj:hover .pimg img{transform:scale(1.03)}
+.pimg.big img{aspect-ratio:3/2}
+.plate.small{margin-top:16px;max-width:300px;padding:10px}
 @media(max-width:900px){.scene{margin:-44px -22px 0}.intro2,.rv3{grid-template-columns:1fr}.stage{top:0}}
 @media (prefers-reduced-motion:reduce){.scene{height:auto}.stage{position:relative}}
 @media(max-width:900px){
@@ -170,11 +184,10 @@ main{max-width:none}
 <section class="view" id="v-uvod">
   <div class="scene" id="scene">
     <div class="stage" id="stage">
-      <svg class="L" data-k=".12" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" id="L0"></svg>
-      <svg class="L" data-k=".4" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" id="L1"></svg>
-      <svg class="L" data-k=".95" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" id="L2"></svg>
-      <svg class="L" data-k="2.1" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" id="L3"></svg>
-      <svg class="L gate" data-k="4.2" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" id="L4"></svg>
+      <img class="ph" id="ph0" src="https://images.unsplash.com/photo-1767610077733-dfe810cc5308?auto=format&fit=crop&w=2000&q=75" alt="Průchod v živém plotě do zahrady">
+      <img class="ph" id="ph1" src="https://images.unsplash.com/photo-1695616827909-6f147f22d40f?auto=format&fit=crop&w=2000&q=75" alt="Cesta mezi kvetoucími trvalkami">
+      <img class="ph" id="ph2" src="https://images.unsplash.com/photo-1592756611587-0aeb9d9ae4fd?auto=format&fit=crop&w=2000&q=75" alt="Lavička uprostřed levandulového záhonu">
+      <div class="shade"></div>
       <div class="cap c1"><span class="lab">Hana Podzimková · zahradní architektka</span><h1>Vstupte.</h1><p class="hint">Pomalu scrollujte</p></div>
       <div class="cap c2"><h2>Každá zahrada začíná prvním krokem za branku.</h2></div>
       <div class="cap c3"><h1>Zahrady, které rostou s Vámi a ne proti Vám.</h1><a class="cta" href="#zahrady">Prohlédnout realizace</a></div>
@@ -207,10 +220,10 @@ main{max-width:none}
   <span class="lab">Co dělám</span>
   <h2 style="margin-top:14px">Od první procházky po zahradě až po poslední zasazenou trvalku.</h2>
   <div class="svc">
-    <article><svg class="draw" data-plant="twig" viewBox="0 0 200 200" fill="none" stroke="#2b3027" stroke-width="1"></svg><div><span class="lab">Carpinus betulus</span><h3>Konzultace na místě</h3><p class="price">1 800 Kč / 2 hodiny</p></div><p class="more">Projdeme spolu zahradu, řekneme si, co Vás trápí a co byste chtěli. Odcházíte s poznámkami a jasným dalším krokem, i když dál budete pokračovat sami.</p></article>
-    <article><svg class="draw" data-plant="umbel" viewBox="0 0 200 200" fill="none" stroke="#2b3027" stroke-width="1"></svg><div><span class="lab">Achillea millefolium</span><h3>Návrh zahrady</h3><p class="price">od 14 000 Kč</p></div><p class="more">Studie, osazovací plán a seznam rostlin s množstvím. Kreslím ručně i v počítači, vždy s ohledem na rozpočet, který si na začátku řekneme.</p></article>
-    <article><svg class="draw" data-plant="grass" viewBox="0 0 200 200" fill="none" stroke="#2b3027" stroke-width="1"></svg><div><span class="lab">Stipa tenuissima</span><h3>Realizace</h3><p class="price">dle rozsahu</p></div><p class="more">S prověřenou partou zahradníků zasadíme, co je na papíře. Na stavbě jsem osobně a dohlížím na každý záhon.</p></article>
-    <article><svg class="draw" data-plant="fern" viewBox="0 0 200 200" fill="none" stroke="#2b3027" stroke-width="1"></svg><div><span class="lab">Polypodium vulgare</span><h3>Péče během roku</h3><p class="price">4 návštěvy ročně</p></div><p class="more">Jaro, začátek léta, podzim a zimní řez. Zahrada se usadí a Vy víte, že na ni nikdo nezapomene.</p></article>
+    <article><img class="sv" src="https://images.unsplash.com/photo-1693154629670-ce08bf178ecb?auto=format&fit=crop&w=700&q=75" alt="Konzultace přímo na zahradě" loading="lazy"><div><span class="lab">Carpinus betulus</span><h3>Konzultace na místě</h3><p class="price">1 800 Kč / 2 hodiny</p></div><p class="more">Projdeme spolu zahradu, řekneme si, co Vás trápí a co byste chtěli. Odcházíte s poznámkami a jasným dalším krokem, i když dál budete pokračovat sami.</p></article>
+    <article><img class="sv" src="https://images.unsplash.com/photo-1786477949562-a4f175faff89?auto=format&fit=crop&w=700&q=75" alt="Ručně kreslený návrh zahrady" loading="lazy"><div><span class="lab">Achillea millefolium</span><h3>Návrh zahrady</h3><p class="price">od 14 000 Kč</p></div><p class="more">Studie, osazovací plán a seznam rostlin s množstvím. Kreslím ručně i v počítači, vždy s ohledem na rozpočet, který si na začátku řekneme.</p></article>
+    <article><img class="sv" src="https://images.unsplash.com/photo-1438109382753-8368e7e1e7cf?auto=format&fit=crop&w=700&q=75" alt="Sázení rostlin při realizaci" loading="lazy"><div><span class="lab">Stipa tenuissima</span><h3>Realizace</h3><p class="price">dle rozsahu</p></div><p class="more">S prověřenou partou zahradníků zasadíme, co je na papíře. Na stavbě jsem osobně a dohlížím na každý záhon.</p></article>
+    <article><img class="sv" src="https://images.unsplash.com/photo-1543309959-4d45288d1629?auto=format&fit=crop&w=700&q=75" alt="Stříhání živého plotu" loading="lazy"><div><span class="lab">Polypodium vulgare</span><h3>Péče během roku</h3><p class="price">4 návštěvy ročně</p></div><p class="more">Jaro, začátek léta, podzim a zimní řez. Zahrada se usadí a Vy víte, že na ni nikdo nezapomene.</p></article>
   </div>
 </section>
 
@@ -277,21 +290,21 @@ function umbel(svg){svg.appendChild(el('path',{d:'M100 196 C 98 150, 104 110, 10
 function grass(svg){for(let i=0;i<9;i++){const x=70+i*7,h=120+((i*37)%50),b=(i-4)*9;svg.appendChild(el('path',{d:`M${x} 196 C ${x} ${196-h*.5}, ${x+b*.6} ${196-h*.8}, ${x+b} ${196-h}`}));
   if(i%2==0)for(let k=0;k<6;k++){const t=.78+k*.04,yy=196-h*t,xx=x+b*Math.pow(t,2.2);svg.appendChild(el('path',{d:`M${xx} ${yy} l ${6+k} ${-4}`}))}}}
 function drawIn(svg){svg.classList.remove('drawn');svg.querySelectorAll('path,line,circle,ellipse').forEach(p=>{let L=200;try{L=Math.ceil(p.getTotalLength())+2}catch(e){}p.style.setProperty('--len',L)});void svg.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.add('drawn')))}
-$$('[data-plant]').forEach(s=>{const k=s.dataset.plant;if(k==='fern')fern(s,100,196,180,.9);if(k==='twig')twig(s);if(k==='umbel')umbel(s);if(k==='grass')grass(s)});
+
 
 /* garden plans */
 const P=[
- {n:'Zahrada pod lesem',m:'Mukařov · 1 400 m² · 2023',d:'Svažitá zahrada na okraji lesa. Hlavní přání: méně trávníku, více stínu a místo na čtení. Trávník jsme zmenšili na třetinu a zbytek je lesní podrost s kapradinami, bukovou živou stěnou a mlatovou cestou k lavičce.',t:'Svah, stín, lesní charakter',r:'kapraď samec, bažanka, buk lesní, javor babyka',dr:'3 měsíce',
+ {n:'Zahrada pod lesem',img:'photo-1768055418566-eae5afc8c187',m:'Mukařov · 1 400 m² · 2023',d:'Svažitá zahrada na okraji lesa. Hlavní přání: méně trávníku, více stínu a místo na čtení. Trávník jsme zmenšili na třetinu a zbytek je lesní podrost s kapradinami, bukovou živou stěnou a mlatovou cestou k lavičce.',t:'Svah, stín, lesní charakter',r:'kapraď samec, bažanka, buk lesní, javor babyka',dr:'3 měsíce',
   draw:s=>{s.appendChild(el('rect',{x:10,y:10,width:280,height:200}));s.appendChild(el('rect',{x:30,y:150,width:90,height:46,fill:'#2b3027','fill-opacity':.08}));s.appendChild(el('path',{d:'M75 150 C 90 120, 160 120, 200 90 S 250 50, 262 40'}));s.appendChild(el('path',{d:'M85 150 C 100 128, 165 130, 205 98 S 255 58, 270 46'}));[[60,50,26],[110,40,18],[230,140,22],[260,180,14],[40,90,16]].forEach(([x,y,r])=>{s.appendChild(el('circle',{cx:x,cy:y,r}));s.appendChild(el('circle',{cx:x,cy:y,r:r*.18}))});s.appendChild(el('ellipse',{cx:170,cy:170,rx:50,ry:24,'stroke-dasharray':'2 4'}));s.appendChild(el('rect',{x:256,y:30,width:16,height:8}))}},
- {n:'Atrium v řadovce',m:'Praha 10 · 90 m² · 2024',d:'Malá zahrada za řadovým domem, ze všech stran stěny. Místo trávníku štěrkový záhon s travinami, vícekmenný muchovník uprostřed a dřevěná paluba, která sjednotila výšky.',t:'Malý prostor, nízká údržba',r:'muchovník, kavyl, šalvěj, levandule',dr:'4 týdny',
+ {n:'Atrium v řadovce',img:'photo-1759751048515-42d26d506098',m:'Praha 10 · 90 m² · 2024',d:'Malá zahrada za řadovým domem, ze všech stran stěny. Místo trávníku štěrkový záhon s travinami, vícekmenný muchovník uprostřed a dřevěná paluba, která sjednotila výšky.',t:'Malý prostor, nízká údržba',r:'muchovník, kavyl, šalvěj, levandule',dr:'4 týdny',
   draw:s=>{s.appendChild(el('rect',{x:60,y:10,width:180,height:200}));s.appendChild(el('rect',{x:60,y:150,width:180,height:60,fill:'#2b3027','fill-opacity':.08}));for(let x=66;x<240;x+=10)s.appendChild(el('line',{x1:x,y1:154,x2:x,y2:206}));s.appendChild(el('circle',{cx:150,cy:80,r:34}));[[-14,-8],[10,-12],[2,12]].forEach(([a,b])=>s.appendChild(el('circle',{cx:150+a,cy:80+b,r:6})));for(let i=0;i<34;i++){const x=72+((i*53)%160),y=22+((i*31)%118);if(Math.hypot(x-150,y-80)>40)s.appendChild(el('path',{d:`M${x} ${y} l 3 -6 l 3 6`}))}}},
- {n:'Louka u stodoly',m:'Strančice · 2 600 m² · 2022',d:'Velká venkovská zahrada u přestavěné stodoly. Místo anglického trávníku kvetoucí louka sečená dvakrát ročně, posečené cesty a ovocné stromy starých odrůd. Zahrada, která se o sebe stará sama.',t:'Velká plocha, přírodní, minimální sekání',r:'luční směs, jabloně a hrušně starých odrůd, vrba',dr:'2 sezóny',
+ {n:'Louka u stodoly',img:'photo-1777739685655-a34d335e2329',m:'Strančice · 2 600 m² · 2022',d:'Velká venkovská zahrada u přestavěné stodoly. Místo anglického trávníku kvetoucí louka sečená dvakrát ročně, posečené cesty a ovocné stromy starých odrůd. Zahrada, která se o sebe stará sama.',t:'Velká plocha, přírodní, minimální sekání',r:'luční směs, jabloně a hrušně starých odrůd, vrba',dr:'2 sezóny',
   draw:s=>{s.appendChild(el('path',{d:'M10 10 H 290 V 210 H 10 Z'}));s.appendChild(el('rect',{x:24,y:24,width:70,height:44,fill:'#2b3027','fill-opacity':.08}));s.appendChild(el('path',{d:'M94 46 C 150 60, 140 120, 200 130 S 270 170, 280 200'}));s.appendChild(el('path',{d:'M94 58 C 140 72, 128 132, 194 142 S 260 182, 268 206'}));[[150,40],[190,40],[230,40],[150,80],[230,80],[60,140],[100,170],[60,190]].forEach(([x,y])=>{s.appendChild(el('circle',{cx:x,cy:y,r:12}));s.appendChild(el('line',{x1:x-4,y1:y,x2:x+4,y2:y}))});for(let i=0;i<60;i++){const x=20+((i*71)%260),y=100+((i*37)%104);if(x<130||y<120)s.appendChild(el('path',{d:`M${x} ${y} l 2 -4`}))}}},
 ];
 function plan(p,big){const s=el('svg',{viewBox:'0 0 300 220',fill:'none',stroke:'#2b3027','stroke-width':big?1.1:1,class:'draw'});p.draw(s);return s}
 const pr=$('#proj');
-P.forEach((p,i)=>{const b=document.createElement('button');b.className='pj';b.innerHTML=`<div class="plate"></div><h3>${p.n}</h3><span class="lab">${p.m}</span>`;b.querySelector('.plate').appendChild(plan(p));b.onclick=()=>openP(i,true);pr.appendChild(b)});
-function openP(i,scroll){const p=P[i],d=$('#detail');d.innerHTML=`<div class="plate"></div><div><span class="lab">${p.m}</span><h2 style="font-size:34px;margin-top:8px">${p.n}</h2><p style="margin-top:16px;color:#474b42">${p.d}</p><dl><dt>zadání</dt><dd>${p.t}</dd><dt>rostliny</dt><dd>${p.r}</dd><dt>realizace</dt><dd>${p.dr}</dd></dl><div class="legend lab"><span><i style="background:rgba(43,48,39,.1)"></i>dům, terasa</span><span><i style="border-radius:50%"></i>strom</span><span><i style="border-style:dashed"></i>záhon</span></div></div>`;const s=plan(p,true);d.querySelector('.plate').appendChild(s);drawIn(s);if(scroll)d.scrollIntoView({behavior:'smooth',block:'start'})}
+P.forEach((p,i)=>{const b=document.createElement('button');b.className='pj';b.innerHTML=`<div class="pimg"><img src="https://images.unsplash.com/${p.img}?auto=format&fit=crop&w=900&h=640&q=75" alt="${p.n}" loading="lazy"></div><h3>${p.n}</h3><span class="lab">${p.m}</span>`;b.onclick=()=>openP(i,true);pr.appendChild(b)});
+function openP(i,scroll){const p=P[i],d=$('#detail');d.innerHTML=`<div><div class="pimg big"><img src="https://images.unsplash.com/${p.img}?auto=format&fit=crop&w=1400&q=78" alt="${p.n}"></div><div class="plate small"></div></div><div><span class="lab">${p.m}</span><h2 style="font-size:34px;margin-top:8px">${p.n}</h2><p style="margin-top:16px;color:#474b42">${p.d}</p><dl><dt>zadání</dt><dd>${p.t}</dd><dt>rostliny</dt><dd>${p.r}</dd><dt>realizace</dt><dd>${p.dr}</dd></dl><div class="legend lab"><span><i style="background:rgba(43,48,39,.1)"></i>dům, terasa</span><span><i style="border-radius:50%"></i>strom</span><span><i style="border-style:dashed"></i>záhon</span></div></div>`;const s=plan(p,true);d.querySelector('.plate').appendChild(s);drawIn(s);if(scroll)d.scrollIntoView({behavior:'smooth',block:'start'})}
 
 /* calendar */
 const M=[['Leden','Zima. Čas plánovat.',['Objednat osivo a hlízy na jaro','Setřást mokrý sníh z jehličnanů','Navrhnout změny, dokud je zahrada „čitelná“']],
@@ -311,54 +324,23 @@ function month(i){$$('#months button').forEach((b,j)=>b.classList.toggle('on',i=
 month(new Date().getMonth());
 
 
-/* garden scene */
+/* garden scene: photo walk-in */
 (function(){
-const S=(id,h)=>document.getElementById(id).innerHTML=h;
-const tree=(x,y,r,c1,c2)=>{let h=`<path d="M${x} ${y} v${r*1.1}" stroke="#4a3f33" stroke-width="${Math.max(2,r/9)}"/>`;const n=7;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=r*(.55+((i*37)%10)/25);h+=`<circle cx="${x+Math.cos(a)*r*.45}" cy="${y-r*.35+Math.sin(a)*r*.35}" r="${rr*.6}" fill="${i%2?c1:c2}"/>`}return h+`<circle cx="${x}" cy="${y-r*.4}" r="${r*.55}" fill="${c1}"/>`};
-let seedv=3;const R=()=>(seedv=(seedv*9301+49297)%233280)/233280;
-// L0 sky + far hills
-S('L0',`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6e7df"/><stop offset=".6" stop-color="#eeeadf"/><stop offset="1" stop-color="#e4e2d2"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#sky)"/><circle cx="1180" cy="300" r="70" fill="#f6efdc"/><path d="M0 610 C 260 540, 480 580, 700 560 S 1200 520, 1600 590 V1000 H0Z" fill="#c9cdb6"/><path d="M0 650 C 300 610, 600 640, 900 620 S 1350 600, 1600 640 V1000 H0Z" fill="#b5bd9d"/>`);
-// L1 distant: pavilion, pond, tree line
-let l1='';for(let i=0;i<16;i++){const x=40+i*100+R()*40;l1+=tree(x,600-R()*20,38+R()*18,'#8d9c78','#7f8f6c')}
-l1+=`<rect x="0" y="626" width="1600" height="400" fill="#a7b28d"/><rect x="560" y="636" width="180" height="14" rx="7" fill="#6d7f5d"/><rect x="860" y="636" width="180" height="14" rx="7" fill="#6d7f5d"/>
-<g transform="translate(800 560)"><path d="M-70 40 L0 -10 L70 40Z" fill="#5b5146"/><rect x="-56" y="40" width="112" height="46" fill="#efe9da"/><rect x="-50" y="40" width="6" height="46" fill="#5b5146"/><rect x="44" y="40" width="6" height="46" fill="#5b5146"/><rect x="-14" y="52" width="28" height="34" fill="#3f4a3a"/></g>`;
-S('L1',l1);
-// L2 mid: path, beds, trees
-let l2=`<path d="M780 640 L820 640 L1040 1000 L560 1000Z" fill="#ddd3bf"/>`;
-for(let i=0;i<9;i++){const t=i/9,y=650+t*t*360,w=20+t*230;l2+=`<path d="M${800-w} ${y} H${800+w}" stroke="#c8bda6" stroke-width="${1+t*3}"/>`}
-l2+=tree(470,640,90,'#5f7853','#6f8a5f')+tree(1150,630,110,'#56704b','#6f8a5f')+tree(300,700,70,'#6f8a5f','#7d9669')+tree(1330,700,80,'#5f7853','#7d9669');
-l2+=`<path d="M0 760 C 300 700, 560 690, 700 680 L 560 1000 H0Z" fill="#8fa27a"/><path d="M1600 760 C 1300 700, 1040 690, 900 680 L 1040 1000 H1600Z" fill="#8fa27a"/>`;
-for(let i=0;i<70;i++){const side=i%2?1:-1,t=R(),x=800+side*(150+t*600),y=700+R()*80+t*120;l2+=`<circle cx="${x}" cy="${y}" r="${3+t*5}" fill="${['#b8673f','#efe6d0','#8b86b5','#d9b54a'][i%4]}"/>`}
-S('L2',l2);
-// L3 near beds + grasses + stepping stones
-let l3=`<path d="M0 820 C 200 790, 420 790, 610 800 L 420 1000 H0Z" fill="#6f8a5f"/><path d="M1600 820 C 1400 790, 1180 790, 990 800 L 1180 1000 H1600Z" fill="#6f8a5f"/>`;
-for(let i=0;i<5;i++){const y=820+i*40,w=60+i*26;l3+=`<ellipse cx="${800+(i%2?14:-14)}" cy="${y}" rx="${w}" ry="${10+i*5}" fill="#cfc4ad" stroke="#b9ad95"/>`}
-for(let i=0;i<140;i++){const side=i%2?1:-1,x=800+side*(230+R()*620),y=800+R()*200,h=40+R()*90;l3+=`<path d="M${x} ${y} q ${side*8} ${-h*.5} ${side*(10+R()*16)} ${-h}" stroke="${i%3?'#4f6a45':'#a39a63'}" stroke-width="2" fill="none"/>`}
-for(let i=0;i<40;i++){const side=i%2?1:-1,x=800+side*(260+R()*560),y=780+R()*180;l3+=`<circle cx="${x}" cy="${y}" r="${5+R()*5}" fill="${['#c37b4e','#f1ebdb','#9790c2'][i%3]}"/>`}
-S('L3',l3);
-// L4 hedge wall with arch + gate
-let g=`<path d="M0 0 H1600 V1000 H0Z M560 1000 V430 C 560 260, 1040 260, 1040 430 V1000Z" fill="#2f4532" fill-rule="evenodd"/>`;
-for(let i=0;i<1400;i++){const x=R()*1600,y=R()*1000;if(x>548&&x<1052&&y>262)continue;const a=R()*180;g+=`<ellipse cx="${x}" cy="${y}" rx="${5+R()*5}" ry="${2+R()*2}" transform="rotate(${a} ${x} ${y})" fill="${['#34503a','#2a4130','#3d5a3f','#28392b'][i%4]}"/>`}
-g+=`<path d="M560 1000 V430 C 560 260, 1040 260, 1040 430 V1000" fill="none" stroke="#1f2f22" stroke-width="18"/>`;
-const leaf=(x0,dir,cls)=>{let h=`<g class="${cls}"><rect x="${dir>0?x0:x0-240}" y="470" width="240" height="530" fill="none" stroke="#1b1d1a" stroke-width="10"/>`;for(let k=1;k<8;k++){const x=dir>0?x0+k*30:x0-k*30;h+=`<line x1="${x}" y1="470" x2="${x}" y2="1000" stroke="#1b1d1a" stroke-width="5"/>`}h+=`<path d="M${dir>0?x0:x0-240} 600 H${dir>0?x0+240:x0}" stroke="#1b1d1a" stroke-width="8"/>`;return h+'</g>'};
-g+=leaf(560,1,'leafL')+leaf(1040,-1,'leafR');
-S('L4',g);
-const Ls=[...document.querySelectorAll('.L')],cap=[...document.querySelectorAll('.cap')],lL=document.querySelector('.leafL'),lR=document.querySelector('.leafR');
+const ph=[0,1,2].map(i=>document.getElementById('ph'+i)),cap=[...document.querySelectorAll('.cap')];
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),seg=(p,a,b)=>cl((p-a)/(b-a),0,1),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const fade=(p,a,b,c,d)=>Math.min(seg(p,a,b),1-seg(p,c,d));
 function frame(){if(!document.getElementById('v-uvod').classList.contains('on'))return;
  const sc=document.getElementById('scene'),r=sc.getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight),0,1);
- const open=ease(seg(p,.05,.3));lL.style.transform=`scaleX(${1-open*.92})`;lR.style.transform=`scaleX(${1-open*.92})`;
- const z=ease(seg(p,.2,.95));
- Ls.forEach(l=>{const k=+l.dataset.k;l.style.transform=`scale(${1+z*k})`;});
- Ls[4].style.opacity=1-seg(p,.5,.7);Ls[3].style.opacity=1-seg(p,.85,1)*.9;
- cap[0].style.opacity=1-seg(p,.03,.12);cap[1].style.opacity=fade(p,.3,.4,.55,.65);cap[2].style.opacity=seg(p,.8,.92);
- cap[1].style.transform=`translateY(${(1-seg(p,.3,.4))*20}px)`;cap[2].style.transform=`translateY(${(1-seg(p,.8,.92))*20}px)`;
- cap[2].style.pointerEvents=p>.85?'auto':'none'}
+ ph[0].style.transform=`scale(${1+ease(seg(p,0,.42))*1.9})`;ph[0].style.opacity=1-seg(p,.28,.42);
+ ph[1].style.transform=`scale(${1.12+ease(seg(p,.28,.76))*.7})`;ph[1].style.opacity=seg(p,.28,.42)*(1-seg(p,.62,.76));
+ ph[2].style.transform=`scale(${1.3-ease(seg(p,.62,1))*.3})`;ph[2].style.opacity=seg(p,.62,.76);
+ cap[0].style.opacity=1-seg(p,.03,.14);cap[1].style.opacity=fade(p,.32,.42,.56,.66);cap[2].style.opacity=seg(p,.82,.94);
+ cap[1].style.transform=`translateY(${(1-seg(p,.32,.42))*20}px)`;cap[2].style.transform=`translateY(${(1-seg(p,.82,.94))*20}px)`;
+ cap[2].style.pointerEvents=p>.86?'auto':'none'}
 addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});addEventListener('resize',frame);
 window._gardenFrame=frame;frame();
 })();
-const ph=document.getElementById('projHome');P.forEach((p,i)=>{const b=document.createElement('a');b.className='pj';b.href='#zahrady';b.style.textDecoration='none';b.innerHTML=`<div class="plate"></div><h3>${p.n}</h3><span class="lab">${p.m}</span>`;b.querySelector('.plate').appendChild(plan(p,false));b.addEventListener('click',()=>setTimeout(()=>openP(i,true),50));ph.appendChild(b)});
+const ph=document.getElementById('projHome');P.forEach((p,i)=>{const b=document.createElement('a');b.className='pj';b.href='#zahrady';b.style.textDecoration='none';b.innerHTML=`<div class="pimg"><img src="https://images.unsplash.com/${p.img}?auto=format&fit=crop&w=900&h=640&q=75" alt="${p.n}" loading="lazy"></div><h3>${p.n}</h3><span class="lab">${p.m}</span>`;b.addEventListener('click',()=>setTimeout(()=>openP(i,true),50));ph.appendChild(b)});
 
 /* router */
 const V=['uvod','sluzby','zahrady','kalendar','kontakt'];const drawnOnce={};
