@@ -104,7 +104,7 @@ form.f button{justify-self:start;background:var(--ink);color:var(--paper);border
 
 main{max-width:none}
 .view:not(#v-uvod),.after{max-width:1040px}
-.scene{height:210vh;margin:-44px calc(-1*clamp(22px,5vw,80px)) 0;position:relative}
+.scene{height:100vh;margin:-44px calc(-1*clamp(22px,5vw,80px)) 0;position:relative}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#e9e7dc}
 .L{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 64%;will-change:transform,opacity}
 .gate .leafL{transform-origin:640px 0;transform-box:view-box}
@@ -187,7 +187,7 @@ main{max-width:none}
       <img class="ph" id="ph0" src="pruchod/f_0001.jpg" alt="Vstup do večerní zahrady přes branku v živém plotě">
       <canvas id="walk" aria-hidden="true"></canvas>
       <div class="shade"></div>
-      <div class="cap c1"><span class="lab">Hana Podzimková · zahradní architektka</span><h1>Vstupte.</h1><p class="hint">Pomalu scrollujte</p></div>
+      <div class="cap c1"><span class="lab">Hana Podzimková · zahradní architektka</span><h1>Vstupte.</h1><p class="hint">Scrollujte</p></div>
       <div class="cap c2"><h2>Každá zahrada začíná prvním krokem za branku.</h2></div>
       <div class="cap c3"><h1>Zahrady, které rostou s Vámi a ne proti Vám.</h1><a class="cta" href="#zahrady">Prohlédnout realizace</a></div>
     </div>
@@ -338,19 +338,30 @@ function near(i,dir){for(let k=i;k>=0&&k<N;k+=dir)if(ok(F[k]))return k;return -1
 function draw(im,a){const W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;g.globalAlpha=a;g.drawImage(im,(W-w)/2,(H-h)*.55,w,h)}
 function size(){const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}
 let last=-1;
-let cur=-1,raf=0;
+let P=0,played=false,playing=false;
 function frame(){if(!document.getElementById('v-uvod').classList.contains('on'))return;
- const sc=document.getElementById('scene'),r=sc.getBoundingClientRect(),tg=cl(-r.top/(r.height-innerHeight),0,1);
- if(cur<0)cur=tg;cur+=(tg-cur)*.16;if(Math.abs(tg-cur)<.0008)cur=tg;const p=cur;
- if(Math.abs(tg-cur)>0&&!raf)raf=requestAnimationFrame(()=>{raf=0;frame()});
+ const p=P;
  if(!cv.width)size();
  const t=p*(N-1),i0=Math.floor(t),f=t-i0;let a=near(i0,-1),b=near(Math.min(i0+1,N-1),1);
  if(a<0&&b<0){}else{if(a<0)a=b;if(b<0)b=a;const key=a+'|'+b+'|'+f.toFixed(3);
   if(key!==last){last=key;draw(F[a],1);if(b!==a){const fa=(t-a)/Math.max(1,b-a);draw(F[b],cl(fa,0,1))}g.globalAlpha=1;poster.style.opacity=0}}
- cap[0].style.opacity=1-seg(p,.04,.16);cap[1].style.opacity=fade(p,.38,.48,.62,.72);cap[2].style.opacity=seg(p,.86,.96);
- cap[1].style.transform=`translateY(${(1-seg(p,.38,.48))*20}px)`;cap[2].style.transform=`translateY(${(1-seg(p,.86,.96))*20}px)`;
+ cap[0].style.opacity=1-seg(p,.02,.12);cap[1].style.opacity=fade(p,.36,.46,.62,.72);cap[2].style.opacity=seg(p,.88,.98);
+ cap[1].style.transform=`translateY(${(1-seg(p,.36,.46))*20}px)`;cap[2].style.transform=`translateY(${(1-seg(p,.88,.98))*20}px)`;
  cap[2].style.pointerEvents=p>.9?'auto':'none'}
-addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});addEventListener('resize',()=>{size();last=-1;frame()});
+const DUR=7000,ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const H=document.documentElement;
+function lock(on){H.style.overflow=on?'hidden':'';document.body.style.overflow=on?'hidden':''}
+function play(){if(played||playing||!document.getElementById('v-uvod').classList.contains('on'))return;playing=true;scrollTo(0,0);lock(true);
+ const t0=performance.now();(function step(now){const x=cl((now-t0)/DUR,0,1);P=ease(x);frame();
+  if(x<1)requestAnimationFrame(step);else{playing=false;played=true;lock(false)}})(t0)}
+const atTop=()=>scrollY<5;
+addEventListener('wheel',e=>{if(playing){e.preventDefault();return}if(!played&&atTop()&&e.deltaY>0){e.preventDefault();play()}},{passive:false});
+let ty=0;addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchmove',e=>{if(playing){e.preventDefault();return}if(!played&&atTop()&&ty-e.touches[0].clientY>8){e.preventDefault();play()}},{passive:false});
+addEventListener('keydown',e=>{if(playing&&/^(ArrowDown|PageDown|Space| |End)$/.test(e.key)){e.preventDefault();return}if(!played&&atTop()&&/^(ArrowDown|PageDown| |End)$/.test(e.key)){e.preventDefault();play()}});
+addEventListener('scroll',()=>{if(!played&&!playing&&scrollY>20)play()},{passive:true});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){played=true;P=1}
+addEventListener('resize',()=>{size();last=-1;frame()});
 window._gardenFrame=()=>{size();last=-1;frame()};frame();
 })();
 const ph=document.getElementById('projHome');P.forEach((p,i)=>{const b=document.createElement('a');b.className='pj';b.href='#zahrady';b.style.textDecoration='none';b.innerHTML=`<div class="pimg"><img src="https://images.unsplash.com/${p.img}?auto=format&fit=crop&w=900&h=640&q=75" alt="${p.n}" loading="lazy"></div><h3>${p.n}</h3><span class="lab">${p.m}</span>`;b.addEventListener('click',()=>setTimeout(()=>openP(i,true),50));ph.appendChild(b)});
