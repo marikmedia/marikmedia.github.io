@@ -325,12 +325,12 @@ month(new Date().getMonth());
 
 /* garden scene: rendered evening walk-in (frames scrubbed by scroll) */
 (function(){
-const N=72,cv=document.getElementById('walk'),g=cv.getContext('2d'),poster=document.getElementById('ph0'),cap=[...document.querySelectorAll('.cap')];
+const N=211,cv=document.getElementById('walk'),g=cv.getContext('2d'),poster=document.getElementById('ph0'),cap=[...document.querySelectorAll('.cap')];
 const F=new Array(N);let loaded=0;
 const src=i=>'pruchod/f_'+String(i+1).padStart(4,'0')+'.jpg';
 function load(i){if(F[i])return;const im=new Image();im.decoding='async';im.onload=()=>{loaded++;if(i===0||loaded%8===0)frame()};im.src=src(i);F[i]=im}
 // load coarse-to-fine so scrubbing works early
-[0,N-1].forEach(load);for(let s=32;s>=1;s=s>>1)for(let i=0;i<N;i+=s)load(i);
+[0,N-1].forEach(load);for(let s=64;s>=1;s=s>>1)for(let i=0;i<N;i+=s)load(i);
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),seg=(p,a,b)=>cl((p-a)/(b-a),0,1);
 const fade=(p,a,b,c,d)=>Math.min(seg(p,a,b),1-seg(p,c,d));
 const ok=im=>im&&im.complete&&im.naturalWidth;
