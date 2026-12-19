@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filip Visual – plakáty, loga a grafika pro firmy</title>
+<meta name="claude:search" content="Osobní web grafika Filip Visual: plakáty, loga a grafika pro firmy a příspěvky a Stories na Instagram. Modrá úvodní plocha s logem FV, galerie plakátů s možností zvětšení a kontakt e-mailem. Portfolio grafického designéra.">
+<meta name="description" content="Filip Visual – plakáty, loga a grafika pro firmy. Příspěvky a Stories na Instagram na míru. Kontakt: vaclavikgrafy@gmail.com">
+<meta property="og:title" content="Filip Visual – plakáty, loga a grafika pro firmy">
+<meta property="og:description" content="Plakáty, loga a příspěvky na Instagram na míru.">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#112fc1;--cream:#fdf7e9;--ink:#0d0f1a;--mute:#5a5d6b;--line:#e3dccb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.02;margin:0;letter-spacing:-.01em}
+
+/* hlavička + hero */
+.hero{background:var(--blue);color:var(--cream)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-stretch:112%}
+.brand img{width:44px;height:44px;border-radius:8px;outline:1px solid rgba(253,247,233,.35)}
+nav{display:flex;gap:22px;font-size:15px}
+nav a{text-decoration:none;opacity:.85}
+nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:clamp(24px,5vw,64px);padding-bottom:clamp(48px,7vw,96px)}
+.hero h1{font-size:clamp(40px,6.4vw,84px)}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:32ch;margin:22px 0 32px;opacity:.9}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--cream);color:var(--blue);font-weight:700;text-decoration:none;font-stretch:110%;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(253,247,233,.5)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.fan{position:relative;aspect-ratio:1/1;max-width:560px;justify-self:end;width:100%}
+.fan img{position:absolute;width:56%;border-radius:6px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.fan img:nth-child(1){left:0;top:10%;transform:rotate(-7deg)}
+.fan img:nth-child(2){right:0;top:4%;transform:rotate(6deg)}
+.fan img:nth-child(3){left:22%;top:16%;z-index:2}
+
+/* práce */
+section{padding:clamp(56px,8vw,104px) 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:clamp(28px,4vw,44px)}
+h2{font-size:clamp(32px,4.4vw,54px)}
+.head p{margin:0;color:var(--mute);max-width:44ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.2vw,28px)}
+.card{all:unset;cursor:zoom-in;display:block}
+.card .ph{overflow:hidden;border-radius:6px;background:#ddd5c2}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.03)}
+.card:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:6px}
+.card h3{font-size:19px;margin-top:14px;font-stretch:112%}
+.card span{display:block;color:var(--mute);font-size:15px;margin-top:2px}
+
+/* služby */
+.svc{background:var(--ink);color:var(--cream)}
+.svc .head p{color:#b9b6ad}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #34364a}
+.list div{padding:28px 28px 8px 0}
+.list div+div{padding-left:28px;border-left:1px solid #34364a}
+.list h3{font-size:24px;margin-bottom:10px}
+.list p{margin:0;color:#c9c6bc}
+.list b{display:block;width:34px;height:4px;background:var(--blue);margin-bottom:22px;border-radius:2px;box-shadow:0 0 0 1px #2b47d8}
+
+/* kontakt */
+.contact{background:var(--blue);color:var(--cream);text-align:left}
+.contact h2{font-size:clamp(36px,6vw,76px);max-width:14ch}
+.mail{display:inline-block;font-size:clamp(20px,3.2vw,38px);font-weight:700;font-stretch:110%;margin:26px 0 30px;text-underline-offset:8px;text-decoration-thickness:2px;overflow-wrap:anywhere}
+
+.copy{font:inherit;cursor:pointer;border:0}
+
+footer{background:var(--cream);font-size:15px;color:var(--mute);padding:28px 0 36px}
+footer .w{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{color:var(--ink)}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,720px);max-height:92vh}
+dialog::backdrop{background:rgba(8,10,20,.88)}
+dialog img{max-height:84vh;width:auto;margin:0 auto;border-radius:6px}
+dialog p{color:var(--cream);text-align:center;margin:12px 0 0;font-weight:600}
+.x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:var(--cream);color:var(--ink);font-size:26px;cursor:pointer;line-height:1}
+.nv{position:fixed;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;border:0;background:rgba(253,247,233,.15);color:var(--cream);font-size:24px;cursor:pointer}
+.nv.l{left:14px}.nv.r{right:14px}
+
+@media(max-width:860px){
+  .hgrid{grid-template-columns:1fr}
+  .fan{justify-self:center;max-width:440px;margin-top:8px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .list{grid-template-columns:1fr}
+  .list div,.list div+div{padding:24px 0 20px;border-left:0}
+  .list div+div{border-top:1px solid #34364a}
+}
+@media(max-width:520px){
+  nav{display:none}
+  .card h3{font-size:16px}.card span{font-size:13px}
+  .nv{display:none}
+}
+
+/* kredit Marik Media */
+.mm{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:14px;max-width:min(420px,calc(100vw - 24px));padding:14px 14px 14px 18px;background:#0d0f1a;color:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);transform:translateY(140%);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.mm.on{transform:none;opacity:1}
+.mm p{margin:0;font-size:15px;line-height:1.3;font-weight:600}
+.mm small{display:block;font-weight:400;color:#b8bac6;font-size:13px;margin-top:2px}
+.mm a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:#0d0f1a;font-weight:700;text-decoration:none;font-size:15px;animation:pulse 2.4s 1.2s infinite}
+.mm a:hover{background:var(--cream)}
+.mm button{flex:none;width:32px;height:32px;margin-left:-4px;border:0;border-radius:50%;background:transparent;color:#b8bac6;font-size:22px;cursor:pointer;line-height:1}
+.mm button:hover{color:#fff;background:#23263a}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}60%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
+.mmcredit{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff!important;text-decoration:none;font-weight:600}
+.mmcredit:hover{background:var(--blue)}
+@media(max-width:520px){.mm{left:12px;right:12px;bottom:12px;max-width:none;padding:12px 10px 12px 14px;gap:10px}.mm p{font-size:14px}.mm small{display:none}.mm a{padding:0 14px;font-size:14px}footer{padding-bottom:110px}}
+@media(prefers-reduced-motion:reduce){.mm a{animation:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="w top">
+    <a class="brand" href="#"><img src="img/logo.webp" alt="Logo Filip Visual" width="44" height="44">Filip Visual</a>
+    <nav><a href="#prace">Práce</a><a href="#co-delam">Co dělám</a><a href="#kontakt">Kontakt</a></nav>
+  </div>
+  <div class="w hgrid">
+    <div>
+      <h1>Plakáty, loga a grafika pro firmy</h1>
+      <p class="lead">Příspěvky a Stories na Instagram na míru. Vizuál, díky kterému si Vás lidé zapamatují.</p>
+      <div class="btns">
+        <a class="btn" href="#kontakt">Napište mi</a>
+        <a class="btn ghost" href="#prace">Ukázky práce</a>
+      </div>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <img src="img/mandarinka-600.webp" alt="" width="600" height="750">
+      <img src="img/tvar-ticha-600.webp" alt="" width="600" height="750">
+      <img src="img/sidewalk-600.webp" alt="" width="600" height="750" fetchpriority="high">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="prace">
+    <div class="w">
+      <div class="head">
+        <h2>Ukázky práce</h2>
+        <p>Plakáty a příspěvky pro kavárny, restaurace, módu i šperky. Klikněte pro zvětšení.</p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="svc" id="co-delam">
+    <div class="w">
+      <div class="head">
+        <h2>Co pro Vás udělám</h2>
+        <p>Každý návrh dělám na míru Vaší značce, žádné šablony.</p>
+      </div>
+      <div class="list">
+        <div><b></b><h3>Plakáty</h3><p>Plakáty a letáky k akcím, novinkám a sezónní nabídce, pro tisk i online.</p></div>
+        <div><b></b><h3>Loga</h3><p>Logo, které sedí k Vašemu podnikání a dobře vypadá všude, od cedule po profilovku.</p></div>
+        <div><b></b><h3>Instagram</h3><p>Příspěvky a Stories na míru, aby Váš profil působil jednotně a profesionálně.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt">
+    <div class="w">
+      <h2>Chcete podobnou grafiku?</h2>
+      <a class="mail" href="mailto:vaclavikgrafy@gmail.com">vaclavikgrafy@gmail.com</a>
+      <div class="btns">
+        <a class="btn" href="mailto:vaclavikgrafy@gmail.com">Napsat e-mail</a>
+        <button class="btn ghost copy" id="copy" type="button">Zkopírovat adresu</button>
+        <a class="btn ghost" href="https://www.instagram.com/filip.vizual/" target="_blank" rel="noopener">Instagram @filip.vizual</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="w">
+    <span>© 2026 Filip Visual · Odpovědná osoba: Filip Václavík · <a href="mailto:vaclavikgrafy@gmail.com">vaclavikgrafy@gmail.com</a></span>
+    <span>Webová stránka byla navržena a vytvořena firmou <a class="mmcredit" href="https://marikmedia.cz" target="_blank" rel="noopener">Marik Media CZ ↗</a></span>
+  </div>
+</footer>
+
+<aside class="mm" id="mm" aria-label="Tvůrce webu">
+  <p>Chcete také takovouhle webovku?<small>Web navrhla a vytvořila firma Marik Media CZ</small></p>
+  <a href="https://marikmedia.cz" target="_blank" rel="noopener">Chci web →</a>
+  <button type="button" id="mmx" aria-label="Zavřít">×</button>
+</aside>
+
+<dialog id="lb" aria-label="Zvětšená ukázka">
+  <button class="x" id="lbx" type="button" aria-label="Zavřít">×</button>
+  <button class="nv l" id="lbp" type="button" aria-label="Předchozí">‹</button>
+  <button class="nv r" id="lbn" type="button" aria-label="Další">›</button>
+  <img id="lbi" alt="">
+  <p id="lbt"></p>
+</dialog>
+
+<script>
+{
+const works=[
+  ['dort','Čokoládový dort','Grafika pro cukrárnu'],
+  ['steak','Steak & Frites','Vizuál pro steakhouse'],
+  ['sidewalk','Sidewalk Static','Uvedení skate obuvi'],
+  ['tvar-ticha','Tvar ticha','Šperk na kameni'],
+  ['mandarinka','Mandarinka v bublinách','Plakát na limonádu'],
+  ['afterimage','Afterimage','Streetwear koncept']
+];
+const grid=document.getElementById('grid');
+grid.innerHTML=works.map((w,i)=>`<button class="card" type="button" data-i="${i}"><div class="ph"><img src="img/${w[0]}-600.webp" srcset="img/${w[0]}-600.webp 600w, img/${w[0]}-1080.webp 1080w" sizes="(max-width:860px) 50vw, 400px" width="600" height="750" loading="lazy" decoding="async" alt="${w[1]} – ${w[2]}"></div><h3>${w[1]}</h3><span>${w[2]}</span></button>`).join('');
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbt=document.getElementById('lbt');
+let cur=0;
+const show=i=>{cur=(i+works.length)%works.length;const w=works[cur];lbi.src=`img/${w[0]}-1080.webp`;lbi.alt=w[1];lbt.textContent=`${w[1]} · ${w[2]}`;};
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;show(+c.dataset.i);lb.showModal();});
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+document.getElementById('lbp').addEventListener('click',()=>show(cur-1));
+document.getElementById('lbn').addEventListener('click',()=>show(cur+1));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close();});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('vaclavikgrafy@gmail.com');cp.textContent='Zkopírováno';}catch(e){cp.textContent='vaclavikgrafy@gmail.com';}setTimeout(()=>cp.textContent='Zkopírovat adresu',2500);});
+const mm=document.getElementById('mm');let closed=false;try{closed=sessionStorage.getItem('mmx')==='1'}catch(e){}
+if(!closed){setTimeout(()=>mm.classList.add('on'),2500);}
+document.getElementById('mmx').addEventListener('click',()=>{mm.classList.remove('on');try{sessionStorage.setItem('mmx','1')}catch(e){}});
+}
+</script>
+</body>
+</html>
