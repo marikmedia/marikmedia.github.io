@@ -557,6 +557,39 @@ footer a{color:inherit;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){.rk-s{animation:none}}
 .hero h1 .ht{max-width:100%}
 @media (min-width:1000px){main>#kontakt{grid-row:auto!important}main>.team{grid-row:auto!important}}
+
+/* Automatizace graficky (19.12 noc) */
+.svc-auto>.au2{grid-column:1/-1;display:grid;gap:1.8rem}
+.au2-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem;align-items:center}
+.au2-big{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 .8rem}
+.au2-sub{margin:0;color:var(--muted);font-size:1.02rem;max-width:42ch}.au2-sub b{color:var(--fg)}
+.au2-bars{border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.3rem;display:grid;gap:.9rem}
+.au2-row{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:.8rem;font-size:.88rem}
+.au2-row span{color:var(--muted)}.au2-row em{font-style:normal;font-weight:700;font-size:1rem}
+.au2-row i{height:12px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}
+.au2-row i::after{content:"";position:absolute;inset:0;border-radius:6px;background:var(--fg);transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1) .2s}
+.au2-row .b1::after{opacity:.35}
+.au2.in .au2-row .b1::after,.au2.vis .au2-row .b1::after,.au2.on .au2-row .b1::after{transform:scaleX(1)}
+.au2.in .au2-row .b2::after,.au2.vis .au2-row .b2::after,.au2.on .au2-row .b2::after{transform:scaleX(.035)}
+.au2-bars small{color:var(--muted);font-size:.72rem}
+.au2-cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.au2-cards li{border:1px solid var(--line);border-radius:16px;padding:1.1rem 1rem;display:grid;gap:.35rem;align-content:start;transition:transform .25s,border-color .25s}
+.au2-cards li::before{display:none}
+.au2-cards li:hover{transform:translateY(-3px);border-color:var(--fg)}
+.au2-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--fg);color:var(--bg);margin-bottom:.35rem}
+.au2-ic svg{width:22px;height:22px}
+.au2-cards b{font-size:.98rem}.au2-cards li>span:last-child{color:var(--muted);font-size:.86rem;line-height:1.45}
+.au2-steps{list-style:none;counter-reset:a;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.au2-steps::before{content:"";position:absolute;left:16px;right:16px;top:16px;height:1px;background:var(--line)}
+.au2-steps li{counter-increment:a;position:relative;display:grid;gap:.15rem;padding-top:46px}
+.au2-steps li::before{content:counter(a);position:absolute;top:0;left:0;width:32px;height:32px;border-radius:50%;background:var(--surface);border:1px solid var(--fg);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.au2-steps span{color:var(--muted);font-size:.85rem}
+.au2>.cta-d{justify-self:start}
+@media (max-width:900px){.au2-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.au2-top{grid-template-columns:1fr}}
+@media (max-width:560px){.au2-cards{gap:10px}.au2-cards li{padding:.9rem .8rem}.au2-row{grid-template-columns:78px 1fr auto;font-size:.8rem}
+ .au2-steps{grid-template-columns:1fr;gap:1rem}.au2-steps::before{left:16px;right:auto;top:16px;bottom:16px;width:1px;height:auto}.au2-steps li{padding:0 0 0 48px;min-height:32px}}
+.au2 .au2-cards{gap:12px!important;border:0!important}.au2 .au2-cards li{padding:1.1rem 1rem!important;border:1px solid var(--line)!important;margin:0!important}
+@media (max-width:560px){.au2 .au2-cards{gap:10px!important}.au2 .au2-cards li{padding:.9rem .8rem!important}}
 </style>
 </head>
 <body>
@@ -598,26 +631,20 @@ footer a{color:inherit;text-underline-offset:3px}
       <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span>
       <div><h2>Automatizace firemních procesů</h2></div>
     </header>
-  <section class="rv">
-    <p class="au-lead">Vytvoříme pro Vaši firmu program na míru, který za zaměstnance udělá opakovanou ruční práci. Ušetří jim <b>desítky hodin práce</b>, a firma tak se stejným týmem zvládne podstatně více.</p>
-    <h3 class="sub-h">Kde zaměstnanci často tráví zbytečně dlouho</h3>
-    <ul class="au-list">
-      <li><b>Přepisování dat</b><span>Údaje z faktur, objednávek, e-mailů a PDF se ručně opisují do tabulek.</span></li>
-      <li><b>Nabídky a dokumenty</b><span>Cenové nabídky, smlouvy a protokoly se pokaždé skládají znovu od nuly.</span></li>
-      <li><b>Reporty pro vedení</b><span>Týdenní a měsíční přehledy se ručně sbírají z několika tabulek.</span></li>
-      <li><b>Třídění poptávek</b><span>Poptávky a objednávky ze schránky se ručně třídí a přeposílají kolegům.</span></li>
-      <li><b>Schvalování žádostí</b><span>Žádosti, dovolené a nákupy se schvalují přes e-maily a papíry.</span></li>
-      <li><b>Hledání informací</b><span>Dohledávání údajů ve složkách, starých e-mailech a dokumentech.</span></li>
-    </ul>
-  </section>
-  <section class="price rv">
-    <p class="fast">Ušetřené hodiny může tým věnovat práci, která firmě <b>skutečně vydělává</b>.</p>
-    <h3 class="inc-h">Jak to probíhá</h3>
-    <ul class="inc">
-      <li>Projdeme s Vámi, co zaměstnanci dělají ručně a kolik času jim to zabere</li>
-      <li>Navrhneme a vytvoříme program přesně pro Vaši firmu</li>
-      <li>Ukážeme týmu, jak s ním pracovat</li>
-    </ul>
+  <section class="rv au2">
+    <div class="au2-top">
+      <div>
+        <p class="au2-big">Méně rutiny.<br>Víc zakázek.</p>
+        <p class="au2-sub">Program na míru udělá opakovanou práci za Vaše zaměstnance. Ušetří <b>desítky hodin</b> měsíčně.</p>
+      </div>
+      <div class="au2-bars" aria-label="Ilustrační srovnání času">
+        <div class="au2-row"><span>Ručně</span><i class="b1"></i><em>8 h</em></div>
+        <div class="au2-row"><span>S programem</span><i class="b2"></i><em>10 min</em></div>
+        <small>Ilustrační příklad: měsíční přepis faktur</small>
+      </div>
+    </div>
+    <ul class="au2-cards"><li><span class="au2-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><b>Přepisování dat</b><span>Faktury a objednávky se samy propíšou do tabulek.</span></li><li><span class="au2-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16l2 2 4-4"/></svg></span><b>Nabídky a dokumenty</b><span>Nabídka nebo smlouva hotová na jedno kliknutí.</span></li><li><span class="au2-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>Reporty pro vedení</b><span>Přehledy pro vedení se sestaví samy.</span></li><li><span class="au2-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><b>E-maily a poptávky</b><span>Poptávky se samy roztřídí správnému kolegovi.</span></li></ul>
+    <ol class="au2-steps"><li><b>Rozbor</b><span>Projdeme, co děláte ručně</span></li><li><b>Program</b><span>Vytvoříme ho přesně pro Vás</span></li><li><b>Předání</b><span>Naučíme tým s ním pracovat</span></li></ol>
     <a class="cta-d" href="#poptavka" data-sluzba="Automatizace">Chci nezávaznou konzultaci <span>→</span></a>
   </section>
   </div>
@@ -891,13 +918,15 @@ d.addEventListener("click",function(e){if(e.target===d||e.target.closest(".pick-
 addEventListener("keydown",function(e){if(e.key==="Escape"&&!d.hidden)close()});})();
 </script>
 <script>
-(function(){var vs=document.querySelectorAll("video.lazyv"),c=navigator.connection||{},save=!!c.saveData||/(^|-)2g$/.test(c.effectiveType||"");
-function load(v){if(!v.dataset.src)return;v.src=v.dataset.src;v.removeAttribute("data-src");v.preload="metadata"}
-function on(v){load(v);if(v.dataset.auto&&!save){var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true})}}
-if(save)vs.forEach(function(v){v.controls=true});
-if(!("IntersectionObserver" in window)){vs.forEach(on);return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!save||!v.dataset.auto)on(v);}else if(!v.paused&&v.dataset.auto){v.pause()}})},{rootMargin:"200px 0px"});
-vs.forEach(function(v){io.observe(v)});})();
+(function(){var vs=document.querySelectorAll("video.lazyv"),vis=new Set();
+function load(v){if(!v.dataset.src)return;v.src=v.dataset.src;v.removeAttribute("data-src");v.preload="auto"}
+function go(v){if(!v.dataset.auto)return;v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");var p=v.play();if(p&&p.catch)p.catch(function(){v.addEventListener("canplay",function(){if(vis.has(v))v.play().catch(function(){})},{once:true})})}
+function retry(){vis.forEach(function(v){if(v.paused)go(v)})}
+["touchstart","scroll","click","keydown"].forEach(function(ev){addEventListener(ev,retry,{passive:true})});
+if(!("IntersectionObserver" in window)){vs.forEach(function(v){load(v);vis.add(v);go(v)});return}
+var pre=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);pre.unobserve(e.target)}})},{rootMargin:"600px 0px"});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){vis.add(v);load(v);go(v)}else{vis.delete(v);if(v.dataset.auto&&!v.paused)v.pause()}})},{threshold:.25});
+vs.forEach(function(v){pre.observe(v);io.observe(v)});})();
 var b=document.getElementById("ccl");if(b)b.addEventListener("click",function(){window.mmCookies&&window.mmCookies()});
 </script>
 <style>
