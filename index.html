@@ -540,7 +540,7 @@ footer a{color:inherit;text-underline-offset:3px}
 .amount.amount-txt{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.15}
 
 /* Videa kompaktně (19.12) */
-.svc.vid-mini{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;padding:1.6rem 1.8rem;max-width:980px;margin-left:auto;margin-right:auto}
+.svc.vid-mini{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;padding:1.6rem 1.8rem}
 .vid-mini h2{margin:0 0 .4rem;font-size:1.45rem}
 .vid-mini .vm-p{margin:0 0 .6rem;font-size:1.6rem;font-weight:700}.vid-mini .vm-p span{font-size:.9rem;font-weight:400;color:var(--muted)}
 .vid-mini .vm-t{margin:0 0 .6rem;font-size:.92rem;line-height:1.5;color:var(--muted)}.vid-mini .vm-t b{color:var(--fg)}
@@ -548,6 +548,47 @@ footer a{color:inherit;text-underline-offset:3px}
 .vid-mini .vm-r{grid-template-columns:repeat(3,110px);gap:10px}
 .vid-mini .vm-r figcaption{font-size:.7rem;line-height:1.3}
 @media (max-width:760px){.svc.vid-mini{grid-template-columns:1fr;padding:1.3rem 1.1rem;gap:1.2rem}.vid-mini .vm-r{display:grid;overflow:visible;grid-template-columns:repeat(3,minmax(0,1fr))}.vid-mini .vm-r figure{flex:none}}
+
+/* Kompaktní stránka (19.12 noc) */
+.hero h1{font-size:clamp(2.3rem,5.4vw,4.6rem)!important;line-height:1.04}
+.rk-s{display:inline-block;width:.95em;height:.48em;margin-left:.22em;vertical-align:.12em;transform:rotate(-38deg);animation:rkin .6s cubic-bezier(.3,1.4,.5,1) 1s both,rkf 3s ease-in-out 1.6s infinite}
+.rk-s svg{width:100%;height:100%;display:block}
+@keyframes rkin{from{opacity:0;transform:translate(-30px,30px) rotate(-38deg) scale(.4)}to{opacity:1;transform:rotate(-38deg)}}
+@keyframes rkf{0%,100%{transform:rotate(-38deg) translate(0,0)}50%{transform:rotate(-38deg) translate(5px,-2px)}}
+@media (prefers-reduced-motion:reduce){.rk-s{animation:none}}
+main{gap:2rem!important}
+main>.svc{padding:1.6rem 1.8rem!important;gap:1.2rem!important}
+.svc .svc-h h2{font-size:clamp(1.35rem,2.2vw,1.7rem)}
+.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 1.4rem}
+.demos .demo{margin:0!important;max-width:none!important}
+.demos .demo .bar span{font-size:.7rem}
+.demos figcaption{font-size:.8rem;line-height:1.4}
+.au-list{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.6rem 1.4rem!important}
+.au-list li span{font-size:.82rem}
+.au-lead{font-size:1rem!important}
+.svc .price{padding:1.2rem 1.4rem!important}
+.svc-web .price .app{padding:.9rem 1rem}
+.svc-web .price .app p,.svc-web .price .pick2 li{font-size:.85rem}
+.types li{padding:.3rem .75rem!important;font-size:.85rem!important}
+@media (min-width:1000px){
+ .svc-web{display:grid!important;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important;align-items:start}
+ .svc-web>.svc-h{grid-column:1/-1}
+ .svc-web>section.rv:not(.price){grid-column:1/-1!important;grid-row:auto!important}
+ .svc-web>section.price{grid-column:1/-1!important;grid-row:auto!important;display:grid;grid-template-columns:1fr 1fr;column-gap:2rem;align-items:start}
+ .svc-web>section.price>*{grid-column:1}
+ .svc-web>section.price>.app,.svc-web>section.price>.care,.svc-web>section.price>.cta-d{grid-column:2}
+ .svc-web>section.price>.app{grid-row:1/5}
+ .svc-auto{display:grid!important;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important;column-gap:2rem;align-items:start}
+ .svc-auto>.svc-h{grid-column:1/-1}
+ .svc-auto .au-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ main>#kontakt{grid-row:auto!important}.hero h1{grid-column:1/-1!important}main>#postup{grid-column:1/-1}main>.team{grid-row:auto!important}
+}
+@media (max-width:760px){
+ .demos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;margin-right:-1.1rem}
+ .demos .demo{flex:0 0 84%;scroll-snap-align:start}
+ .au-list{grid-template-columns:1fr!important}
+ main>.svc{padding:1.2rem 1.1rem!important}
+}
 </style>
 </head>
 <body>
@@ -557,8 +598,8 @@ footer a{color:inherit;text-underline-offset:3px}
 <header class="hero">
   <div class="wrap">
     <div class="brand"><img decoding="async" src="data:image/jpeg;base64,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" alt="Logo Marik Media"><span>Marik Media</span></div>
-    <h1><span class="hw"><span class="ht">Weby a videa, které <em>prodávají</em>.</span><i class="rk"><svg viewBox="0 0 64 32" aria-hidden="true"><path class="fl" d="M14 16 L0 9 L5 16 L0 23 Z" fill="#D4D4D4"/><path class="fl" d="M14 16 L5 12 L8 16 L5 20 Z" fill="#fff"/><path d="M14 9 H40 Q58 9 63 16 Q58 23 40 23 H14 Z" fill="#fff"/><path d="M40 9 Q58 9 63 16 Q58 23 40 23 Z" fill="#8A8A8A"/><circle cx="31" cy="16" r="4" fill="#4A4A4A" stroke="#8A8A8A" stroke-width="1.5"/><path d="M18 9 L12 2 H22 L28 9 Z M18 23 L12 30 H22 L28 23 Z" fill="#4A4A4A"/></svg></i></span></h1>
-    <p class="hsub">Programy na míru, které Vašim zaměstnancům ušetří desítky hodin práce. Moderní web a krátká videa, které Vaší firmě přivedou <b>nové zákazníky</b>.</p>
+    <h1><span class="hw"><span class="ht">Vše potřebné pro růst Vaší firmy na jednom místě!<i class="rk-s"><svg viewBox="0 0 64 32" aria-hidden="true"><path class="fl" d="M14 16 L0 9 L5 16 L0 23 Z" fill="#D4D4D4"/><path class="fl" d="M14 16 L5 12 L8 16 L5 20 Z" fill="#fff"/><path d="M14 9 H40 Q58 9 63 16 Q58 23 40 23 H14 Z" fill="#fff"/><path d="M40 9 Q58 9 63 16 Q58 23 40 23 Z" fill="#8A8A8A"/><circle cx="31" cy="16" r="4" fill="#4A4A4A" stroke="#8A8A8A" stroke-width="1.5"/><path d="M18 9 L12 2 H22 L28 9 Z M18 23 L12 30 H22 L28 23 Z" fill="#4A4A4A"/></svg></i></span><i class="rk"><svg viewBox="0 0 64 32" aria-hidden="true"><path class="fl" d="M14 16 L0 9 L5 16 L0 23 Z" fill="#D4D4D4"/><path class="fl" d="M14 16 L5 12 L8 16 L5 20 Z" fill="#fff"/><path d="M14 9 H40 Q58 9 63 16 Q58 23 40 23 H14 Z" fill="#fff"/><path d="M40 9 Q58 9 63 16 Q58 23 40 23 Z" fill="#8A8A8A"/><circle cx="31" cy="16" r="4" fill="#4A4A4A" stroke="#8A8A8A" stroke-width="1.5"/><path d="M18 9 L12 2 H22 L28 9 Z M18 23 L12 30 H22 L28 23 Z" fill="#4A4A4A"/></svg></i></span></h1>
+    <p class="hsub">Automatizace, která Vašim zaměstnancům ušetří desítky hodin práce. Moderní weby a krátká prodejní videa, které Vaší firmě přivedou <b>nové zákazníky</b>.</p>
     <div class="hact"><a class="cta cta-big" href="#poptavka">Chci ukázku zdarma <span>→</span></a><small>Ukázka zdarma obvykle do 48 h · <b>plně funkční web obvykle do 7 dnů</b></small></div>
     <div class="offer three">
       <a class="tile" href="#automatizace" style="--d:.05s">
@@ -623,6 +664,7 @@ footer a{color:inherit;text-underline-offset:3px}
     </header>
   <section class="rv">
     <p class="lead">Ukázky</p>
+    <div class="demos">
     <figure class="demo">
       <div class="bar"><i></i><i></i><i></i><span>Ukázka: Hana Podzimková, zahrady</span></div>
       <a class="shot" href="ukazka-zahrady/" aria-label="Ukázka webu zahradní architektky Hany Podzimkové"><video class="lazyv" data-src="ukazky-videa/zahrady.mp4" data-auto="1" poster="ukazky-videa/zahrady.jpg" muted loop playsinline preload="none" aria-label="Video ukázky webu zahradní architektky"></video></a>
@@ -638,6 +680,7 @@ footer a{color:inherit;text-underline-offset:3px}
       <a class="shot" href="ukazka-elektro/" aria-label="Ukázka webu elektrikáře Elektro Kolář"><video class="lazyv" data-src="ukazky-videa/elektro.mp4" data-auto="1" poster="ukazky-videa/elektro.jpg" muted loop playsinline preload="none" aria-label="Video ukázky webu elektrikáře"></video></a>
       <figcaption>Jednoduchý a přehledný web elektrikáře. <a href="ukazka-elektro/">Proklikejte si ho →</a></figcaption>
     </figure>
+    </div>
     <h3 class="sub-h">Jaké weby děláme</h3>
     <ul class="types">
       <li>Prezentační weby firem</li><li>Weby pro služby</li><li>Informační weby</li><li>Interaktivní weby</li><li>Animované weby</li><li>Klasické weby bez animací</li><li>Landing page</li><li>Rezervační weby</li>
@@ -671,14 +714,7 @@ footer a{color:inherit;text-underline-offset:3px}
   </section>
   </div>
 
-  <section class="rv steps" id="postup">
-    <h2>Jak to probíhá</h2>
-    <ol>
-      <li><b>Ozvete se</b><span>Vyplníte krátkou poptávku, stačí pár vět o firmě.</span></li>
-      <li><b>Obvykle do 48 h ukázka</b><span>Pošleme Vám návrh webu zdarma a nezávazně.</span></li>
-      <li><b>Zaplatíte a spustíme</b><span>Web dáme na Vaši doménu a je hotovo.</span></li>
-    </ol>
-  </section>
+
 
   <div class="svc-sep" aria-hidden="true"><span>a k tomu</span></div>
 
@@ -696,6 +732,16 @@ footer a{color:inherit;text-underline-offset:3px}
       <figure><video src="https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@efdc308ee48764e9cccc75d6a059b99acc1bc6a9/deploy/videa/naturescandles.mp4" poster="https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@efdc308ee48764e9cccc75d6a059b99acc1bc6a9/deploy/videa/naturescandles.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro Nature’s Candles" title="Krátké prodejní video pro Nature’s Candles"></video><figcaption>Nature’s Candles · svíčky</figcaption></figure>
     </div>
   </div>
+
+
+  <section class="rv steps" id="postup">
+    <h2>Jak to probíhá</h2>
+    <ol>
+      <li><b>Ozvete se</b><span>Vyplníte krátkou poptávku, stačí pár vět o firmě.</span></li>
+      <li><b>Obvykle do 48 h ukázka</b><span>Pošleme Vám návrh webu zdarma a nezávazně.</span></li>
+      <li><b>Zaplatíte a spustíme</b><span>Web dáme na Vaši doménu a je hotovo.</span></li>
+    </ol>
+  </section>
 
 
   
