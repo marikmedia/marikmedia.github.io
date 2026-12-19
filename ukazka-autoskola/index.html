@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Fotografie: Unsplash (unsplash.com), Unsplash License: volne pouziti vc. komercniho, bez nutnosti uvedeni autora. -->
 <html lang="cs">
 <head>
 <meta charset="utf-8">
@@ -148,6 +149,56 @@ footer{padding:34px clamp(16px,5vw,64px) 80px;color:var(--dim);font-size:14px;di
 .toast{position:fixed;left:50%;bottom:70px;transform:translate(-50%,30px);opacity:0;background:#f2f0e8;color:#141516;padding:14px 20px;border-radius:10px;font-weight:600;z-index:90;transition:.35s;max-width:90vw;text-align:center;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .mm{position:fixed;left:12px;bottom:12px;z-index:99;background:rgba(17,17,17,.92);color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:8px 12px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.25)}
+
+.ph{margin-top:34px;border-radius:14px;overflow:hidden;position:relative}
+.ph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.ph figcaption{position:absolute;left:14px;bottom:14px;background:var(--go);color:#062414;font-weight:800;padding:6px 12px;border-radius:999px;font-size:14px}
+.aph{display:block;width:100%;aspect-ratio:15/7;object-fit:cover;border-radius:12px;margin-top:16px}
+.pill.big{font-size:17px;padding:15px 26px}
+.revs{margin-top:90px}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.rgrid blockquote{border-top:4px solid var(--go);padding-top:16px}
+.rgrid p{font-size:18px;font-weight:600;line-height:1.4}
+.rgrid cite{display:block;margin-top:10px;font-style:normal;color:var(--dim);font-size:14px}
+.fine{margin-top:14px;color:var(--dim);font-size:13px}
+.app-head{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
+.app-head p{color:#c6c9cd;font-size:18px}
+form.apply{margin-top:40px;background:#f2f0e8;color:#141516;border-radius:16px;padding:clamp(20px,3.5vw,44px);display:grid;gap:30px;box-shadow:0 0 0 6px rgba(34,194,122,.25)}
+form.apply fieldset{border:0;display:grid;gap:14px}
+form.apply[hidden],form.apply fieldset[hidden],.warn[hidden]{display:none}
+form.apply legend{font-weight:900;font-size:22px;letter-spacing:-.01em;margin-bottom:12px}
+form.apply legend small{font-weight:600;font-size:15px;color:#5b5f64}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.opts label{cursor:pointer}
+.opts input{position:absolute;opacity:0}
+.opts span{display:block;border:2px solid #cfccc1;border-radius:10px;padding:12px 14px;background:#fff;transition:.15s}
+.opts b{display:block;font-size:22px;font-weight:900;line-height:1}
+.opts small{color:#5b5f64;font-size:13px}
+.opts input:checked+span{border-color:#141516;background:#141516;color:#fff}
+.opts input:checked+span small{color:#b9bdc1}
+.opts input:focus-visible+span{outline:3px solid var(--go)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+form.apply label{display:grid;gap:6px;font-weight:700;font-size:15px}
+form.apply input:not([type=checkbox]):not([type=radio]),form.apply select,form.apply textarea{font:inherit;font-weight:400;font-size:16px;border:2px solid #cfccc1;background:#fff;border-radius:8px;padding:12px 14px;width:100%;color:#141516}
+form.apply input:focus,form.apply select:focus,form.apply textarea:focus{outline:0;border-color:#141516}
+form.apply .bad{border-color:var(--stop)!important;background:#fff4f2!important}
+.age{font-weight:900;font-size:22px;padding:8px 0}
+.age.empty{font-weight:400;font-size:15px;color:#7a7e83}
+.wide{grid-column:1/-1}
+.chk{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-weight:700;font-size:15px}
+.chk label{display:flex!important;align-items:center;gap:6px;font-weight:600}
+.chk input,.agree input{width:20px;height:20px;accent-color:#141516}
+.agree{display:flex!important;gap:10px;align-items:center;font-weight:600}
+.warn{background:#fff3d6;border-left:5px solid var(--amb);padding:10px 14px;font-weight:600;font-size:15px}
+.send{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.send .pill{border:0;cursor:pointer;font-family:inherit}
+.err{color:var(--stop);font-weight:700}
+.done{margin-top:40px;text-align:center;display:grid;justify-items:center;gap:14px;padding:60px 20px;border:2px dashed #3a3d41;border-radius:16px}
+.done[hidden]{display:none}
+.done .ghost{background:none;cursor:pointer;font-family:inherit}
+.light.mini{grid-auto-flow:column;padding:8px 10px;border-radius:14px}.light.mini::before{display:none}.light.mini i{width:28px}
+#sum{max-width:56ch;color:#c6c9cd;font-size:18px}
+@media(max-width:860px){.rgrid,.app-head,.g2{grid-template-columns:1fr}}
 @media(max-width:699px){.route .stop{width:auto;margin-left:0;padding-left:74px;text-align:left;min-height:190px}.signs{grid-template-columns:1fr 1fr;gap:14px}.sg .t{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 span,.hero .sub,.hero .row{opacity:1;transform:none}}
 </style>
@@ -160,9 +211,10 @@ footer{padding:34px clamp(16px,5vw,64px) 80px;color:var(--dim);font-size:14px;di
     <a href="#kurzy" data-go="kurzy">Kurzy a ceny</a>
     <a href="#cesta" data-go="cesta">Cesta k řidičáku</a>
     <a href="#testy" data-go="testy">Testy nanečisto</a>
+    <a href="#prihlaska" data-go="prihlaska">Přihláška</a>
     <a href="#kontakt" data-go="kontakt">Kontakt</a>
   </nav>
-  <a class="pill" href="#kontakt" data-go="kontakt">Přihlásit se</a>
+  <a class="pill" href="#prihlaska" data-go="prihlaska">Přihlásit se na kurz</a>
   <button class="burger" id="burger" aria-label="Menu">MENU</button>
 </header>
 
@@ -173,7 +225,7 @@ footer{padding:34px clamp(16px,5vw,64px) 80px;color:var(--dim);font-size:14px;di
     <div>
       <h1><span>Za volant</span><span>na zelenou.</span></h1>
       <p class="sub">Autoškola v Praze 4, kde se řídit učíte v klidu, v reálném provozu a s instruktorem, který na Vás nekřičí. Zkoušku u nás 87 % žáků dá napoprvé.</p>
-      <div class="row"><a class="pill" href="#kurzy" data-go="kurzy">Vybrat kurz</a><a class="ghost" href="#testy" data-go="testy">Zkusit testy nanečisto</a></div>
+      <div class="row"><a class="pill big" href="#prihlaska">Přihlásit se na kurz</a><a class="ghost" href="#kurzy">Kurzy a ceny</a></div>
     </div>
   </div>
   <div class="road">
@@ -188,6 +240,7 @@ footer{padding:34px clamp(16px,5vw,64px) 80px;color:var(--dim);font-size:14px;di
     <div>
       <span class="kick">Proč k nám</span>
       <h2 class="big">Řídit se naučíte tam, kde budete jezdit.</h2>
+      <figure class="ph"><img src="https://images.unsplash.com/photo-1590415018064-0722190fe4cd?auto=format&fit=crop&w=1100&h=760&q=75" alt="Žák autoškoly za volantem"><figcaption>Jízdy v reálném provozu od první hodiny</figcaption></figure>
     </div>
     <ul class="why">
       <li><svg viewBox="0 0 40 40" fill="none" stroke="#22c27a" stroke-width="2.4"><circle cx="20" cy="20" r="16"/><path d="M20 10v10l7 4"/></svg><div><b>Jízdy i večer a o víkendu</b><span>Termíny si rezervujete sami v aplikaci, i v 6 ráno nebo v neděli.</span></div></li>
@@ -195,6 +248,15 @@ footer{padding:34px clamp(16px,5vw,64px) 80px;color:var(--dim);font-size:14px;di
       <li><svg viewBox="0 0 40 40" fill="none" stroke="#22c27a" stroke-width="2.4"><path d="M8 32V8h24v24zM14 16h12M14 22h8"/></svg><div><b>Teorie online</b><span>E-learning se stejnými otázkami jako u zkoušky. Ve škole jen to podstatné.</span></div></li>
       <li><svg viewBox="0 0 40 40" fill="none" stroke="#22c27a" stroke-width="2.4"><path d="M10 21l7 7 13-15"/></svg><div><b>Platba na splátky</b><span>Kurz můžete zaplatit ve třech částech bez navýšení.</span></div></li>
     </ul>
+  </div>
+  <div class="revs">
+    <span class="kick">Co říkají absolventi</span>
+    <div class="rgrid">
+      <blockquote><p>„Bála jsem se, že na mě instruktor bude křičet. Nekřičel ani jednou a zkoušku jsem dala napoprvé.“</p><cite>Tereza, 18 let · skupina B</cite></blockquote>
+      <blockquote><p>„Jezdil jsem po práci v osm večer, termíny jsem si klikal v aplikaci. Za dva měsíce hotovo.“</p><cite>Ondřej · skupina B</cite></blockquote>
+      <blockquote><p>„Po deseti letech bez řízení jsem si vzala kondiční jízdy. Dnes jezdím po Praze bez stresu.“</p><cite>Lucie · kondiční jízdy</cite></blockquote>
+    </div>
+    <p class="fine">Ukázkové recenze pro účely vzorového webu.</p>
   </div>
 </section>
 
@@ -230,7 +292,7 @@ footer{padding:34px clamp(16px,5vw,64px) 80px;color:var(--dim);font-size:14px;di
     </div>
     <div class="tot">
       <div><small>Celkem</small><br><b class="num" id="total">18 900 Kč</b><br><small id="split">nebo 3 splátky po 6 300 Kč</small></div>
-      <a class="pill" href="#kontakt" data-go="kontakt">Chci tento kurz</a>
+      <a class="pill" href="#prihlaska" id="toForm">Přihlásit se na tento kurz</a>
     </div>
   </div>
 </section>
@@ -261,6 +323,59 @@ footer{padding:34px clamp(16px,5vw,64px) 80px;color:var(--dim);font-size:14px;di
       <svg viewBox="0 0 300 180"><path d="M30 150a120 120 0 0 1 240 0" fill="none" stroke="#2c2f33" stroke-width="22"/><path id="arc" d="M30 150a120 120 0 0 1 240 0" fill="none" stroke="#22c27a" stroke-width="22" pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray 1.1s"/><g id="needle"><path d="M150 150 L150 44" stroke="#f2f0e8" stroke-width="5" stroke-linecap="round"/></g><circle cx="150" cy="150" r="10" fill="#f2f0e8"/></svg>
       <b class="num" id="score">0 / 4</b><small>správných odpovědí</small>
     </div>
+  </div>
+</section>
+
+<!-- PŘIHLÁŠKA -->
+<section class="view" id="v-prihlaska">
+  <div class="app-head">
+    <div><span class="kick">Přihláška do kurzu</span><h2 class="big">Přihlaste se za 2 minuty.</h2></div>
+    <div><p>Vyplňte přihlášku a do 24 hodin Vám zavoláme s termínem první jízdy. Nic se neplatí předem.</p><img class="aph" src="https://images.unsplash.com/photo-1667020854803-0305af085242?auto=format&fit=crop&w=900&h=420&q=75" alt="Instruktor se žákyní v autě"></div>
+  </div>
+  <form class="apply" id="apply" novalidate>
+    <fieldset class="grp"><legend>Na jakou skupinu chcete řidičské oprávnění? *</legend>
+      <div class="opts" id="opts"></div>
+      <p class="warn" id="ageWarn" hidden></p>
+    </fieldset>
+    <fieldset><legend>Uchazeč</legend>
+      <div class="g2">
+        <label>Jméno *<input id="fn" required autocomplete="given-name"></label>
+        <label>Příjmení *<input id="ln" required autocomplete="family-name"></label>
+        <label>Datum narození *<input id="dob" type="date" required></label>
+        <label>Věk<output id="age" class="age">doplní se podle data narození</output></label>
+      </div>
+    </fieldset>
+    <fieldset id="guard" hidden><legend>Zákonný zástupce <small>(uchazeč je mladší 18 let)</small></legend>
+      <div class="g2">
+        <label>Jméno zákonného zástupce *<input id="gfn"></label>
+        <label>Příjmení zákonného zástupce *<input id="gln"></label>
+        <label>Telefon zákonného zástupce<input id="gtel" type="tel" inputmode="tel"></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Kontakt</legend>
+      <div class="g2">
+        <label>Telefon *<input id="tel" type="tel" required inputmode="tel" placeholder="777 123 456"></label>
+        <label>E-mail *<input id="mail" type="email" required placeholder="jmeno@email.cz"></label>
+        <label class="wide">Adresa trvalého bydliště<input id="adr" autocomplete="street-address"></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Kdy chcete začít</legend>
+      <div class="g2">
+        <label>Zahájení kurzu *<select id="start" required></select></label>
+        <label>Typ kurzu<select id="pace"><option>Běžný (8–10 týdnů)</option><option>Intenzivní (4 týdny, +2 500 Kč)</option></select></label>
+      </div>
+      <div class="chk"><span>Jízdy se mi hodí</span><label><input type="checkbox" checked> ráno</label><label><input type="checkbox"> odpoledne</label><label><input type="checkbox"> večer</label><label><input type="checkbox"> o víkendu</label></div>
+      <label class="wide">Poznámka<textarea id="note" rows="3" placeholder="Např. už mám teorii z jiné autoškoly"></textarea></label>
+    </fieldset>
+    <label class="agree"><input type="checkbox" id="ok" required> Souhlasím se zpracováním osobních údajů pro účely přihlášky.</label>
+    <div class="send"><button class="pill big" type="submit">Odeslat přihlášku</button><span id="err" class="err"></span></div>
+  </form>
+  <div class="done" id="done" hidden>
+    <div class="light g mini" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2 class="big">Máte zelenou.</h2>
+    <p id="sum"></p>
+    <p class="fine">Toto je ukázkový web, přihláška nikam neodešla.</p>
+    <button class="ghost" id="again2" type="button">Vyplnit znovu</button>
   </div>
 </section>
 
@@ -298,7 +413,7 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearT
 const fmt=n=>n.toLocaleString('cs-CZ').replace(/\u00a0/g,' ')+' Kč';
 
 /* router */
-const views=['uvod','kurzy','cesta','testy','kontakt'];
+const views=['uvod','kurzy','cesta','testy','prihlaska','kontakt'];
 function show(id){
   if(!views.includes(id))id='uvod';
   $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
@@ -385,6 +500,31 @@ function renderQ(){
 }
 function gauge(){const p=sc/Q.length;$('#needle').style.transform=`rotate(${-90+180*p}deg)`;$('#arc').style.strokeDasharray=`${p*100} 100`;$('#score').textContent=`${sc} / ${Q.length}`}
 $('#needle').style.transform='rotate(-90deg)';renderQ();
+
+
+/* application form */
+const G=[['AM','moped',15],['A1','motorka do 125 cm³',16],['A2','motorka do 35 kW',18],['A','motorka bez omezení',24],['B','osobní auto',17],['B-AT','auto s automatem',17],['BE','auto s přívěsem',18],['C','nákladní auto',21]];
+$('#opts').innerHTML=G.map(([k,d],i)=>`<label><input type="radio" name="grp" value="${k}" ${k==='B'?'checked':''}><span><b>${k==='B-AT'?'B':k}</b><small>${d}</small></span></label>`).join('');
+const mo=['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];const now=new Date();
+$('#start').innerHTML='<option value="">Vyberte měsíc</option>'+Array.from({length:6},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()+i+1,1);return `<option>${mo[d.getMonth()]} ${d.getFullYear()}</option>`}).join('');
+function ageOf(v){if(!v)return null;const b=new Date(v),t=new Date();let a=t.getFullYear()-b.getFullYear();if(t.getMonth()<b.getMonth()||(t.getMonth()===b.getMonth()&&t.getDate()<b.getDate()))a--;return a}
+function upd(){const a=ageOf($('#dob').value),o=$('#age');
+  if(a===null||a<0||a>110){o.textContent='doplní se podle data narození';o.className='age empty'}else{o.textContent=a+' let';o.className='age'}
+  const minor=a!==null&&a>=0&&a<18;$('#guard').hidden=!minor;$('#gfn').required=minor;$('#gln').required=minor;
+  const g=G.find(x=>x[0]===(document.querySelector('[name=grp]:checked')||{}).value),w=$('#ageWarn');
+  if(g&&a!==null&&a>=0&&a<g[2]){w.hidden=false;w.textContent=`Pro skupinu ${g[0]==='B-AT'?'B':g[0]} je potřeba alespoň ${g[2]} let${g[0].startsWith('B')&&g[2]===17?' (do 18 let řídíte s mentorem)':''}. Výcvik ale můžete začít dřív, poradíme Vám.`}else w.hidden=true}
+$('#dob').addEventListener('input',upd);$('#opts').addEventListener('change',upd);
+$('#dob').max=new Date().toISOString().slice(0,10);
+$('#apply').addEventListener('submit',e=>{e.preventDefault();upd();let bad=null;
+  $$('#apply [required]').forEach(i=>{let ok=i.type==='checkbox'?i.checked:!!i.value.trim();if(ok&&i.type==='email')ok=/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(i.value);if(ok&&i.type==='tel')ok=i.value.replace(/\D/g,'').length>=9;i.classList.toggle('bad',!ok);if(!ok&&!bad)bad=i});
+  if(bad){$('#err').textContent='Vyplňte prosím označená pole.';bad.focus();return}
+  $('#err').textContent='';const g=document.querySelector('[name=grp]:checked').value.replace('-AT',' (automat)');
+  $('#sum').textContent=`Díky, ${$('#fn').value}. Přihláška na skupinu ${g} se zahájením ${$('#start').value} je u nás. Do 24 hodin Vám zavoláme na ${$('#tel').value} a domluvíme první jízdu.`;
+  $('#apply').hidden=true;$('#done').hidden=false;scrollTo(0,0)});
+$('#again2').onclick=()=>{$('#apply').reset();$$('#apply .bad').forEach(x=>x.classList.remove('bad'));upd();$('#done').hidden=true;$('#apply').hidden=false};
+$('#apply').addEventListener('input',e=>{if(e.target.classList.contains('bad'))e.target.classList.remove('bad')});
+$('#toForm').addEventListener('click',()=>{const k=cur.dataset.k,m={b:'B',auto:'B-AT'};const r=document.querySelector(`[name=grp][value="${m[k]||'B'}"]`);if(r)r.checked=true;setTimeout(upd,50)});
+upd();
 
 /* demo links + form */
 document.addEventListener('click',e=>{const a=e.target.closest('a.demo');if(a){e.preventDefault();toast('Toto je ukázkový web od Marik Media. Kontakty jsou smyšlené.')}});
