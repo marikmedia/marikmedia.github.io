@@ -111,7 +111,7 @@ main{max-width:none}
 .gate .leafR{transform-origin:960px 0;transform-box:view-box}
 .cap{position:absolute;left:0;right:0;text-align:center;padding:0 24px;opacity:0;will-change:opacity,transform}
 .cap h1{margin:0 auto;max-width:18ch}
-.c1{top:10vh;color:#f1ecdf}.c1 .lab,.c1 .hint{color:#cfd6c4}.c1 .hint::after{background:#f1ecdf}.c2{top:12vh}.c3{top:9vh}
+.c1{top:4vh;color:#f1ecdf}.c1 .lab,.c1 .hint{color:#cfd6c4}.c1 .hint::after{background:#f1ecdf}.c2{top:12vh}.c3{top:9vh}
 .c1 h1{font-size:clamp(48px,8vw,110px);margin-top:10px}
 .cap h2{margin:0 auto;max-width:22ch}
 .c3 .cta{background:var(--paper);padding:12px 20px;border:1px solid var(--ink);margin-top:22px}
@@ -129,7 +129,7 @@ main{max-width:none}
 .rv3 cite .lab{display:block}
 
 .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 58%;will-change:transform,opacity}
-#ph1,#ph2{opacity:0}
+#walk{position:absolute;inset:0;width:100%;height:100%;display:block}
 .shade{position:absolute;inset:0;background:linear-gradient(rgba(20,24,18,.55),rgba(20,24,18,0) 45%,rgba(20,24,18,0) 75%,rgba(20,24,18,.25));pointer-events:none}
 .cap{color:#f4f1e8;text-shadow:0 1px 18px rgba(0,0,0,.35)}
 .cap .lab,.cap .hint{color:#e3e6da}.cap .hint::after{background:#f4f1e8}
@@ -184,9 +184,8 @@ main{max-width:none}
 <section class="view" id="v-uvod">
   <div class="scene" id="scene">
     <div class="stage" id="stage">
-      <img class="ph" id="ph0" src="https://images.unsplash.com/photo-1767610077733-dfe810cc5308?auto=format&fit=crop&w=2000&q=75" alt="Průchod v živém plotě do zahrady">
-      <img class="ph" id="ph1" src="https://images.unsplash.com/photo-1695616827909-6f147f22d40f?auto=format&fit=crop&w=2000&q=75" alt="Cesta mezi kvetoucími trvalkami">
-      <img class="ph" id="ph2" src="https://images.unsplash.com/photo-1592756611587-0aeb9d9ae4fd?auto=format&fit=crop&w=2000&q=75" alt="Lavička uprostřed levandulového záhonu">
+      <img class="ph" id="ph0" src="pruchod/f_0001.jpg" alt="Vstup do večerní zahrady přes branku v živém plotě">
+      <canvas id="walk" aria-hidden="true"></canvas>
       <div class="shade"></div>
       <div class="cap c1"><span class="lab">Hana Podzimková · zahradní architektka</span><h1>Vstupte.</h1><p class="hint">Pomalu scrollujte</p></div>
       <div class="cap c2"><h2>Každá zahrada začíná prvním krokem za branku.</h2></div>
@@ -195,7 +194,7 @@ main{max-width:none}
   </div>
   <div class="after">
     <div class="intro2">
-      <p class="lede">Navrhuji klidné, přírodní zahrady pro rodinné domy v Říčanech a okolí Prahy. Takové, které nepotřebují každý víkend sekat, stříhat a zalévat, a přesto vypadají dobře v každém měsíci roku.</p>
+      <p class="lede">Navrhuji moderní designové zahrady pro rodinné domy a vily v Říčanech a okolí Prahy. Čisté linie, kamenné plochy, travní trvalky a skryté osvětlení. Zahrady, které nepotřebují každý víkend sekat a zalévat a večer vypadají ještě lépe než ve dne.</p>
       <a class="cta" href="#sluzby">Co pro Vás udělám</a>
     </div>
     <div class="sect">
@@ -209,7 +208,7 @@ main{max-width:none}
       <div class="rv3">
         <blockquote><p>Ze svahu plného plevele je místo, kde trávíme celé léto. A na sekačku sahám jednou za měsíc.</p><cite>Kateřina<span class="lab">zahrada pod lesem, Mukařov</span></cite></blockquote>
         <blockquote><p>Myslel jsem, že na 90 metrech se nedá nic vymyslet. Paní Podzimková nás přesvědčila o opaku.</p><cite>Tomáš<span class="lab">atrium v řadovce, Praha 10</span></cite></blockquote>
-        <blockquote><p>Louka místo trávníku byl nejlepší nápad. Kvete od dubna do září a bzučí to tam.</p><cite>Jitka a Pavel<span class="lab">louka u stodoly, Strančice</span></cite></blockquote>
+        <blockquote><p>Večer rozsvítíme cestu a stromy a nechce se nám domů. Přesně taková zahrada k novostavbě, jakou jsme chtěli.</p><cite>Jitka a Pavel<span class="lab">zahrada u novostavby, Strančice</span></cite></blockquote>
       </div>
       <p class="lab" style="margin-top:18px">Ukázkové recenze pro účely vzorového webu.</p>
     </div>
@@ -294,11 +293,11 @@ function drawIn(svg){svg.classList.remove('drawn');svg.querySelectorAll('path,li
 
 /* garden plans */
 const P=[
- {n:'Zahrada pod lesem',img:'photo-1768055418566-eae5afc8c187',m:'Mukařov · 1 400 m² · 2023',d:'Svažitá zahrada na okraji lesa. Hlavní přání: méně trávníku, více stínu a místo na čtení. Trávník jsme zmenšili na třetinu a zbytek je lesní podrost s kapradinami, bukovou živou stěnou a mlatovou cestou k lavičce.',t:'Svah, stín, lesní charakter',r:'kapraď samec, bažanka, buk lesní, javor babyka',dr:'3 měsíce',
+ {n:'Zahrada pod lesem',img:'photo-1768055418566-eae5afc8c187',m:'Mukařov · 1 400 m² · 2023',d:'Zahrada rodinného domu na okraji lesa. Hlavní přání: méně trávníku, více soukromí a místo na večerní posezení. Trávník jsme zmenšili na třetinu, terasu propojili s lesem kamennou cestou a bukovou živou stěnou, večer ji vede skryté LED osvětlení.',t:'Svah, stín, lesní charakter',r:'kapraď samec, bažanka, buk lesní, javor babyka',dr:'3 měsíce',
   draw:s=>{s.appendChild(el('rect',{x:10,y:10,width:280,height:200}));s.appendChild(el('rect',{x:30,y:150,width:90,height:46,fill:'#2b3027','fill-opacity':.08}));s.appendChild(el('path',{d:'M75 150 C 90 120, 160 120, 200 90 S 250 50, 262 40'}));s.appendChild(el('path',{d:'M85 150 C 100 128, 165 130, 205 98 S 255 58, 270 46'}));[[60,50,26],[110,40,18],[230,140,22],[260,180,14],[40,90,16]].forEach(([x,y,r])=>{s.appendChild(el('circle',{cx:x,cy:y,r}));s.appendChild(el('circle',{cx:x,cy:y,r:r*.18}))});s.appendChild(el('ellipse',{cx:170,cy:170,rx:50,ry:24,'stroke-dasharray':'2 4'}));s.appendChild(el('rect',{x:256,y:30,width:16,height:8}))}},
- {n:'Atrium v řadovce',img:'photo-1759751048515-42d26d506098',m:'Praha 10 · 90 m² · 2024',d:'Malá zahrada za řadovým domem, ze všech stran stěny. Místo trávníku štěrkový záhon s travinami, vícekmenný muchovník uprostřed a dřevěná paluba, která sjednotila výšky.',t:'Malý prostor, nízká údržba',r:'muchovník, kavyl, šalvěj, levandule',dr:'4 týdny',
+ {n:'Atrium v řadovce',img:'photo-1759751048515-42d26d506098',m:'Praha 10 · 90 m² · 2024',d:'Malá zahrada za řadovým rodinným domem, ze všech stran stěny. Místo trávníku štěrkový záhon s travinami v cortenové obrubě, nasvícený vícekmenný muchovník uprostřed a dřevěná paluba, která sjednotila výšky.',t:'Malý prostor, nízká údržba',r:'muchovník, kavyl, šalvěj, levandule',dr:'4 týdny',
   draw:s=>{s.appendChild(el('rect',{x:60,y:10,width:180,height:200}));s.appendChild(el('rect',{x:60,y:150,width:180,height:60,fill:'#2b3027','fill-opacity':.08}));for(let x=66;x<240;x+=10)s.appendChild(el('line',{x1:x,y1:154,x2:x,y2:206}));s.appendChild(el('circle',{cx:150,cy:80,r:34}));[[-14,-8],[10,-12],[2,12]].forEach(([a,b])=>s.appendChild(el('circle',{cx:150+a,cy:80+b,r:6})));for(let i=0;i<34;i++){const x=72+((i*53)%160),y=22+((i*31)%118);if(Math.hypot(x-150,y-80)>40)s.appendChild(el('path',{d:`M${x} ${y} l 3 -6 l 3 6`}))}}},
- {n:'Louka u stodoly',img:'photo-1777739685655-a34d335e2329',m:'Strančice · 2 600 m² · 2022',d:'Velká venkovská zahrada u přestavěné stodoly. Místo anglického trávníku kvetoucí louka sečená dvakrát ročně, posečené cesty a ovocné stromy starých odrůd. Zahrada, která se o sebe stará sama.',t:'Velká plocha, přírodní, minimální sekání',r:'luční směs, jabloně a hrušně starých odrůd, vrba',dr:'2 sezóny',
+ {n:'Zahrada u novostavby',img:'photo-1777739685655-a34d335e2329',m:'Strančice · 1 600 m² · 2024',d:'Velká zahrada u nového rodinného domu. Velkoformátová kamenná dlažba, terasa se zastřešeným posezením, záhony travin v cortenových truhlících a kvetoucí louka místo části trávníku. Večer zahradu promění skryté osvětlení cest a stromů.',t:'Moderní design, terasa, osvětlení, nízká údržba',r:'kavyl, ozdobnice, buxus, vícekmenná bříza, luční směs',dr:'2 měsíce',
   draw:s=>{s.appendChild(el('path',{d:'M10 10 H 290 V 210 H 10 Z'}));s.appendChild(el('rect',{x:24,y:24,width:70,height:44,fill:'#2b3027','fill-opacity':.08}));s.appendChild(el('path',{d:'M94 46 C 150 60, 140 120, 200 130 S 270 170, 280 200'}));s.appendChild(el('path',{d:'M94 58 C 140 72, 128 132, 194 142 S 260 182, 268 206'}));[[150,40],[190,40],[230,40],[150,80],[230,80],[60,140],[100,170],[60,190]].forEach(([x,y])=>{s.appendChild(el('circle',{cx:x,cy:y,r:12}));s.appendChild(el('line',{x1:x-4,y1:y,x2:x+4,y2:y}))});for(let i=0;i<60;i++){const x=20+((i*71)%260),y=100+((i*37)%104);if(x<130||y<120)s.appendChild(el('path',{d:`M${x} ${y} l 2 -4`}))}}},
 ];
 function plan(p,big){const s=el('svg',{viewBox:'0 0 300 220',fill:'none',stroke:'#2b3027','stroke-width':big?1.1:1,class:'draw'});p.draw(s);return s}
@@ -324,21 +323,32 @@ function month(i){$$('#months button').forEach((b,j)=>b.classList.toggle('on',i=
 month(new Date().getMonth());
 
 
-/* garden scene: photo walk-in */
+/* garden scene: rendered evening walk-in (frames scrubbed by scroll) */
 (function(){
-const ph=[0,1,2].map(i=>document.getElementById('ph'+i)),cap=[...document.querySelectorAll('.cap')];
-const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),seg=(p,a,b)=>cl((p-a)/(b-a),0,1),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const N=72,cv=document.getElementById('walk'),g=cv.getContext('2d'),poster=document.getElementById('ph0'),cap=[...document.querySelectorAll('.cap')];
+const F=new Array(N);let loaded=0;
+const src=i=>'pruchod/f_'+String(i+1).padStart(4,'0')+'.jpg';
+function load(i){if(F[i])return;const im=new Image();im.decoding='async';im.onload=()=>{loaded++;if(i===0||loaded%8===0)frame()};im.src=src(i);F[i]=im}
+// load coarse-to-fine so scrubbing works early
+[0,N-1].forEach(load);for(let s=32;s>=1;s=s>>1)for(let i=0;i<N;i+=s)load(i);
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),seg=(p,a,b)=>cl((p-a)/(b-a),0,1);
 const fade=(p,a,b,c,d)=>Math.min(seg(p,a,b),1-seg(p,c,d));
+const ok=im=>im&&im.complete&&im.naturalWidth;
+function near(i,dir){for(let k=i;k>=0&&k<N;k+=dir)if(ok(F[k]))return k;return -1}
+function draw(im,a){const W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;g.globalAlpha=a;g.drawImage(im,(W-w)/2,(H-h)*.55,w,h)}
+function size(){const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}
+let last=-1;
 function frame(){if(!document.getElementById('v-uvod').classList.contains('on'))return;
  const sc=document.getElementById('scene'),r=sc.getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight),0,1);
- ph[0].style.transform=`scale(${1+ease(seg(p,0,.42))*1.9})`;ph[0].style.opacity=1-seg(p,.28,.42);
- ph[1].style.transform=`scale(${1.12+ease(seg(p,.28,.76))*.7})`;ph[1].style.opacity=seg(p,.28,.42)*(1-seg(p,.62,.76));
- ph[2].style.transform=`scale(${1.3-ease(seg(p,.62,1))*.3})`;ph[2].style.opacity=seg(p,.62,.76);
- cap[0].style.opacity=1-seg(p,.03,.14);cap[1].style.opacity=fade(p,.32,.42,.56,.66);cap[2].style.opacity=seg(p,.82,.94);
- cap[1].style.transform=`translateY(${(1-seg(p,.32,.42))*20}px)`;cap[2].style.transform=`translateY(${(1-seg(p,.82,.94))*20}px)`;
- cap[2].style.pointerEvents=p>.86?'auto':'none'}
-addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});addEventListener('resize',frame);
-window._gardenFrame=frame;frame();
+ if(!cv.width)size();
+ const t=p*(N-1),i0=Math.floor(t),f=t-i0;let a=near(i0,-1),b=near(Math.min(i0+1,N-1),1);
+ if(a<0&&b<0){}else{if(a<0)a=b;if(b<0)b=a;const key=a+'|'+b+'|'+f.toFixed(3);
+  if(key!==last){last=key;draw(F[a],1);if(b!==a){const fa=(t-a)/Math.max(1,b-a);draw(F[b],cl(fa,0,1))}g.globalAlpha=1;poster.style.opacity=0}}
+ cap[0].style.opacity=1-seg(p,.04,.16);cap[1].style.opacity=fade(p,.38,.48,.62,.72);cap[2].style.opacity=seg(p,.86,.96);
+ cap[1].style.transform=`translateY(${(1-seg(p,.38,.48))*20}px)`;cap[2].style.transform=`translateY(${(1-seg(p,.86,.96))*20}px)`;
+ cap[2].style.pointerEvents=p>.9?'auto':'none'}
+addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});addEventListener('resize',()=>{size();last=-1;frame()});
+window._gardenFrame=()=>{size();last=-1;frame()};frame();
 })();
 const ph=document.getElementById('projHome');P.forEach((p,i)=>{const b=document.createElement('a');b.className='pj';b.href='#zahrady';b.style.textDecoration='none';b.innerHTML=`<div class="pimg"><img src="https://images.unsplash.com/${p.img}?auto=format&fit=crop&w=900&h=640&q=75" alt="${p.n}" loading="lazy"></div><h3>${p.n}</h3><span class="lab">${p.m}</span>`;b.addEventListener('click',()=>setTimeout(()=>openP(i,true),50));ph.appendChild(b)});
 
