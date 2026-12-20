@@ -2,5 +2,33 @@ User-agent: *
 Allow: /
 Disallow: /n/
 
+User-agent: GPTBot
+Allow: /
+Disallow: /n/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /n/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /n/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /n/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /n/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /n/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /n/
+
 Sitemap: https://marikmedia.cz/sitemap.xml
 Sitemap: https://marikmedia.cz/ke-kotlarce/sitemap.xml
