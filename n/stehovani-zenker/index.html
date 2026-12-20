@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stěhování Zenker – stěhování Praha a celá ČR od roku 1997</title>
+<meta name="description" content="Stěhování domácností, kanceláří, pian a těžkých břemen. Praha a okolí i celá ČR. Stěhování o sobotách a nedělích bez příplatků. Tel. +420 602 309 500.">
+<meta name="theme-color" content="#1d2a17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f3ec;--card:#fff;--ink:#1d2a17;--mut:#5d6656;--line:#dcdccf;--lime:#7cc142;--green:#3e7a1f;--rust:#c2501c;--rust2:#a4410f}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.w{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.02;letter-spacing:.005em}
+h2{font-size:clamp(34px,4.6vw,54px);text-transform:uppercase}
+.kick{display:inline-block;font:700 13px/1 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+section{padding:clamp(64px,9vw,112px) 0}
+
+/* hlavička */
+.top{position:sticky;top:0;z-index:20;background:rgba(244,243,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:24px;min-height:68px}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo svg{width:172px;height:auto}
+.top nav{margin-left:auto;display:flex;gap:26px;font-weight:600;font-size:15px}
+.top nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--lime)}
+.tel{display:inline-flex;align-items:center;gap:8px;background:var(--rust);color:#fff;text-decoration:none;font:700 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.03em;padding:11px 16px;border-radius:4px;white-space:nowrap}
+.tel:hover{background:var(--rust2)}
+.tel svg{width:16px;height:16px}
+@media(max-width:900px){.top nav{display:none}.tel{margin-left:auto}}
+@media(max-width:380px){.logo svg{width:124px}.tel{font-size:15px;padding:10px 12px}}
+
+/* hero */
+.hero{padding:clamp(36px,6vw,80px) 0 clamp(56px,7vw,96px)}
+.hero .w{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,94px);text-transform:uppercase;font-weight:800;line-height:.92}
+.hero h1 span{color:var(--green)}
+.hero .intro{margin-top:26px;max-width:34em;font-size:clamp(17px,1.5vw,19px)}
+.hero .intro p+p{margin-top:12px}
+.hero .intro strong{font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.b1,.b2{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:4px;text-decoration:none;font:700 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.b1{background:var(--ink);color:#fff}.b1:hover{background:#000}
+.b2{border:2px solid var(--ink)}.b2:hover{background:var(--ink);color:#fff}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+@media(max-width:560px){.facts{display:grid;grid-template-columns:repeat(3,auto);gap:8px 18px;font-size:13px}}
+.facts b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.photo{position:relative}
+.photo img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:35% 50%;border-radius:6px}
+.bubble{position:absolute;left:-22px;bottom:28px;max-width:250px;background:var(--rust);color:#fff;padding:16px 18px;border-radius:6px;font:700 21px/1.12 "Barlow Condensed",sans-serif;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.bubble:after{content:"";position:absolute;left:26px;bottom:-12px;border:12px solid transparent;border-top-color:var(--rust);border-bottom:0}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr}.photo img{aspect-ratio:4/3}.bubble{left:12px;bottom:16px;max-width:220px;font-size:18px}}
+
+/* zdarma pás */
+.free{background:var(--ink);color:#fff;padding:26px 0}
+.free .w{display:flex;align-items:center;gap:clamp(16px,4vw,48px);flex-wrap:wrap}
+.free h3{font-size:24px;text-transform:uppercase;color:var(--lime)}
+.free ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px 36px;font-weight:600}
+.free li{display:flex;align-items:center;gap:10px}
+.free li:before{content:"";width:9px;height:9px;background:var(--lime);border-radius:50%}
+
+/* služby */
+.svc .head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.svc .head p{color:var(--mut);max-width:30em}
+.svc .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,64px)}
+.list{list-style:none;border-top:2px solid var(--ink)}
+.list li{display:flex;gap:16px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line);font-size:18px}
+.list li:before{content:"";flex:none;width:14px;height:2px;background:var(--green);transform:translateY(-5px)}
+.list li.hl{font-weight:700}
+.side h3{font-size:28px;text-transform:uppercase;margin-bottom:6px}
+.side .list{border-top-width:1px}
+.side img{border-radius:6px;margin-top:30px;aspect-ratio:4/3;object-fit:cover;width:100%}
+@media(max-width:860px){.svc .head,.svc .grid{grid-template-columns:1fr}.svc .head{gap:12px}}
+
+/* ceník */
+.price{background:#e9e9df}
+.price .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.price .head img{width:300px;border-radius:6px;mix-blend-mode:multiply}
+.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.car{background:var(--card);border-radius:6px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--line)}
+.car .vol{font:800 64px/.9 "Barlow Condensed",sans-serif}
+.car .vol small{font-size:26px;font-weight:700;margin-left:4px}
+.car h3{font-size:24px;text-transform:uppercase}
+.cargo{height:10px;background:#ecece3;border-radius:2px;overflow:hidden}
+.cargo i{display:block;height:100%;background:var(--lime)}
+.car p{color:var(--mut);margin-top:auto}
+.car p b{color:var(--ink);font-size:19px}
+.note{margin-top:26px;font-size:16px;color:var(--mut)}
+.note a{color:var(--ink);font-weight:700}
+@media(max-width:860px){.cars{grid-template-columns:1fr}.price .head img{width:100%;max-width:360px}}
+
+/* poptávka */
+.book .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px)}
+.book .lead{color:var(--mut);margin-top:16px;max-width:26em}
+.book .direct{margin-top:30px;display:grid;gap:10px}
+.book .direct a{display:flex;flex-direction:column;text-decoration:none;padding:14px 0;border-top:1px solid var(--line)}
+.book .direct small{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.book .direct b{font:700 26px/1.1 "Barlow Condensed",sans-serif}
+form{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,3.4vw,36px)}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:4px;overflow:hidden;margin-bottom:24px}
+.seg label{cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;padding:10px 20px;font:700 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.seg input:checked+span{background:var(--ink);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--lime);outline-offset:-3px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.f .full{grid-column:1/-1}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;color:var(--ink);background:#fbfbf7;border:1px solid #cfd0c2;border-radius:4px;padding:12px 13px;width:100%}
+.f textarea{min-height:120px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--green);outline-offset:0;border-color:var(--green)}
+.f .bad{border-color:var(--rust)}
+.send{margin-top:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.send button{border:0;cursor:pointer;background:var(--rust);color:#fff;min-height:54px;padding:0 30px;border-radius:4px;font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.send button:hover{background:var(--rust2)}
+.send small{color:var(--mut);font-size:13px;max-width:24em}
+.err{color:var(--rust);font-weight:600;font-size:15px;margin-top:14px;min-height:1px}
+.done{display:none;text-align:left}
+.done h3{font-size:34px;text-transform:uppercase;margin:10px 0}
+.done p{color:var(--mut)}
+.done .ok{width:54px;height:54px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
+.sent .f,.sent .seg,.sent .send,.sent .err{display:none}
+.sent .done{display:block}
+@media(max-width:860px){.book .w{grid-template-columns:1fr}}
+@media(max-width:560px){.f{grid-template-columns:1fr}.seg{display:flex}.seg label{flex:1;text-align:center}}
+
+/* galerie */
+.gal .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{cursor:pointer;font:600 15px/1 Barlow,sans-serif;background:transparent;border:1px solid #bfc0b2;border-radius:30px;padding:10px 15px;color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs button em{font-style:normal;opacity:.6;margin-left:4px}
+.grid-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid-g button[hidden]{display:none}.grid-g button{all:unset;cursor:zoom-in;display:block;border-radius:4px;overflow:hidden;aspect-ratio:1;background:#ddd}
+.grid-g button:focus-visible{outline:3px solid var(--green)}
+.grid-g img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.grid-g button:hover img{transform:scale(1.04)}
+.more{display:block;margin:22px auto 0;cursor:pointer;background:transparent;border:2px solid var(--ink);border-radius:4px;padding:13px 22px;font:700 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}.more:hover{background:var(--ink);color:#fff}.more[hidden]{display:none}
+@media(max-width:860px){.grid-g{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.grid-g{grid-template-columns:repeat(2,1fr);gap:6px}}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(14,18,12,.94);display:none;align-items:center;justify-content:center;padding:56px 12px}
+.lb.on{display:flex}
+.lb img{max-height:100%;max-width:100%;border-radius:4px}
+.lb button{position:absolute;background:rgba(255,255,255,.12);border:0;color:#fff;width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:24px;line-height:1}
+.lb .x{top:12px;right:12px}.lb .pv{left:12px;top:50%;transform:translateY(-50%)}.lb .nx{right:12px;top:50%;transform:translateY(-50%)}
+.lb .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#cfd3c8;font-size:14px}
+
+/* kontakty */
+.contact{background:var(--ink);color:#fff}
+.contact .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.contact h2{color:#fff}
+.contact .kick{color:var(--lime)}
+.contact .big{display:block;margin-top:24px;font:800 clamp(40px,6vw,68px)/1 "Barlow Condensed",sans-serif;color:#fff;text-decoration:none}
+.contact .big:hover{color:var(--lime)}
+.contact .mail{display:inline-block;margin-top:12px;font-size:20px;font-weight:600;color:#dfe6d6}
+dl{display:grid;grid-template-columns:auto 1fr;gap:14px 26px;border-top:1px solid rgba(255,255,255,.18);padding-top:22px}
+dt{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#a7b19d;padding-top:3px}
+dd{font-size:18px}
+dd a{color:#fff}
+.map{display:inline-block;margin-top:6px;font-size:15px;color:var(--lime)!important}
+@media(max-width:860px){.contact .w{grid-template-columns:1fr}}
+footer{background:#141c10;color:#8f9886;font-size:14px;padding:22px 0}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="w">
+  <a class="logo" href="#" aria-label="Stěhování Zenker – úvod">
+   <svg viewBox="0 0 300 64" role="img" aria-hidden="true">
+    <path d="M4 40 L4 22 L44 6 L296 6" fill="none" stroke="#7cc142" stroke-width="5" stroke-linejoin="round"/>
+    <text x="16" y="44" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="36" fill="#1d2a17" letter-spacing="1">STĚHOVÁNÍ</text>
+    <text x="176" y="44" font-family="Barlow Condensed,sans-serif" font-weight="600" font-size="22" fill="#3e7a1f" letter-spacing="3">ZENKER</text>
+    <path d="M4 52 L296 52" stroke="#1d2a17" stroke-width="2"/>
+   </svg>
+  </a>
+  <nav aria-label="Hlavní menu">
+   <a href="#sluzby">Stěhovací služby</a>
+   <a href="#cenik">Ceník</a>
+   <a href="#poptavka">Poptávka stěhování</a>
+   <a href="#fotogalerie">Fotogalerie</a>
+   <a href="#kontakty">Kontakty</a>
+  </nav>
+  <a class="tel" href="tel:+420602309500"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>602 309 500</a>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="w">
+  <div>
+   <span class="kick">Praha a okolí · celá ČR · od roku 1997</span>
+   <h1>Potřebujete <span>přestěhovat?</span></h1>
+   <div class="intro">
+    <p>Dobrý den! Vítáme vás na našich webových stránkách. Naše firma působí na trhu od roku 1997. Jsme firma, která klade důraz na <strong>kvalitu práce</strong>.</p>
+    <p>Působíme <strong>v Praze a okolí</strong>, ale přestěhujeme vás i z Prahy a okolí <strong>kamkoli po celé ČR</strong>.</p>
+   </div>
+   <div class="btns">
+    <a class="b1" href="#poptavka">Poptat stěhování</a>
+    <a class="b2" href="tel:+420602309500">+420 602 309 500</a>
+   </div>
+   <div class="facts">
+    <div><b>1997</b>na trhu od roku</div>
+    <div><b>3 vozy</b>11, 22 a 35 m³</div>
+    <div><b>0 Kč</b>příplatek o víkendu</div>
+   </div>
+  </div>
+  <div class="photo">
+   <img src="img/tezke-kusy-20160704-091543.webp" width="1000" height="750" alt="Stěhovací tým Zenker nese piano po schodišti" fetchpriority="high">
+   <div class="bubble">Stěhování o sobotách a nedělích bez příplatků.</div>
+  </div>
+ </div>
+</section>
+
+<div class="free">
+ <div class="w">
+  <h3>Zdarma nabízíme</h3>
+  <ul>
+   <li>zapůjčení kartónových krabic</li>
+   <li>vypracování cenové nabídky</li>
+   <li>pojištění</li>
+  </ul>
+ </div>
+</div>
+
+<section class="svc" id="sluzby">
+ <div class="w">
+  <div class="head rv">
+   <div><span class="kick">Stěhovací služby</span><h2>Naše stěhovací služby</h2></div>
+   <p>Od bytu přes kancelář až po piano nebo trezor. Vše přestěhujeme, zabalíme, rozebereme a znovu smontujeme.</p>
+  </div>
+  <div class="grid">
+   <ul class="list rv">
+    <li>stěhování domácnosti</li>
+    <li>stěhování pian a pianin</li>
+    <li>stěhování kanceláří</li>
+    <li>stěhování těžkých břemen - trezorů, strojů</li>
+    <li>stěhování starožitností - včetně jejich bezpečného zabalení proti poškození při stěhování</li>
+    <li>stěhování kancelářské techniky - stěhování počítačů, kopírek, serverů</li>
+    <li>stěhování na klíč ( i bez přítomnosti zákazníka)</li>
+    <li>stěhování bez dopravy - přenášky po budově</li>
+    <li class="hl">Stěhování o sobotách a nedělích bez příplatků.</li>
+   </ul>
+   <div class="side rv">
+    <h3>Dále nabízíme</h3>
+    <ul class="list">
+     <li>Balení nábytku do vhodného balicího materiálu</li>
+     <li>montáže a demontáže nábytku</li>
+     <li>odvoz a likvidace věcí na skládku</li>
+     <li>odbornou skartaci</li>
+     <li>drobnou montáž spotřebičů</li>
+    </ul>
+    <img src="img/montaz-nabytku-20190410-114308.webp" width="1000" height="750" loading="lazy" alt="Montáž nábytku">
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="price" id="cenik">
+ <div class="w">
+  <div class="head rv">
+   <div><span class="kick">Ceník</span><h2>Ceník podle vozu</h2></div>
+   <img src="img/vozy.webp" width="408" height="203" loading="lazy" alt="Stěhovací vozy Stěhování Zenker">
+  </div>
+  <div class="cars">
+   <article class="car rv">
+    <div class="vol">11<small>m³</small></div>
+    <div class="cargo" aria-hidden="true"><i style="width:31%"></i></div>
+    <h3>Ford Tranzit 11 m3</h3>
+    <p>cena od <b>800 Kč</b> do <b>3 000 Kč</b> dle vytíženosti vozu</p>
+   </article>
+   <article class="car rv">
+    <div class="vol">22<small>m³</small></div>
+    <div class="cargo" aria-hidden="true"><i style="width:63%"></i></div>
+    <h3>Nissan Cabstar 22 m3</h3>
+    <p>ceny od <b>2 500 Kč</b> do <b>7 500 Kč</b> dle vytíženosti vozu</p>
+   </article>
+   <article class="car rv">
+    <div class="vol">35<small>m³</small></div>
+    <div class="cargo" aria-hidden="true"><i style="width:100%"></i></div>
+    <h3>Iveco 35 m3</h3>
+    <p>ceny od <b>5 000 Kč</b> do <b>9 000 Kč</b> dle vytíženosti vozu</p>
+   </article>
+  </div>
+  <p class="note">Ceny za stěhování jsou orientační, bližší informace na tel. čísle <a href="tel:+420602309500">602 309 500</a></p>
+ </div>
+</section>
+
+<section class="book" id="poptavka">
+ <div class="w">
+  <div class="rv">
+   <span class="kick">Poptávka stěhování</span>
+   <h2>Objednávka nebo poptávka</h2>
+   <p class="lead">Vyplňte, co a kam potřebujete přestěhovat. Cenovou nabídku vám vypracujeme zdarma.</p>
+   <div class="direct">
+    <a href="tel:+420602309500"><small>Telefon</small><b>+420 602 309 500</b></a>
+    <a href="mailto:info@stehovanizenker.cz"><small>E-mail</small><b>info@stehovanizenker.cz</b></a>
+   </div>
+  </div>
+  <form id="frm" class="rv" novalidate>
+   <div class="seg" role="radiogroup" aria-label="Typ">
+    <label><input type="radio" name="typ" value="Objednávka" checked><span>Objednávka</span></label>
+    <label><input type="radio" name="typ" value="Poptávka"><span>Poptávka</span></label>
+   </div>
+   <div class="f">
+    <label>Jméno a příjmení<input name="jmeno" autocomplete="name" maxlength="80" required></label>
+    <label>Telefon<input name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required></label>
+    <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="100" required></label>
+    <label>Datum stěhování<input name="datum" type="date"></label>
+    <label>Odkud<input name="odkud" placeholder="ulice, obec" maxlength="120" required></label>
+    <label>Kam<input name="kam" placeholder="ulice, obec" maxlength="120" required></label>
+    <label class="full">Vůz
+     <select name="vuz">
+      <option>Nevím, poradíte mi</option>
+      <option>Ford Tranzit 11 m3</option>
+      <option>Nissan Cabstar 22 m3</option>
+      <option>Iveco 35 m3</option>
+     </select>
+    </label>
+    <label class="full">Co budeme stěhovat<textarea name="zprava" maxlength="1500" placeholder="např. byt 2+1, 3. patro bez výtahu, piano, montáž skříní…" required></textarea></label>
+   </div>
+   <p class="err" id="err" role="alert"></p>
+   <div class="send">
+    <button type="submit">Odeslat poptávku</button>
+    <small>Odesláním souhlasíte se zpracováním údajů za účelem vyřízení poptávky.</small>
+   </div>
+   <div class="done" aria-live="polite">
+    <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d2a17" stroke-width="3"><path d="M4 12.5l5 5L20 7"/></svg></div>
+    <h3>Děkujeme, poptávku máme</h3>
+    <p>Ozveme se vám co nejdříve. Pokud spěcháte, volejte <a href="tel:+420602309500">602 309 500</a>.</p>
+   </div>
+  </form>
+ </div>
+</section>
+
+<section class="gal" id="fotogalerie">
+ <div class="w">
+  <div class="head rv">
+   <div><span class="kick">Fotogalerie</span><h2>Z naší práce</h2></div>
+   <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="grid-g" id="grid"></div>
+  <button class="more" id="more" type="button" hidden></button>
+ </div>
+</section>
+
+<section class="contact" id="kontakty">
+ <div class="w">
+  <div>
+   <span class="kick">Kontakty</span>
+   <h2>Zavolejte nám</h2>
+   <a class="big" href="tel:+420602309500">+420 602 309 500</a>
+   <a class="mail" href="mailto:info@stehovanizenker.cz">info@stehovanizenker.cz</a>
+  </div>
+  <dl>
+   <dt>Firma</dt><dd>Stěhování Zenker s.r.o.</dd>
+   <dt>Adresa</dt><dd>Šimonova 1101/10<br>163 00 Praha-Řepy<br><a class="map" href="https://mapy.cz/?q=%C5%A0imonova%201101%2F10%2C%20Praha-%C5%98epy" target="_blank" rel="noopener">Zobrazit na mapě →</a></dd>
+   <dt>Telefon</dt><dd><a href="tel:+420602309500">+420 602 309 500</a></dd>
+   <dt>E-mail</dt><dd><a href="mailto:info@stehovanizenker.cz">info@stehovanizenker.cz</a></dd>
+   <dt>IČ / DIČ</dt><dd>IČ 27419754 &nbsp; DIČ CZ27419754</dd>
+  </dl>
+ </div>
+</section>
+</main>
+
+<footer><div class="w"><span>© <span id="yr">2026</span> Stěhování Zenker s.r.o. Všechna práva vyhrazena.</span><span>Stěhování Praha a celá ČR od roku 1997</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotografie">
+ <img id="lbi" alt="">
+ <button class="x" type="button" aria-label="Zavřít">×</button>
+ <button class="pv" type="button" aria-label="Předchozí">‹</button>
+ <button class="nx" type="button" aria-label="Další">›</button>
+ <div class="cap" id="lbc"></div>
+</div>
+
+<script>
+(function(){
+ document.getElementById('yr').textContent=new Date().getFullYear();
+ var IM=[["likvidace","likvidace-20170525-084835.webp",800,450],["likvidace","likvidace-20170525-084844.webp",800,450],["likvidace","likvidace-20170525-112311.webp",450,800],["likvidace","likvidace-20170525-135139.webp",450,800],["likvidace","likvidace-20170607-080920.webp",800,450],["likvidace","likvidace-20170607-080932.webp",800,450],["likvidace","likvidace-20170607-080935.webp",800,450],["likvidace","likvidace-20170607-094951.webp",800,450],["likvidace","likvidace-20170607-095000.webp",800,450],["likvidace","likvidace-20170607-095522.webp",800,450],["likvidace","likvidace-20170607-095529.webp",800,450],["likvidace","likvidace-20170607-095539.webp",800,450],["montaz_nabytku","montaz-nabytku-20160923-174617.webp",450,800],["montaz_nabytku","montaz-nabytku-20160923-174626.webp",800,450],["montaz_nabytku","montaz-nabytku-20170325-081342.webp",800,450],["montaz_nabytku","montaz-nabytku-20170325-121157.webp",800,450],["montaz_nabytku","montaz-nabytku-20170325-121205.webp",450,800],["montaz_nabytku","montaz-nabytku-20170325-121221.webp",450,800],["montaz_nabytku","montaz-nabytku-20180227-080903.webp",800,600],["montaz_nabytku","montaz-nabytku-20180627-090208.webp",800,600],["montaz_nabytku","montaz-nabytku-20180627-091037.webp",800,600],["montaz_nabytku","montaz-nabytku-20190410-113054.webp",800,600],["montaz_nabytku","montaz-nabytku-20190410-113925.webp",800,600],["montaz_nabytku","montaz-nabytku-20190410-114308.webp",800,600],["montaz_nabytku","montaz-nabytku-20191009-161047.webp",800,400],["montaz_nabytku","montaz-nabytku-20191009-161049.webp",800,400],["stul","stul-20140906-150443.webp",750,1000],["stul","stul-20140906-150849.webp",1000,750],["stul","stul-20140906-151029.webp",1000,750],["tezke_kusy","tezke-kusy-20160704-091531.webp",600,800],["tezke_kusy","tezke-kusy-20160704-091543.webp",800,600],["tezke_kusy","tezke-kusy-20160704-091701.webp",800,600],["tezke_kusy","tezke-kusy-20160704-093227.webp",600,800],["tezke_kusy","tezke-kusy-20160704-093301.webp",800,600],["tezke_kusy","tezke-kusy-20160704-093328.webp",800,600],["tezke_kusy","tezke-kusy-20160704-095102.webp",800,600],["tezke_kusy","tezke-kusy-20160704-095126.webp",800,600],["tezke_kusy","tezke-kusy-20160704-095147.webp",800,600],["tezke_kusy","tezke-kusy-20170326-101547.webp",800,450],["tezke_kusy","tezke-kusy-20180703-150058.webp",800,600],["tezke_kusy","tezke-kusy-20180703-150104.webp",800,600],["tezke_kusy","tezke-kusy-20180703-150134.webp",800,600],["tezke_kusy","tezke-kusy-20180703-151210.webp",800,600],["tezke_kusy","tezke-kusy-20190625-192627.webp",800,600],["tezke_kusy","tezke-kusy-20190625-192755.webp",800,600],["tezke_kusy","tezke-kusy-20190625-192806.webp",600,800],["tezke_kusy","tezke-kusy-20190625-192853.webp",800,600],["tezke_kusy","tezke-kusy-20190625-192858.webp",800,600],["tezke_kusy","tezke-kusy-20190625-192909.webp",800,600],["tezke_kusy","tezke-kusy-20190625-192917.webp",800,600],["tezke_kusy","tezke-kusy-20190625-193247.webp",800,600]];
+ var CATS=[['tezke_kusy','Stěhování těžkých kusů'],['montaz_nabytku','Demontáž a montáž nábytku'],['likvidace','Likvidace a odvoz na skládku'],['stul','balení stolu']];
+ var tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),cur=[],idx=0;
+ function show(c){
+  [].forEach.call(tabs.children,function(b){b.setAttribute('aria-pressed',b.dataset.c===c?'true':'false')});
+  cur=IM.filter(function(x){return x[0]===c});grid.innerHTML='';
+  var lim=window.innerWidth<860?6:8,mo=document.getElementById('more');
+  mo.hidden=cur.length<=lim;mo.textContent='Zobrazit všechny fotografie ('+cur.length+')';
+  mo.onclick=function(){[].forEach.call(grid.children,function(x){x.hidden=false});mo.hidden=true};
+  cur.forEach(function(x,i){var b=document.createElement('button');if(i>=lim)b.hidden=true;b.type='button';b.setAttribute('aria-label','Zvětšit fotografii '+(i+1));
+   var im=document.createElement('img');im.src='img/'+x[1];im.loading='lazy';im.alt='';im.width=x[2];im.height=x[3];b.appendChild(im);
+   b.addEventListener('click',function(){open(i)});grid.appendChild(b)});
+ }
+ CATS.forEach(function(c){var n=IM.filter(function(x){return x[0]===c[0]}).length;var b=document.createElement('button');b.type='button';b.dataset.c=c[0];
+  b.innerHTML=c[1]+'<em>('+n+')</em>';b.addEventListener('click',function(){show(c[0])});tabs.appendChild(b)});
+ show('tezke_kusy');
+ var lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc'),last;
+ function set(){lbi.src='img/'+cur[idx][1];lbc.textContent=(idx+1)+' / '+cur.length}
+ function open(i){idx=i;last=document.activeElement;set();lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('.x').focus()}
+ function close(){lb.classList.remove('on');document.body.style.overflow='';last&&last.focus()}
+ function step(d){idx=(idx+d+cur.length)%cur.length;set()}
+ lb.querySelector('.x').addEventListener('click',close);lb.querySelector('.pv').addEventListener('click',function(){step(-1)});lb.querySelector('.nx').addEventListener('click',function(){step(1)});
+ lb.addEventListener('click',function(e){if(e.target===lb)close()});
+ document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+ var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)step(dx<0?1:-1)});
+
+ // formulář (ukázka: nic neodesílá)
+ var f=document.getElementById('frm'),err=document.getElementById('err'),d=f.elements.datum;
+ var t=new Date();d.min=t.toISOString().slice(0,10);
+ f.addEventListener('submit',function(e){
+  e.preventDefault();var bad=[];
+  ['jmeno','telefon','email','odkud','kam','zprava'].forEach(function(n){var el=f.elements[n];el.classList.remove('bad');if(!el.value.trim())bad.push(el)});
+  var em=f.elements.email,tel=f.elements.telefon;
+  if(em.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim()))bad.push(em);
+  if(tel.value.trim()&&!/^\+?[\d ]{9,16}$/.test(tel.value.trim()))bad.push(tel);
+  if(bad.length){bad.forEach(function(el){el.classList.add('bad')});err.textContent='Vyplňte prosím správně označená pole.';bad[0].focus();return}
+  err.textContent='';f.classList.add('sent');f.scrollIntoView({block:'center'});
+ });
+
+ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1}):null;
+ document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
