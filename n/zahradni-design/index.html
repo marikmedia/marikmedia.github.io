@@ -1,0 +1,293 @@
+<!doctype html>
+<!-- Ukázkový návrh webu (Marik Media). Fotografie: Unsplash, ilustrační. -->
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f5efe3">
+<title>Zahradní design – Monika Buňatová, DiS. | návrh webu</title>
+<meta name="description" content="Koncepty a návrhy zahrad, zahradní poradenství a koučing při realizaci. Zahrady, které kvetou, voní a dají se sezobnout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5efe3;--paper2:#ece4d3;--ink:#22301f;--mut:#5f6a58;--line:rgba(34,48,31,.15);--berry:#b3324f;--sun:#e39b2d;--sage:#8a9e7b;--leaf:#3f6b3a}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3,.mark b{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.w{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.lab{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--leaf)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(245,239,227,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:20px;min-height:68px}
+.mark{display:flex;align-items:center;gap:11px;text-decoration:none}
+.mark svg{flex:none}
+.mark b{font-size:19px;display:block}
+.mark small{display:block;font-size:12.5px;color:var(--mut);line-height:1.2}
+.top nav{margin-left:auto;display:flex;gap:26px;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--berry)}
+.top .call{margin-left:6px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid var(--ink);border-radius:999px;padding:8px 16px}
+.top .call:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:860px){.top nav{display:none}.top .call{margin-left:auto}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(48px,7vw,96px)}
+.hero h1{font-size:clamp(40px,6vw,76px);margin:14px 0 22px}
+.hero h1 em{font-style:normal;color:var(--berry)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;border-radius:999px;padding:14px 24px;font-size:16px;transition:transform .2s,background .2s}
+.btn.p{background:var(--ink);color:var(--paper)}
+.btn.p:hover{background:var(--leaf)}
+.btn.s{border:1.5px solid var(--ink)}
+.btn.s:hover{background:var(--paper2)}
+.arch{position:relative}
+.arch img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 18px 18px}
+.arch .note{position:absolute;left:-18px;bottom:28px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14px;max-width:230px;box-shadow:0 10px 30px rgba(34,48,31,.12)}
+.arch .note b{display:block;font-family:"Bricolage Grotesque";font-size:16px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.arch{max-width:440px;margin:0 auto;width:100%}.arch .note{left:10px}}
+
+section{padding:clamp(56px,8vw,110px) 0}
+.sh{max-width:720px;margin-bottom:clamp(28px,4vw,48px)}
+.sh h2{font-size:clamp(30px,4vw,48px);margin-top:10px}
+.sh p{color:var(--mut);margin-top:14px}
+
+/* tri smysly */
+.senses{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.5vw,28px)}
+.sense img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.sense h3{font-size:26px;margin:18px 0 6px;display:flex;align-items:center;gap:10px}
+.sense h3 i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.sense p{color:var(--mut);font-size:16px}
+@media(max-width:800px){.senses{grid-template-columns:1fr}.sense img{aspect-ratio:16/10}}
+
+/* sluzby */
+.svc{background:var(--ink);color:var(--paper)}
+.svc .lab{color:#c9d6b8}
+.svc .sh p{color:#c3c9b9}
+.rows{border-top:1px solid rgba(245,239,227,.18)}
+.row{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;padding:26px 0;border-bottom:1px solid rgba(245,239,227,.18)}
+.row h3{font-size:clamp(22px,2.4vw,30px)}
+.row p{color:#d3d8c9}
+.row p small{display:block;color:#a9b39c;font-size:14px;margin-top:6px}
+@media(max-width:700px){.row{grid-template-columns:1fr;gap:6px}}
+
+/* kalendar */
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.m{appearance:none;border:0;cursor:pointer;background:var(--paper2);border-radius:12px;padding:10px 4px 12px;font:600 14px Figtree,sans-serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:8px;transition:background .2s,transform .2s}
+.m:hover{transform:translateY(-2px)}
+.m span.dots{display:flex;gap:3px}
+.m span.dots i{width:9px;height:9px;border-radius:50%}
+.m[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.cal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:22px}
+.cal div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.cal h4{font:600 13px Figtree;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.cal p{font-family:"Bricolage Grotesque";font-weight:500;font-size:21px;line-height:1.3}
+.calnote{color:var(--mut);font-size:15px;margin-top:16px}
+@media(max-width:860px){.months{grid-template-columns:repeat(6,1fr)}.cal{grid-template-columns:1fr}}
+
+/* postup */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px);counter-reset:s}
+.step{border-top:2px solid var(--ink);padding-top:18px}
+.step::before{counter-increment:s;content:counter(s);font-family:"Bricolage Grotesque";font-weight:700;font-size:15px;color:var(--berry)}
+.step h3{font-size:22px;margin:6px 0 8px}
+.step p{color:var(--mut);font-size:16px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* galerie */
+.gal{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:240px 240px;gap:12px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.gal img:first-child{grid-row:span 2}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:200px 160px 160px}.gal img:first-child{grid-column:span 2;grid-row:auto}}
+
+/* o mne */
+.me{background:var(--paper2)}
+.me .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px);align-items:center}
+.me img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.me blockquote{font-family:"Bricolage Grotesque";font-weight:500;font-size:clamp(24px,3vw,36px);line-height:1.25}
+.me blockquote em{font-style:normal;color:var(--berry)}
+.me .who{margin-top:20px;color:var(--mut)}
+.me .who b{color:var(--ink)}
+@media(max-width:760px){.me .w{grid-template-columns:1fr}.me img{max-width:260px}}
+
+/* kontakt */
+.kontakt .box{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(26px,4vw,56px)}
+.kontakt h2{font-size:clamp(30px,4vw,50px)}
+.kontakt p{color:var(--mut);margin-top:12px}
+.clist{list-style:none;display:grid;gap:10px}
+.clist a{display:flex;align-items:center;gap:14px;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-weight:600;transition:border-color .2s,background .2s}
+.clist a:hover{border-color:var(--ink);background:var(--paper)}
+.clist a>span{display:block}
+.clist small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.clist svg{flex:none}
+@media(max-width:860px){.kontakt .box{grid-template-columns:1fr}}
+
+footer{padding:34px 0 46px;color:var(--mut);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.m{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="w">
+  <a class="mark" href="#">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="10" r="6" fill="#b3324f"/><circle cx="10" cy="19" r="6" fill="#e39b2d"/><circle cx="24" cy="19" r="6" fill="#8a9e7b"/><path d="M17 20v12" stroke="#22301f" stroke-width="2" stroke-linecap="round"/></svg>
+    <span><b>Monika Buňatová</b><small>zahradní design</small></span>
+  </a>
+  <nav><a href="#co-delam">Co dělám</a><a href="#kalendar">Kvetoucí kalendář</a><a href="#postup">Jak pracuji</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="call" href="tel:+420723959911">723 959 911</a>
+</div></header>
+
+<main>
+<div class="w hero">
+  <div>
+    <span class="lab">Koncepty a návrhy zahrad · Ohrada</span>
+    <h1>Zahrady, které <em>kvetou</em>, voní a&nbsp;dají se sezobnout.</h1>
+    <p class="lead">Navrhnu Vám barevnou zahradu, která souzní s Vámi i s Vaším domem. Od prvního nápadu až po poslední sazenici, a když budete chtít, pomůžu Vám ji i vysázet.</p>
+    <div class="btns">
+      <a class="btn p" href="#kontakt">Domluvit první schůzku</a>
+      <a class="btn s" href="#co-delam">Co pro Vás udělám</a>
+    </div>
+  </div>
+  <div class="arch">
+    <img src="https://images.unsplash.com/photo-1557429287-b2e26467fc2b?w=1100&q=75&auto=format&fit=crop" alt="Kvetoucí zahrada před domem" fetchpriority="high">
+    <div class="note"><b>Kvete od jara do podzimu</b>Výsadbu skládám tak, aby se zahrada střídala v barvách celý rok.</div>
+  </div>
+</div>
+
+<section id="zahrady" style="padding-top:0">
+  <div class="w">
+    <div class="sh rv"><span class="lab">Moje zahrady</span><h2>Tři věci, na kterých mi záleží</h2></div>
+    <div class="senses">
+      <div class="sense rv"><img src="https://images.unsplash.com/photo-1444930694458-01babf71870c?w=800&q=70&auto=format&fit=crop" alt="Kvetoucí vlčí máky" loading="lazy"><h3><i style="background:var(--berry)"></i>Kvete</h3><p>Trvalky, cibuloviny a keře vybírám tak, aby na sebe kvetení navazovalo. Zahrada nemá jedno hezké období, ale celou sezónu.</p></div>
+      <div class="sense rv"><img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=800&q=70&auto=format&fit=crop" alt="Cestička mezi růžemi" loading="lazy"><h3><i style="background:var(--sun)"></i>Voní</h3><p>Levandule u terasy, růže u cesty, šeřík pod oknem. Vůně patří do návrhu stejně jako barvy.</p></div>
+      <div class="sense rv"><img src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?w=800&q=70&auto=format&fit=crop" alt="Vyvýšené záhony se zeleninou" loading="lazy"><h3><i style="background:var(--sage)"></i>Chutná</h3><p>Jahody, maliny, bylinky nebo vyvýšené záhony. Na dobré zahradě je vždycky co sezobnout.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="co-delam">
+  <div class="w">
+    <div class="sh rv"><span class="lab">Co dělám</span><h2>Od nápadu až po vysázenou zahradu</h2><p>Můžete si vybrat jen to, co opravdu potřebujete.</p></div>
+    <div class="rows">
+      <div class="row rv"><h3>Koncept zahrady</h3><p>Společně ujasníme, jak budete zahradu používat, kde bude posezení, hřiště nebo záhony, a jakou bude mít náladu.<small>Hodí se, když začínáte a nevíte, kudy kam.</small></p></div>
+      <div class="row rv"><h3>Návrh zahrady</h3><p>Podrobný plán s rozmístěním ploch a výsadbovým plánem: které rostliny, kolik kusů a kam přesně.<small>S návrhem můžete jít rovnou za zahradníkem, nebo sázet sami.</small></p></div>
+      <div class="row rv"><h3>Zahradní poradenství</h3><p>Přijedu na Vaši zahradu a poradím s tím, co Vás trápí: co nekvete, co kam přesadit, jak oživit staré záhony.<small>Jednorázová návštěva, bez závazků.</small></p></div>
+      <div class="row rv"><h3>Koučing při realizaci</h3><p>Pokud si zahradu chcete udělat sami, budu Vám po ruce. Pomůžu s nákupem rostlin, výsadbou i první péčí.<small>Zahrada od Vás, s jistotou, že se povede.</small></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="kalendar">
+  <div class="w">
+    <div class="sh rv"><span class="lab">Kvetoucí kalendář</span><h2>Co může na Vaší zahradě dělat radost každý měsíc</h2><p>Takhle přemýšlím při každém návrhu. Klikněte na měsíc.</p></div>
+    <div class="months rv" id="months" role="group" aria-label="Měsíce"></div>
+    <div class="cal rv" aria-live="polite">
+      <div><h4>Kvete</h4><p id="c-kvete"></p></div>
+      <div><h4>Voní</h4><p id="c-voni"></p></div>
+      <div><h4>Dá se sezobnout</h4><p id="c-chutna"></p></div>
+    </div>
+    <p class="calnote">Výběr rostlin vždy přizpůsobím Vaší zahradě, slunci, půdě i času, který jí chcete věnovat.</p>
+  </div>
+</section>
+
+<section id="postup" style="padding-top:0">
+  <div class="w">
+    <div class="sh rv"><span class="lab">Jak pracuji</span><h2>Jak spolupráce probíhá</h2></div>
+    <div class="steps">
+      <div class="step rv"><h3>Návštěva</h3><p>Přijedu se podívat na zahradu a hlavně si poslechnu, co od ní čekáte.</p></div>
+      <div class="step rv"><h3>Koncept</h3><p>Navrhnu rozvržení a náladu zahrady. Doladíme ho spolu, dokud se Vám nebude líbit.</p></div>
+      <div class="step rv"><h3>Návrh a výsadba</h3><p>Dostanete plán s konkrétními rostlinami, aby se dal snadno realizovat.</p></div>
+      <div class="step rv"><h3>Realizace</h3><p>Sázíte sami? Pomůžu Vám. Chcete firmu? Doporučím ověřené zahradníky.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="w">
+    <div class="gal rv">
+      <img src="https://images.unsplash.com/photo-1558293842-c0fd3db86157?w=900&q=70&auto=format&fit=crop" alt="Cesta pod kvetoucí vistárií" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1588880331179-bc9b93a8cb5e?w=700&q=70&auto=format&fit=crop" alt="Dům s kvetoucí zahradou" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700&q=70&auto=format&fit=crop" alt="Oranžové květy na slunci" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1611735341450-74d61e660ad2?w=700&q=70&auto=format&fit=crop" alt="Dítě zalévá vyvýšený záhon" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1622383563227-04401ab4e5ea?w=700&q=70&auto=format&fit=crop" alt="Ruce sázejí rostlinu" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="me">
+  <div class="w">
+    <img class="rv" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&q=70&auto=format&fit=crop" alt="Zahradní lopatka a hlína">
+    <div class="rv">
+      <span class="lab">O mně</span>
+      <blockquote style="margin-top:14px">„Mám ráda zahrady, které <em>kvetou</em>, voní a je na nich co sezobnout. Barevné zahrady, co souzní se svými majiteli.“</blockquote>
+      <p class="who"><b>Monika Buňatová, DiS.</b> · zahradní designérka, Ohrada</p>
+    </div>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <div class="w">
+    <div class="box rv">
+      <div>
+        <span class="lab">Kontakt</span>
+        <h2 style="margin-top:10px">Pojďme si popovídat o Vaší zahradě</h2>
+        <p>Zavolejte nebo napište, kde zahrada je a co byste si na ní přáli. Ozvu se Vám a domluvíme první návštěvu.</p>
+      </div>
+      <ul class="clist">
+        <li><a href="tel:+420723959911"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b3324f" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>723 959 911<small>Zavolat</small></span></a></li>
+        <li><a href="mailto:bunatova.m@email.cz"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b3324f" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>bunatova.m@email.cz<small>Napsat e-mail</small></span></a></li>
+        <li><a href="https://www.facebook.com/zahradaMonika" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b3324f" stroke-width="2"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8"/></svg><span>Facebook<small>Inspirace a novinky ze zahrad</small></span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="w"><span>© 2026 Zahradní design – Monika Buňatová, DiS. · Ohrada</span><span>Fotografie v návrhu jsou ilustrační.</span></div></footer>
+
+<script>
+(function(){
+  var C={b:'#b3324f',s:'#e39b2d',g:'#8a9e7b',w:'#e9e1f2',p:'#d98cb3',v:'#7d6bb3',y:'#f2d14b',r:'#c8452f',o:'#d9772b'};
+  var M=[
+    ['Led','čemeřice, vilín','vilín, zimní kalina','rozmarýn z truhlíku',['w','y']],
+    ['Úno','sněženky, talovín','vilín, lýkovec','klíčky na parapetu',['w','y']],
+    ['Bře','krokusy, narcisy, zlatice','narcisy, hyacinty','pažitka, první špenát',['v','y']],
+    ['Dub','tulipány, sakury, modřence','hyacinty, okrasné třešně','rebarbora, ředkvičky',['b','p']],
+    ['Kvě','šeřík, pivoňky, kosatce','šeřík, pivoňky','jahody, hrášek',['v','p']],
+    ['Čvn','růže, levandule, šalvěj','levandule, růže, pustoryl','jahody, třešně, bylinky',['p','v']],
+    ['Čvc','třapatky, echinacey, lilie','lilie, máta, meduňka','maliny, rybíz, rajčata',['b','s']],
+    ['Srp','slunečnice, hortenzie, rozchodník','floxy, bazalka','borůvky, okurky, papriky',['y','s']],
+    ['Zář','astry, rozchodník, třapatky','zralá jablka, tymián','jablka, ostružiny, dýně',['v','o']],
+    ['Říj','astry, okrasné trávy, chryzantémy','spadané listí, kdoule','dýně, hrozny, ořechy',['o','r']],
+    ['Lis','šípky, trávy, barevné listí','kdoule, mokrá zem','kapusta, pórek, šípky',['r','g']],
+    ['Pro','cesmína, barevné kůry dřínů','jehličnany, zimní kalina','kapusta po mrazíku',['r','g']]
+  ];
+  var box=document.getElementById('months'),now=new Date().getMonth();
+  function show(i){
+    [].forEach.call(box.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
+    document.getElementById('c-kvete').textContent=M[i][1];
+    document.getElementById('c-voni').textContent=M[i][2];
+    document.getElementById('c-chutna').textContent=M[i][3];
+  }
+  M.forEach(function(m,i){
+    var b=document.createElement('button');b.className='m';b.type='button';
+    b.innerHTML='<span>'+m[0]+'</span><span class="dots"><i style="background:'+C[m[4][0]]+'"></i><i style="background:'+C[m[4][1]]+'"></i></span>';
+    b.addEventListener('click',function(){show(i)});box.appendChild(b);
+  });
+  show(now<2||now>9?5:now);
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+  document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
