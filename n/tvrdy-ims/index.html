@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TVRDÝ – I.M.S. Jihlava – návrh webu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f6;--ink:#0f1c2e;--mut:#5a6473;--line:#d7dbe0;--wa:#1d6fd1;--he:#d8402b;--ga:#e0a800}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.top{border-bottom:1px solid var(--line);background:#fff}
+.top .w{display:flex;align-items:center;gap:22px;min-height:70px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark i{display:flex;gap:3px}.mark i b{width:6px;height:26px;border-radius:3px}
+.mark strong{font-weight:900;font-size:19px;letter-spacing:-.01em;line-height:1.05}
+.mark small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.top nav{margin-left:auto;display:flex;gap:24px;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none}.top nav a:hover{color:var(--wa)}
+@media(max-width:820px){.top nav{display:none}}
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,64px);align-items:center;padding-top:clamp(40px,7vw,90px);padding-bottom:clamp(40px,7vw,90px)}
+.eyebrow{font-size:14px;font-weight:700;color:var(--mut);letter-spacing:.04em}
+.hero h1{font-size:clamp(40px,6.2vw,80px);line-height:1;font-weight:900;letter-spacing:-.04em;margin-top:12px}
+.hero p{margin-top:20px;color:var(--mut);max-width:48ch;font-size:clamp(17px,1.6vw,19px)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.cta a{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:6px;font-weight:700;text-decoration:none}
+.cta .p{background:var(--ink);color:#fff}.cta .s{border:1.5px solid var(--ink)}
+.scheme{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+.scheme path{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;animation:d .8s cubic-bezier(.3,.6,.2,1) forwards}
+.scheme .h{stroke:var(--he);animation-delay:.1s}.scheme .g{stroke:var(--ga);animation-delay:.2s}.scheme .a{stroke:var(--wa)}
+.scheme rect{fill:#fff;stroke:var(--ink);stroke-width:2}
+.scheme text{font:600 13px "Schibsted Grotesk",sans-serif;fill:var(--ink)}
+@keyframes d{to{stroke-dashoffset:0}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:14px;color:var(--mut)}
+.legend span{display:flex;align-items:center;gap:8px}.legend i{width:22px;height:5px;border-radius:3px}
+
+section{padding:clamp(56px,8vw,100px) 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,4.2vw,52px);line-height:1.02;font-weight:900;letter-spacing:-.03em}
+.lead{color:var(--mut);max-width:60ch;margin-top:12px}
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px}
+.three article{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px;border-top:6px solid var(--c)}
+.three h3{font-size:23px;font-weight:900;letter-spacing:-.01em}
+.three p{color:var(--mut);font-size:15.5px;margin-top:8px}
+@media(max-width:860px){.three{grid-template-columns:1fr}}
+
+.line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:40px;position:relative}
+.line:before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;background:linear-gradient(90deg,var(--wa),var(--he) 50%,var(--ga));border-radius:2px}
+.line div{position:relative;padding-top:42px;padding-right:16px}
+.line div:before{content:"";position:absolute;top:6px;left:0;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--ink)}
+.line b{display:block;font-size:18px}.line p{font-size:15px;color:var(--mut)}
+@media(max-width:860px){.line{grid-template-columns:1fr;gap:18px}.line:before{left:9px;right:auto;top:0;bottom:0;width:4px;height:auto;background:linear-gradient(180deg,var(--wa),var(--he),var(--ga))}.line div{padding:0 0 0 40px}.line div:before{top:2px}}
+
+.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:36px;border-top:2px solid var(--ink)}
+.refs div{padding:20px 20px 20px 0;border-bottom:1px solid var(--line)}
+.refs div:nth-child(odd){padding-right:28px}
+.refs b{display:block;font-size:19px}.refs span{color:var(--mut);font-size:15px}
+@media(max-width:760px){.refs{grid-template-columns:1fr}}
+
+.brands{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.brands span{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px}
+
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.team a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;text-decoration:none}
+.team a:hover{border-color:var(--ink)}
+.team small{color:var(--mut);font-size:14px}.team b{display:block;font-size:clamp(22px,2.4vw,28px);font-weight:900;margin-top:4px}
+@media(max-width:860px){.team{grid-template-columns:1fr}}
+.addr{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:22px;color:var(--mut)}
+.addr a{font-weight:700;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mut);font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.scheme path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+ <a class="mark" href="#"><i aria-hidden="true"><b style="background:var(--wa)"></b><b style="background:var(--ga)"></b><b style="background:var(--he)"></b></i><span><strong>TVRDÝ – I.M.S.</strong><small>voda · plyn · topení · Jihlava</small></span></a>
+ <nav><a href="#sluzby">Služby</a><a href="#postup">Od projektu po revizi</a><a href="#reference">Reference</a><a href="#kontakt">Kontakt</a></nav>
+</div></header>
+
+<main>
+<div class="w hero">
+ <div>
+  <p class="eyebrow">Instalatérská firma z Jihlavy · od roku 1995</p>
+  <h1>Voda, plyn a topení od projektu po revizi.</h1>
+  <p>Kompletní rozvody, rekonstrukce, kotelny i servis plynových spotřebičů. Pro rodinné domy, firmy i velké stavby v regionu, v Praze i v zahraničí.</p>
+  <div class="cta"><a class="p" href="tel:+420603431291">Zavolat 603 431 291</a><a class="s" href="#sluzby">Co děláme</a></div>
+ </div>
+ <div>
+  <svg class="scheme" viewBox="0 0 520 360" role="img" aria-label="Schéma rozvodů vody, topení a plynu">
+   <path class="a" d="M40 300 H170 V120 H300 V70 H470"/>
+   <path class="h" d="M40 250 H220 V180 H360 V140 H470"/>
+   <path class="g" d="M40 200 H120 V300 H420 V230 H470"/>
+   <rect x="300" y="40" width="92" height="44" rx="6"/><text x="318" y="67">Ohřívač</text>
+   <rect x="360" y="118" width="92" height="44" rx="6"/><text x="382" y="145">Kotel</text>
+   <rect x="380" y="208" width="92" height="44" rx="6"/><text x="396" y="235">Sporák</text>
+  </svg>
+  <div class="legend"><span><i style="background:var(--wa)"></i>voda</span><span><i style="background:var(--he)"></i>topení</span><span><i style="background:var(--ga)"></i>plyn</span></div>
+ </div>
+</div>
+
+<section id="sluzby"><div class="w">
+ <h2>Co pro Vás uděláme</h2>
+ <p class="lead">Nerozlišujeme velikost zakázky. Pravidlem je osobní komunikace a snaha domluvit se na detailech.</p>
+ <div class="three">
+  <article style="--c:var(--wa)"><h3>Voda a kanalizace</h3><p>Kompletní vodoinstalace, rekonstrukce rozvodů a strojní čištění kanalizací.</p></article>
+  <article style="--c:var(--he)"><h3>Topení a kotelny</h3><p>Rozvody topení, kotle s odtahem do komína i turbokotle, ohřívače vody průtokové i zásobníkové.</p></article>
+  <article style="--c:var(--ga)"><h3>Plyn a servis</h3><p>Plynoinstalace, servis a údržba plynových spotřebičů, baterií a zařizovacích předmětů.</p></article>
+ </div>
+</div></section>
+
+<section id="postup"><div class="w">
+ <h2>Od projektu po revizi</h2>
+ <p class="lead">Všechno, co k zakázce patří, máte u jedné firmy včetně dokladů ke kolaudaci.</p>
+ <div class="line">
+  <div><b>Projekt</b><p>Návrh řešení podle Vašich požadavků a možností.</p></div>
+  <div><b>Dodávka</b><p>Kotle, ohřívače a zařizovací předměty.</p></div>
+  <div><b>Montáž</b><p>Rozvody vody, plynu a topení.</p></div>
+  <div><b>Revize a zkoušky</b><p>Všechny předepsané revize a tlakové zkoušky.</p></div>
+  <div><b>Servis</b><p>Údržba spotřebičů i po letech.</p></div>
+ </div>
+</div></section>
+
+<section id="reference"><div class="w">
+ <h2>Na čem jsme pracovali</h2>
+ <p class="lead">Patříme mezi největší instalatérské firmy v regionu a dodáváme řemesla i pro velké stavební firmy.</p>
+ <div class="refs">
+  <div><b>Kotelna divadla Milénium</b><span>Praha</span></div>
+  <div><b>Chlazení Divadla Kalich</b><span>Praha</span></div>
+  <div><b>Vytápění autosalonu Fiat a Alfa Romeo</b><span>Auto Vavřinec</span></div>
+  <div><b>Venkovní vodovod exportní mrazírny</b><span>Kostelecké uzeniny</span></div>
+  <div><b>Vytápění školicího střediska</b><span>Chmelnická jaderná elektrárna, Ukrajina</span></div>
+ </div>
+ <div class="brands" aria-label="Servisujeme značky"><span>BAXI</span><span>Buderus</span><span>Thermona</span><span>Vaillant</span><span>Viadrus</span><span>Laufen</span><span>Jika</span><span>Roca</span><span>Oras</span></div>
+</div></section>
+
+<section id="kontakt"><div class="w">
+ <h2>Kontakt</h2>
+ <div class="team">
+  <a href="tel:+420603431291"><small>Josef Tvrdý</small><b>603 431 291</b></a>
+  <a href="tel:+420603431281"><small>Pavel Sochor</small><b>603 431 281</b></a>
+  <a href="tel:+420604269473"><small>Lenka Tvrdá</small><b>604 269 473</b></a>
+ </div>
+ <div class="addr"><span>TVRDÝ – I.M.S., spol. s r.o., Sládkova 39, 586 01 Jihlava</span><span>Kancelář: Erbenova 56</span><span>Tel.: <a href="tel:+420567308128">567 308 128</a></span><a href="mailto:tvrdy-ims@tvrdy-ims.cz">tvrdy-ims@tvrdy-ims.cz</a></div>
+</div></section>
+</main>
+<footer><div class="w"><span>© TVRDÝ – I.M.S., spol. s r.o.</span><span>Ukázka návrhu webu pro TVRDÝ – I.M.S. · připravil <a href="https://marikmedia.cz">marikmedia.cz</a></span></div></footer>
+</body>
+</html>
