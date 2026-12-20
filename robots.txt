@@ -3,3 +3,4 @@ Allow: /
 Disallow: /n/
 
 Sitemap: https://marikmedia.cz/sitemap.xml
+Sitemap: https://marikmedia.cz/ke-kotlarce/sitemap.xml
