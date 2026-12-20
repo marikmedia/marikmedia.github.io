@@ -1,3 +1,348 @@
 <!doctype html>
-<html lang="cs"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Britva Barber Studio – ukázkový web</title><meta name="description" content="Ukázkový web barbershopu Britva, který vytvořil Marik Media."><style>html,body{background:#0F0E0C;margin:0}</style></head>
-<body><script>fetch("https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@c0352459dfb4460d20c89db19a20d40f1526f071/deploy/ukazka-web/index.html").then(r=>r.text()).then(t=>{t=t.replace(/url\(fonts\//g,"url(https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@c0352459dfb4460d20c89db19a20d40f1526f071/deploy/ukazka-web/fonts/");t=t.replace(/<\/body>/i,"<a href=\"https://marikmedia.cz/\" style=\"position:fixed;left:12px;bottom:12px;z-index:2147483647;background:rgba(17,17,17,.92);color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:8px 12px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.25)\">Ukázkový web · vytvořil Marik Media</a></body>");document.open();document.write(t);document.close()})</script></body></html>
+<html lang="cs">
+<head>
+<meta name="robots" content="noindex, follow"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Britva Barber Studio</title>
+<meta name="description" content="Ukázkový web fiktivního barbershopu, vytvořil Marik Media.">
+<style>
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --ink:#0F0E0C;--ink2:#171512;--ink3:#211E1A;--cream:#F3ECDD;--muted:#A79F90;--line:#2E2A24;--brass:#C9A35C;--brass2:#E7C98A;
+  --serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(20px,4vw)}
+::selection{background:var(--brass);color:var(--ink)}
+
+/* grain + cursor glow */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;left:0;top:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(201,163,92,.13),transparent 62%);transition:opacity .4s}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s var(--ease),backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(15,14,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:var(--serif);font-weight:600;font-size:1.45rem;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.logo i{width:30px;height:30px;border:1.5px solid var(--brass);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.95rem;color:var(--brass)}
+.links{display:flex;gap:2.2rem;font-size:.92rem}
+.links a{text-decoration:none;color:var(--muted);position:relative;transition:color .3s}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.links a:hover{color:var(--cream)}.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--brass);color:var(--ink);font-weight:600;font-size:.95rem;text-decoration:none;border:0;border-radius:999px;padding:.85rem 1.5rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s;font-family:var(--sans)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--brass2);transform:translateY(101%);transition:transform .45s var(--ease)}
+.btn span,.btn svg{position:relative}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -12px rgba(201,163,92,.55)}
+.btn:hover::before{transform:none}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost::before{background:var(--ink3)}
+.btn svg{width:16px;height:16px;transition:transform .35s var(--ease)}.btn:hover svg{transform:translateX(4px)}
+
+/* hero */
+.hero{min-height:100vh;display:grid;align-items:center;position:relative;padding:120px 0 80px;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.eyebrow{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);display:flex;align-items:center;gap:.9rem}
+.eyebrow::before{content:"";width:42px;height:1px;background:var(--brass)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.2rem,8.6vw,8.2rem);line-height:.95;letter-spacing:-.025em;margin:1.6rem 0 2rem;font-variation-settings:"SOFT" 50,"opsz" 144}
+h1 em{font-style:italic;color:var(--brass2);font-weight:300;padding-right:.08em}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+.ready h1 .ln>span{transform:none}
+.ready h1 .ln:nth-child(2)>span{transition-delay:.12s}.ready h1 .ln:nth-child(3)>span{transition-delay:.24s}
+.hero-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2rem}
+.hero p{max-width:30em;color:var(--muted);margin:0;font-size:1.08rem}
+.fade{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease) .6s,transform 1s var(--ease) .6s}
+.ready .fade{opacity:1;transform:none}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.orb{position:absolute;right:-8vw;top:8vh;width:min(62vw,760px);aspect-ratio:1;z-index:1;pointer-events:none}
+.orb svg{width:100%;height:100%;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{position:absolute;right:max(20px,6vw);bottom:12vh;width:128px;height:128px;z-index:3}
+.badge svg{width:100%;height:100%;animation:spin 18s linear infinite}
+.badge b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:2rem;color:var(--brass)}
+.scrollhint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:1px;height:56px;background:var(--line);overflow:hidden;z-index:3}
+.scrollhint::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--brass);animation:drip 2.2s var(--ease) infinite}
+@keyframes drip{to{top:100%}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:1.4rem 0;background:var(--ink2);position:relative;z-index:2}
+.track{display:flex;gap:3rem;width:max-content;animation:mq 38s linear infinite;font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.4rem);font-style:italic;font-weight:300;white-space:nowrap}
+.track span{display:flex;align-items:center;gap:3rem}
+.track span::after{content:"✦";font-style:normal;color:var(--brass);font-size:.6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{position:relative;z-index:2}
+.sec{padding:clamp(80px,12vw,150px) 0}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,5vw,4.2rem);line-height:1.02;letter-spacing:-.02em;margin:1rem 0 0;font-variation-settings:"opsz" 144}
+.h2 em{font-style:italic;color:var(--brass2);font-weight:300}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* services */
+.svc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:3rem}
+.tabs{display:inline-flex;background:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:5px;position:relative}
+.tabs button{position:relative;z-index:1;background:none;border:0;color:var(--muted);font:500 .92rem var(--sans);padding:.6rem 1.25rem;border-radius:999px;cursor:pointer;transition:color .35s}
+.tabs button.on{color:var(--ink)}
+.pill{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:var(--brass);transition:left .5s var(--ease),width .5s var(--ease)}
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:64px 1fr auto auto;align-items:center;gap:1.5rem;padding:1.7rem .4rem;border-bottom:1px solid var(--line);position:relative;cursor:pointer;transition:padding .5s var(--ease)}
+.row::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(201,163,92,.10),transparent 70%);opacity:0;transition:opacity .5s}
+.row:hover{padding-left:1.4rem}.row:hover::before{opacity:1}
+.row .n{font-family:var(--serif);color:var(--brass);font-size:.95rem}
+.row h3{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(1.4rem,2.6vw,2rem);letter-spacing:-.01em}
+.row small{display:block;color:var(--muted);font-family:var(--sans);font-size:.9rem;margin-top:.2rem;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .5s}
+.row:hover small{max-height:3em;opacity:1}
+.row .t{color:var(--muted);font-size:.9rem}
+.row .p{font-family:var(--serif);font-size:1.5rem;min-width:5.5ch;text-align:right}
+.list.swap .row{animation:rowin .7s var(--ease) both}
+.list.swap .row:nth-child(2){animation-delay:.06s}.list.swap .row:nth-child(3){animation-delay:.12s}.list.swap .row:nth-child(4){animation-delay:.18s}
+@keyframes rowin{from{opacity:0;transform:translateY(18px)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.stat{background:var(--ink);padding:2.4rem 2rem}
+.stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(3rem,6vw,5rem);line-height:1;color:var(--brass2)}
+.stat span{color:var(--muted);font-size:.95rem}
+
+/* barbers */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:3rem}
+.barber{border-radius:22px;overflow:hidden;background:var(--ink2);border:1px solid var(--line);transition:transform .6s var(--ease),border-color .4s}
+.barber:hover{transform:translateY(-8px);border-color:#4a4135}
+.portrait{aspect-ratio:4/4.4;position:relative;overflow:hidden;display:grid;place-items:center}
+.ini{padding:0 .14em;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(9rem,16vw,15rem);line-height:1;background:linear-gradient(160deg,var(--brass2),#6b5530 80%);-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .9s var(--ease);font-variation-settings:"opsz" 144,"SOFT" 100}
+.barber:hover .ini{transform:scale(1.08) rotate(-3deg)}
+.ico{position:absolute;top:18px;right:18px;width:22px;height:22px;opacity:.8;transition:transform .6s var(--ease)}
+.barber:hover .ico{transform:rotate(20deg)}
+.barber .meta{padding:1.3rem 1.4rem 1.5rem;display:flex;justify-content:space-between;align-items:center}
+.barber h3{margin:0;font-family:var(--serif);font-weight:400;font-size:1.45rem}
+.barber p{margin:0;color:var(--muted);font-size:.9rem}
+.tag{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem;color:var(--brass)}
+
+/* booking */
+.book{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:3rem}
+.panel{background:var(--ink2);border:1px solid var(--line);border-radius:26px;padding:2rem}
+.step{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 .9rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.8rem}
+.chip{background:transparent;border:1px solid var(--line);color:var(--cream);border-radius:14px;padding:.7rem 1rem;font:500 .92rem var(--sans);cursor:pointer;transition:all .35s var(--ease);text-align:center}
+.chip small{display:block;color:var(--muted);font-size:.72rem;font-weight:400;transition:color .35s}
+.chip:hover{border-color:var(--brass);transform:translateY(-2px)}
+.chip.on{background:var(--brass);border-color:var(--brass);color:var(--ink)}
+.chip.on small{color:rgba(15,14,12,.65)}
+.chip.off{opacity:.3;pointer-events:none;text-decoration:line-through}
+.sum{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#1f1b15,#14120f);position:relative;overflow:hidden}
+.sum::before{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(201,163,92,.25),transparent 65%)}
+.sum h3{font-family:var(--serif);font-weight:400;font-size:2rem;margin:0 0 1.5rem;position:relative}
+.sum dl{margin:0;display:grid;gap:1rem;position:relative}
+.sum dl div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:.8rem}
+.sum dt{color:var(--muted)}.sum dd{margin:0;font-weight:500;transition:opacity .25s}
+.sum dd.flash{animation:flash .6s var(--ease)}
+@keyframes flash{0%{opacity:0;transform:translateY(6px)}}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:1.6rem 0 1.4rem;position:relative}
+.total b{font-family:var(--serif);font-weight:400;font-size:2.6rem;color:var(--brass2)}
+.sum .btn{width:100%;justify-content:center;position:relative}
+.done{position:absolute;inset:0;background:var(--ink2);display:grid;place-items:center;text-align:center;padding:2rem;opacity:0;pointer-events:none;transition:opacity .6s var(--ease);z-index:3}
+.done.show{opacity:1;pointer-events:auto}
+.done svg{width:84px;height:84px}
+.done circle{stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1s var(--ease) .1s}
+.done path{stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .6s var(--ease) .8s}
+.done.show circle,.done.show path{stroke-dashoffset:0}
+.done h4{font-family:var(--serif);font-weight:400;font-size:1.9rem;margin:1rem 0 .3rem}
+.done p{color:var(--muted);margin:0}
+
+/* reviews */
+.quotes{position:relative;min-height:15rem;margin-top:2.4rem}
+.q{position:absolute;inset:0;opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease);pointer-events:none}
+.q.on{opacity:1;transform:none;pointer-events:auto}
+.q blockquote{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(1.7rem,3.6vw,3rem);line-height:1.18;letter-spacing:-.01em;max-width:22em}
+.q cite{display:block;margin-top:1.4rem;font-style:normal;color:var(--muted)}
+.stars{color:var(--brass);letter-spacing:.2em;font-size:.95rem;margin-bottom:1rem}
+.dots{display:flex;gap:10px;margin-top:1rem}
+.dots button{width:34px;height:3px;border:0;border-radius:3px;background:var(--line);cursor:pointer;padding:0;position:relative;overflow:hidden}
+.dots button.on::after{content:"";position:absolute;inset:0;background:var(--brass);animation:fill 6s linear forwards;transform-origin:left}
+@keyframes fill{from{transform:scaleX(0)}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:5rem 0 2.5rem;position:relative;z-index:2}
+.big{font-family:var(--serif);font-weight:300;font-size:clamp(3rem,11vw,10rem);line-height:.9;letter-spacing:-.03em;margin:0 0 3rem}
+.big em{color:var(--brass2)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;color:var(--muted);font-size:.95rem}
+.cols b{display:block;color:var(--cream);font-weight:500;margin-bottom:.5rem}
+.made{margin-top:3rem;display:flex;justify-content:space-between;color:#6f685c;font-size:.82rem}
+.demo{position:fixed;left:16px;bottom:16px;z-index:60;font-size:.72rem;letter-spacing:.08em;background:rgba(15,14,12,.8);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:.35rem .8rem;backdrop-filter:blur(8px)}
+
+@media (max-width:860px){
+  .links{display:none}
+  .book,.team,.stats,.cols{grid-template-columns:1fr}
+  .row{grid-template-columns:40px 1fr auto}.row .t{display:none}
+  .badge{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.fade{opacity:1;transform:none}h1 .ln>span{transform:none}}
+</style>
+</head>
+<body>
+<div class="glow" id="glow"></div>
+
+<nav id="nav"><div class="wrap">
+  <a href="#" class="logo"><i>B</i>Britva</a>
+  <div class="links"><a href="#sluzby">Služby</a><a href="#tym">Barbeři</a><a href="#rezervace">Rezervace</a><a href="#kontakt">Kontakt</a></div>
+  <a href="#rezervace" class="btn"><span>Rezervovat</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+</div></nav>
+
+<header class="hero">
+  <div class="orb" aria-hidden="true">
+    <svg viewBox="0 0 600 600" fill="none">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9A35C" stop-opacity=".55"/><stop offset="1" stop-color="#C9A35C" stop-opacity="0"/></linearGradient></defs>
+      <circle cx="300" cy="300" r="280" stroke="url(#g)"/><circle cx="300" cy="300" r="220" stroke="url(#g)" stroke-dasharray="2 10"/>
+      <circle cx="300" cy="300" r="160" stroke="url(#g)"/><circle cx="300" cy="20" r="5" fill="#C9A35C"/><circle cx="520" cy="300" r="3" fill="#E7C98A"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="eyebrow fade">Barber studio · Brno</div>
+    <h1><span class="ln"><span>Střih, který</span></span><span class="ln"><span><em>mluví</em> za Vás.</span></span></h1>
+    <div class="hero-row">
+      <p class="fade">Precizní fade, péče o vousy a holení horkým ručníkem. Klidné místo, dobrá káva a barbeři, kteří poslouchají.</p>
+      <div class="hero-cta fade"><a href="#rezervace" class="btn"><span>Vybrat termín</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a href="#sluzby" class="btn ghost"><span>Ceník</span></a></div>
+    </div>
+  </div>
+  <div class="badge" aria-hidden="true">
+    <svg viewBox="0 0 120 120"><defs><path id="c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text font-size="10.5" letter-spacing="3.2" fill="#A79F90" font-family="Inter"><textPath href="#c">BRITVA · BARBER STUDIO · OD 2019 ·</textPath></text></svg>
+    <b>✦</b>
+  </div>
+  <div class="scrollhint"></div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Skin fade</span><span>Úprava vousů</span><span>Holení břitvou</span><span>Horký ručník</span><span>Dětský střih</span><span>Skin fade</span><span>Úprava vousů</span><span>Holení břitvou</span><span>Horký ručník</span><span>Dětský střih</span>
+</div></div>
+
+<section class="sec" id="sluzby"><div class="wrap">
+  <div class="svc-head rv">
+    <div><div class="eyebrow">Ceník</div><h2 class="h2">Řemeslo, <em>bez spěchu</em>.</h2></div>
+    <div class="tabs" id="tabs"><span class="pill" id="pill"></span><button class="on" data-k="vlasy">Vlasy</button><button data-k="vousy">Vousy</button><button data-k="balicky">Balíčky</button></div>
+  </div>
+  <div class="list rv" id="list"></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="stats rv">
+    <div class="stat"><b data-to="4800">0</b><span>spokojených střihů ročně</span></div>
+    <div class="stat"><b data-to="4.9" data-dec="1">0</b><span>průměrné hodnocení</span></div>
+    <div class="stat"><b data-to="6">0</b><span>let na jednom místě</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="tym" style="padding-top:0"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Barbeři</div><h2 class="h2">Tři páry rukou, <em>jeden standard</em>.</h2></div>
+  <div class="team">
+    <article class="barber rv"><div class="portrait" style="background:radial-gradient(circle at 50% 30%,#3a3023,#171512 70%)"><span class="ini">T</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#C9A35C" stroke-width="1.3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/></svg></div><div class="meta"><div><h3>Tomáš</h3><p>Fade a moderní střihy</p></div><span class="tag">12 let</span></div></article>
+    <article class="barber rv"><div class="portrait" style="background:radial-gradient(circle at 50% 30%,#2f2a24,#171512 70%)"><span class="ini">M</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#C9A35C" stroke-width="1.3" stroke-linecap="round"><path d="M4 16l12-12 4 4-12 12H4z"/><path d="M13 7l4 4"/></svg></div><div class="meta"><div><h3>Marek</h3><p>Vousy a holení břitvou</p></div><span class="tag">9 let</span></div></article>
+    <article class="barber rv"><div class="portrait" style="background:radial-gradient(circle at 50% 30%,#332b22,#171512 70%)"><span class="ini">O</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#C9A35C" stroke-width="1.3" stroke-linecap="round"><path d="M5 4v16M9 4v16M13 4v16M17 4v16"/><path d="M3 4h18"/></svg></div><div class="meta"><div><h3>Ondra</h3><p>Klasické pánské střihy</p></div><span class="tag">7 let</span></div></article>
+  </div>
+</div></section>
+
+<section class="sec" id="rezervace" style="padding-top:0"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Rezervace</div><h2 class="h2">Vyberte si <em>termín</em>.</h2></div>
+  <div class="book">
+    <div class="panel rv">
+      <p class="step">1 · Služba</p>
+      <div class="chips" id="cSvc"></div>
+      <p class="step">2 · Den</p>
+      <div class="chips" id="cDay"></div>
+      <p class="step">3 · Čas</p>
+      <div class="chips" id="cTime"></div>
+      <p class="step">4 · Barber</p>
+      <div class="chips" id="cBar" style="margin-bottom:0"></div>
+    </div>
+    <div class="panel sum rv">
+      <div>
+        <h3>Vaše rezervace</h3>
+        <dl><div><dt>Služba</dt><dd id="sSvc">–</dd></div><div><dt>Termín</dt><dd id="sWhen">–</dd></div><div><dt>Barber</dt><dd id="sBar">–</dd></div></dl>
+      </div>
+      <div>
+        <div class="total"><span style="color:var(--muted)">Celkem</span><b id="sTot">0 Kč</b></div>
+        <button class="btn" id="go"><span>Potvrdit rezervaci</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+      </div>
+      <div class="done" id="done"><div><svg viewBox="0 0 84 84" fill="none" stroke="#C9A35C" stroke-width="2"><circle cx="42" cy="42" r="38"/><path d="M27 43l10 10 20-22" stroke-linecap="round" stroke-linejoin="round"/></svg><h4>Těšíme se na Vás</h4><p id="dTxt"></p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap rv">
+  <div class="eyebrow">Recenze</div>
+  <div class="quotes" id="quotes">
+    <div class="q on"><div class="stars">★★★★★</div><blockquote>„Nejlepší fade v Brně. Tomáš přesně ví, co dělá, a ještě jsem si odnesl tip, jak vlasy upravovat doma.“</blockquote><cite>Jakub, Google recenze</cite></div>
+    <div class="q"><div class="stars">★★★★★</div><blockquote>„Holení horkým ručníkem je zážitek. Půl hodiny klidu, voní to tu dřevem a kávou.“</blockquote><cite>Petr, Google recenze</cite></div>
+    <div class="q"><div class="stars">★★★★★</div><blockquote>„Rezervace na pár kliknutí, žádné čekání. Chodím sem s klukem a oba odcházíme spokojení.“</blockquote><cite>Martin, Google recenze</cite></div>
+  </div>
+  <div class="dots" id="dots"><button class="on" aria-label="Recenze 1"></button><button aria-label="Recenze 2"></button><button aria-label="Recenze 3"></button></div>
+</div></section>
+
+<footer id="kontakt"><div class="wrap">
+  <p class="big rv">Uvidíme se <em>v křesle</em>.</p>
+  <div class="cols">
+    <div><b>Adresa</b>Pekařská 12<br>602 00 Brno</div>
+    <div><b>Otevřeno</b>Po–Pá 9:00–20:00<br>So 9:00–14:00</div>
+    <div><b>Kontakt</b>ahoj@britva.cz<br>+420 600 000 000</div>
+  </div>
+  <div class="made"><span>© 2026 Britva Barber Studio</span><span>Web: Marik Media</span></div>
+</div></footer>
+
+<div class="demo">Ukázkový web · MarikMedia.cz</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('ready'),120));
+
+// cursor glow
+const glow=$('#glow');addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+
+// nav
+const nav=$('#nav');const onS=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-to]').forEach(count)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+function count(el){const to=+el.dataset.to,dec=+(el.dataset.dec||0),t0=performance.now(),d=1800;
+  (function f(t){const k=Math.min(1,(t-t0)/d),v=to*(1-Math.pow(1-k,4));el.textContent=dec?v.toFixed(dec).replace('.',','):Math.round(v).toLocaleString('cs-CZ');if(k<1)requestAnimationFrame(f)})(t0)}
+
+// services
+const S={
+ vlasy:[['Pánský střih','Konzultace, mytí, střih a styling','45 min',590],['Skin fade','Přechod od nuly s precizním detailem','60 min',690],['Dětský střih','Pro kluky do 12 let','30 min',390],['Střih strojkem','Jedna délka, rychle a čistě','20 min',290]],
+ vousy:[['Úprava vousů','Tvarování, konturování a olej','30 min',390],['Holení břitvou','Horký ručník, pěna a balzám','40 min',490],['Barvení vousů','Přirozený odstín, bez efektu helmy','30 min',450]],
+ balicky:[['Střih + vousy','Kompletní proměna za jednu návštěvu','75 min',890],['Gentleman','Střih, holení břitvou a maska','100 min',1190],['Otec a syn','Dva střihy, jedna návštěva','75 min',890]]
+};
+const list=$('#list');
+function render(k){list.classList.remove('swap');void list.offsetWidth;list.classList.add('swap');
+  list.innerHTML=S[k].map((r,i)=>`<div class="row"><span class="n">0${i+1}</span><h3>${r[0]}<small>${r[1]}</small></h3><span class="t">${r[2]}</span><span class="p">${r[3]} Kč</span></div>`).join('')}
+const pill=$('#pill');function movePill(b){pill.style.left=b.offsetLeft+'px';pill.style.width=b.offsetWidth+'px'}
+$$('#tabs button').forEach(b=>b.addEventListener('click',()=>{$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));movePill(b);render(b.dataset.k)}));
+render('vlasy');addEventListener('load',()=>movePill($('#tabs .on')));setTimeout(()=>movePill($('#tabs .on')),300);
+
+// booking
+const svc=[['Pánský střih',590],['Skin fade',690],['Střih + vousy',890],['Holení břitvou',490]];
+const days=[];const dn=['Ne','Po','Út','St','Čt','Pá','So'];const base=new Date(2026,11,7);
+for(let i=0;i<6;i++){const d=new Date(base);d.setDate(base.getDate()+i);if(d.getDay()===0)continue;days.push([dn[d.getDay()],d.getDate()+'. '+(d.getMonth()+1)+'.'])}
+const times=['9:00','10:30','12:00','13:30','15:00','16:30','18:00'];const bars=['Tomáš','Marek','Ondra','Kdokoli'];
+const st={svc:null,day:null,time:null,bar:null};
+function chips(id,arr,key,lab,sub){$(id).innerHTML=arr.map((a,i)=>`<button class="chip" data-i="${i}">${lab(a)}${sub?`<small>${sub(a)}</small>`:''}</button>`).join('');
+  $$(id+' .chip').forEach(c=>c.addEventListener('click',()=>{$$(id+' .chip').forEach(x=>x.classList.toggle('on',x===c));st[key]=arr[+c.dataset.i];if(key==='day')blockTimes();upd()}))}
+chips('#cSvc',svc,'svc',a=>a[0],a=>a[1]+' Kč');chips('#cDay',days,'day',a=>a[0],a=>a[1]);chips('#cTime',times,'time',a=>a);chips('#cBar',bars,'bar',a=>a);
+function blockTimes(){const seed=days.indexOf(st.day);$$('#cTime .chip').forEach((c,i)=>{const off=(i*3+seed*2)%5===0;c.classList.toggle('off',off);if(off&&c.classList.contains('on')){c.classList.remove('on');st.time=null}})}
+function set(id,v){const e=$(id);if(e.textContent!==v){e.textContent=v;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}}
+let shown=0;function upd(){set('#sSvc',st.svc?st.svc[0]:'–');set('#sWhen',st.day?(st.day[0]+' '+st.day[1]+(st.time?' · '+st.time:'')):'–');set('#sBar',st.bar||'–');
+  const to=st.svc?st.svc[1]:0,from=shown,t0=performance.now();shown=to;(function f(t){const k=Math.min(1,(t-t0)/600);$('#sTot').textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)))+' Kč';if(k<1)requestAnimationFrame(f)})(t0)}
+$('#go').addEventListener('click',()=>{$('#dTxt').textContent=st.svc&&st.day&&st.time?`${st.svc[0]}, ${st.day[0]} ${st.day[1]} v ${st.time}`:'Potvrzení jsme Vám poslali e‑mailem.';$('#done').classList.add('show');setTimeout(()=>$('#done').classList.remove('show'),5200)});
+
+// reviews
+let qi=0,qt;const qs=$$('.q'),ds=$$('#dots button');
+function showQ(i){qi=i;qs.forEach((q,j)=>q.classList.toggle('on',j===i));ds.forEach((d,j)=>{d.classList.remove('on');if(j===i){void d.offsetWidth;d.classList.add('on')}});clearTimeout(qt);qt=setTimeout(()=>showQ((qi+1)%qs.length),6000)}
+ds.forEach((d,i)=>d.addEventListener('click',()=>showQ(i)));showQ(0);
+</script>
+<a href="https://marikmedia.cz/" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;background:rgba(17,17,17,.92);color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:8px 12px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.25)">Ukázkový web · vytvořil Marik Media</a></body>
+</html>

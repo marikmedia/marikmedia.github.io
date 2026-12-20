@@ -1,3 +1,276 @@
 <!doctype html>
-<html lang="cs"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nova Phones – ukázkový web</title><meta name="description" content="Ukázkový web Nova Phones, který vytvořil Marik Media."><style>html,body{background:#07050D;margin:0}</style></head>
-<body><script>fetch("https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@26709a79b67cf98bcba9a112dfe21eea72e63a0c/deploy/ukazka-web-2/index.html").then(r=>r.text()).then(t=>{t=t.replace(/url\(fonts\//g,"url(https://cdn.jsdelivr.net/gh/filipmarik77-maker/marikmedia@26709a79b67cf98bcba9a112dfe21eea72e63a0c/deploy/ukazka-web-2/fonts/");document.open();document.write(t);document.close()})</script></body></html>
+<html lang="cs">
+<head>
+<meta name="robots" content="noindex, follow"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Phones</title>
+<meta name="description" content="Ukázkový web fiktivní značky telefonů, vytvořil Marik Media.">
+<style>
+@font-face{font-family:"SG";src:url(fonts/sg.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#07050D;--bg2:#0E0A1A;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.09);--fg:#F4F0FF;--muted:#9C93B5;--v1:#8B5CF6;--v2:#C084FC;--v3:#6D28D9;--pink:#E879F9;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);--d:"SG",system-ui,sans-serif;--b:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font-family:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(20px,4vw)}
+/* ambient */
+.aur{position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.75}
+.aur i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.aur i:nth-child(1){width:46vw;height:46vw;left:48%;top:4%;background:radial-gradient(circle,#6D28D9,transparent 65%);animation:fl1 18s ease-in-out infinite}
+.aur i:nth-child(2){width:38vw;height:38vw;left:62%;top:38%;background:radial-gradient(circle,#C026D3,transparent 65%);opacity:.55;animation:fl2 22s ease-in-out infinite}
+.aur i:nth-child(3){width:34vw;height:34vw;left:10%;top:55%;background:radial-gradient(circle,#4C1D95,transparent 65%);animation:fl1 26s ease-in-out infinite reverse}
+@keyframes fl1{50%{transform:translate(-8vw,6vh) scale(1.1)}}
+@keyframes fl2{50%{transform:translate(6vw,-8vh) scale(.9)}}
+.grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 60%);-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 60%);opacity:.45}
+/* nav */
+nav{position:relative;z-index:5}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{font-family:var(--d);font-weight:700;letter-spacing:.32em;font-size:1.05rem;display:flex;align-items:center;gap:.7rem}
+.logo i{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--v2),var(--pink));box-shadow:0 0 18px var(--v1)}
+.links{display:flex;gap:2rem;font-size:.92rem;color:var(--muted)}
+.links span{cursor:pointer;transition:color .3s}.links span:hover{color:var(--fg)}
+.cartbtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;position:relative;cursor:pointer}
+.cartbtn svg{width:20px;height:20px}
+.badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:linear-gradient(135deg,var(--v1),var(--pink));font-size:.7rem;font-weight:700;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .5s var(--spring)}
+.badge.on{transform:scale(1)}
+.badge.bump{animation:bump .5s var(--spring)}
+@keyframes bump{40%{transform:scale(1.5)}}
+/* hero */
+.hero{position:relative;z-index:2;min-height:calc(100vh - 84px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:2rem;padding-bottom:4rem}
+.pill{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.4rem .9rem .4rem .45rem;font-size:.82rem;color:var(--muted);backdrop-filter:blur(10px)}
+.pill b{background:linear-gradient(135deg,var(--v1),var(--pink));color:#fff;border-radius:999px;padding:.15rem .55rem;font-size:.7rem;letter-spacing:.06em}
+h1{font-family:var(--d);font-weight:600;font-size:clamp(2.8rem,6vw,5.4rem);line-height:.98;letter-spacing:-.04em;margin:1.4rem 0 1.4rem}
+h1 .g{background:linear-gradient(100deg,#fff 10%,var(--v2) 45%,var(--pink) 70%,#fff 95%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 7s linear infinite}
+@keyframes sh{to{background-position:-250% 0}}
+.hero p{color:var(--muted);font-size:1.12rem;line-height:1.6;max-width:30em;margin:0 0 2.2rem}
+.ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{position:relative;border:0;cursor:pointer;border-radius:16px;padding:1.05rem 1.6rem;font-weight:600;font-size:1rem;display:inline-flex;align-items:center;gap:.7rem;transition:transform .35s var(--ease),box-shadow .35s}
+.btn.p{background:linear-gradient(135deg,var(--v1),#A855F7 50%,var(--pink));color:#fff;box-shadow:0 10px 40px -10px rgba(139,92,246,.8),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.p::after{content:"";position:absolute;inset:-2px;border-radius:18px;background:inherit;filter:blur(18px);opacity:.0;z-index:-1;transition:opacity .4s}
+.btn.p:hover{transform:translateY(-3px)}.btn.p:hover::after{opacity:.7}
+.btn.s{background:var(--card);border:1px solid var(--line);color:var(--fg)}
+.btn.s:hover{background:rgba(255,255,255,.08);transform:translateY(-3px)}
+.btn svg{width:18px;height:18px;transition:transform .35s var(--ease)}.btn:hover svg{transform:translateX(4px)}
+.stage{position:relative;height:620px;perspective:1200px;display:grid;place-items:center}
+.ring{position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid rgba(192,132,252,.18)}
+.ring.r2{width:400px;height:400px;border-style:dashed;animation:spin 40s linear infinite}
+.ring.r3{width:640px;height:640px;opacity:.5}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glowb{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.7),transparent 65%);filter:blur(30px);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.8}}
+.tilt{transform-style:preserve-3d;transition:transform .2s linear}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px)}}
+.chip{position:absolute;z-index:3;border:1px solid var(--line);background:rgba(20,14,36,.7);backdrop-filter:blur(14px);border-radius:16px;padding:.7rem 1rem;font-size:.82rem;color:var(--muted);box-shadow:0 20px 40px -20px #000}
+.chip b{display:block;color:var(--fg);font-family:var(--d);font-size:1.15rem}
+.chip.a{left:2%;top:24%;animation:float 7s ease-in-out infinite}.chip.b{right:0;bottom:22%;animation:float 8s ease-in-out infinite .8s}
+
+/* phone */
+.ph{--c1:#8B5CF6;--c2:#E879F9;--fr:#2a2140;width:220px;height:452px;border-radius:44px;background:#000;position:relative;box-shadow:0 0 0 3px var(--fr),0 0 0 4px rgba(255,255,255,.18),0 40px 80px -20px rgba(0,0,0,.9),0 0 90px -20px var(--c1);transition:box-shadow .6s var(--ease)}
+.ph .scr{position:absolute;inset:9px;border-radius:36px;overflow:hidden;background:radial-gradient(120% 80% at 20% 0%,var(--c2),transparent 55%),radial-gradient(120% 90% at 100% 100%,var(--c1),transparent 60%),#0b0716;transition:background .6s var(--ease)}
+.ph .scr::before{content:"";position:absolute;width:160%;height:60%;left:-30%;top:30%;background:conic-gradient(from 200deg,transparent,rgba(255,255,255,.25),transparent 30%);filter:blur(20px);animation:spin 12s linear infinite;opacity:.6}
+.ph .hole{position:absolute;top:16px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #111;z-index:2}
+.ph .tm{position:absolute;top:70px;left:0;right:0;text-align:center;font-family:var(--d);font-weight:300;font-size:64px;letter-spacing:-.03em;color:#fff;z-index:2}
+.ph .dt{position:absolute;top:148px;left:0;right:0;text-align:center;font-size:12px;color:rgba(255,255,255,.75);z-index:2}
+.ph .wd{position:absolute;left:18px;right:18px;bottom:22px;display:grid;grid-template-columns:1fr 1fr;gap:8px;z-index:2}
+.ph .wd span{height:58px;border-radius:16px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15)}
+.ph .wd span:first-child{grid-column:1/3;height:44px}
+.ph .sheen{position:absolute;inset:0;border-radius:44px;background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 35%);pointer-events:none;z-index:3}
+
+/* features */
+.feat{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 0 120px}
+.f{border:1px solid var(--line);background:var(--card);border-radius:24px;padding:1.8rem;position:relative;overflow:hidden;transition:transform .5s var(--ease),border-color .4s}
+.f::before{content:"";position:absolute;width:260px;height:260px;left:var(--mx,50%);top:var(--my,50%);transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(168,85,247,.35),transparent 60%);opacity:0;transition:opacity .4s}
+.f:hover{transform:translateY(-6px);border-color:rgba(192,132,252,.35)}.f:hover::before{opacity:1}
+.f b{font-family:var(--d);font-size:2.6rem;font-weight:600;letter-spacing:-.03em;display:block;position:relative}
+.f span{color:var(--muted);position:relative}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.in1{animation:up 1s var(--ease) both}.in2{animation:up 1s var(--ease) .12s both}.in3{animation:up 1s var(--ease) .24s both}.in4{animation:up 1s var(--ease) .36s both}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+
+/* app overlay */
+.ov{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:rgba(5,3,10,.55);backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);opacity:0;pointer-events:none;transition:opacity .5s var(--ease),backdrop-filter .6s var(--ease)}
+.ov.on{opacity:1;pointer-events:auto;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.app{width:min(1060px,100%);height:min(680px,calc(100vh - 48px));border-radius:32px;background:linear-gradient(160deg,rgba(32,22,58,.92),rgba(10,7,20,.96));border:1px solid rgba(192,132,252,.22);box-shadow:0 60px 140px -40px rgba(124,58,237,.7),inset 0 1px 0 rgba(255,255,255,.08);display:grid;grid-template-rows:auto 1fr;overflow:hidden;transform:translateY(40px) scale(.92);filter:blur(8px);opacity:0;transition:transform .8s var(--spring),filter .6s var(--ease),opacity .5s var(--ease)}
+.ov.on .app{transform:none;filter:none;opacity:1}
+.abar{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line)}
+.abar .t{font-family:var(--d);font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:.6rem}
+.abar .t i{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 10px #4ADE80}
+.aright{display:flex;gap:10px;align-items:center}
+.x{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;transition:transform .4s var(--spring),background .3s}
+.x:hover{transform:rotate(90deg);background:rgba(255,255,255,.1)}
+.abody{display:grid;grid-template-columns:1.25fr .75fr;min-height:0}
+.car{position:relative;perspective:1400px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.car:active{cursor:grabbing}
+.track{position:absolute;inset:0;transform-style:preserve-3d}
+.slot{position:absolute;left:50%;top:50%;width:220px;height:452px;margin:-236px 0 0 -110px;transition:transform .8s var(--ease),opacity .8s var(--ease),filter .8s var(--ease);will-change:transform}
+.car .ph{transform:scale(.92)}
+.floor{position:absolute;left:50%;bottom:34px;width:240px;height:30px;margin-left:-120px;border-radius:50%;background:radial-gradient(closest-side,rgba(139,92,246,.6),transparent);filter:blur(6px)}
+.arr{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(20,14,36,.7);backdrop-filter:blur(10px);cursor:pointer;display:grid;place-items:center;z-index:5;transition:transform .3s var(--ease),background .3s}
+.arr:hover{background:rgba(139,92,246,.35);transform:scale(1.08)}
+.arr.l{left:20px}.arr.r{right:20px}
+.arr svg{width:18px;height:18px}
+.dots{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:5}
+.dots button{width:8px;height:8px;border-radius:4px;border:0;background:rgba(255,255,255,.25);padding:0;cursor:pointer;transition:width .5s var(--ease),background .4s}
+.dots button.on{width:28px;background:linear-gradient(90deg,var(--v1),var(--pink))}
+.hint{position:absolute;top:20px;left:0;right:0;text-align:center;font-size:.78rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;z-index:5}
+.det{border-left:1px solid var(--line);padding:34px 30px;display:flex;flex-direction:column;gap:1.3rem;overflow:auto}
+.det .k{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
+.nm{font-family:var(--d);font-weight:600;font-size:2.5rem;letter-spacing:-.03em;line-height:1;margin:0}
+.tg{color:var(--muted);margin:.5rem 0 0;line-height:1.5}
+.swap{animation:swapin .6s var(--ease)}
+@keyframes swapin{from{opacity:0;transform:translateY(14px)}}
+.sw{display:flex;gap:10px}
+.sw button{width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 0 2px var(--bg2),0 0 0 3px transparent;transition:box-shadow .3s,transform .4s var(--spring)}
+.sw button:hover{transform:scale(1.12)}
+.sw button.on{box-shadow:0 0 0 3px var(--bg2),0 0 0 5px var(--v2)}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:.7rem .4rem;cursor:pointer;font-weight:600;font-size:.9rem;transition:all .3s var(--ease)}
+.st button.on{border-color:var(--v2);background:rgba(139,92,246,.22)}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.specs div{border:1px solid var(--line);border-radius:12px;padding:.6rem .7rem;font-size:.75rem;color:var(--muted)}
+.specs b{display:block;color:var(--fg);font-family:var(--d);font-size:1.05rem}
+.buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.price{font-family:var(--d);font-weight:600;font-size:2rem;letter-spacing:-.02em}
+.price small{display:block;font-family:var(--b);font-weight:400;font-size:.75rem;color:var(--muted);letter-spacing:0}
+.fly{position:fixed;z-index:40;width:44px;height:90px;border-radius:12px;pointer-events:none;background:linear-gradient(135deg,var(--c2),var(--c1));box-shadow:0 0 30px var(--c1)}
+.toast{position:fixed;left:50%;bottom:34px;z-index:50;transform:translate(-50%,40px);opacity:0;background:rgba(20,14,36,.9);border:1px solid rgba(192,132,252,.35);backdrop-filter:blur(12px);border-radius:14px;padding:.8rem 1.2rem;font-size:.92rem;display:flex;gap:.6rem;align-items:center;transition:transform .6s var(--spring),opacity .4s}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--v1),var(--pink));display:grid;place-items:center;font-style:normal;font-size:.8rem}
+.demo{position:fixed;left:16px;bottom:16px;z-index:60;font-size:.72rem;letter-spacing:.06em;background:rgba(10,7,20,.8);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:.35rem .8rem;backdrop-filter:blur(8px)}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:1rem}.stage{height:520px}.links{display:none}.feat{grid-template-columns:1fr}
+  .abody{grid-template-columns:1fr;grid-template-rows:470px auto}.det{border-left:0;border-top:1px solid var(--line)}.app{height:calc(100vh - 32px);overflow:auto}.arr{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grid" aria-hidden="true"></div>
+
+<nav><div class="wrap">
+  <div class="logo"><i></i>NOVA</div>
+  <div class="links"><span>Telefony</span><span>Příslušenství</span><span>Podpora</span></div>
+  <button class="cartbtn" id="cart" aria-label="Košík"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.3 10.4a2 2 0 0 1-2 1.6H8.3a2 2 0 0 1-2-1.6z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg><span class="badge" id="badge">0</span></button>
+</div></nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="pill in1"><b>NOVÉ</b> Řada Nova X 2026 je tady</span>
+      <h1 class="in2">Telefon, který<br><span class="g">Vás předběhne.</span></h1>
+      <p class="in3">Displej 144 Hz, fotoaparát 200 Mpx a baterie na dva dny. Vyberte si svůj model a barvu v našem obchodě během pár vteřin.</p>
+      <div class="ctas in4">
+        <button class="btn p" id="open"><span>Otevřít obchod</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+        <button class="btn s" id="open2">Porovnat modely</button>
+      </div>
+    </div>
+    <div class="stage in3" id="stage">
+      <div class="ring r3"></div><div class="ring"></div><div class="ring r2"></div><div class="glowb"></div>
+      <div class="chip a"><b>200 Mpx</b>hlavní fotoaparát</div>
+      <div class="chip b"><b>2 dny</b>výdrž baterie</div>
+      <div class="float"><div class="tilt" id="tilt"><div class="ph" style="--c1:#7C3AED;--c2:#E879F9"><div class="scr"></div><div class="hole"></div><div class="tm">9:41</div><div class="dt">středa 2. prosince</div><div class="wd"><span></span><span></span><span></span></div><div class="sheen"></div></div></div></div>
+    </div>
+  </section>
+  <section class="feat">
+    <div class="f rv"><b>144 Hz</b><span>Plynulý displej, každé posunutí jako po másle.</span></div>
+    <div class="f rv"><b>6 nm</b><span>Čip Nova Core, rychlý a úsporný zároveň.</span></div>
+    <div class="f rv"><b>65 W</b><span>Nabití na 80 % za pouhých 20 minut.</span></div>
+  </section>
+</main>
+
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="app" role="dialog" aria-label="Nova Store">
+    <div class="abar">
+      <div class="t"><i></i>Nova Store</div>
+      <div class="aright">
+        <button class="cartbtn" id="cart2" aria-label="Košík"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.3 10.4a2 2 0 0 1-2 1.6H8.3a2 2 0 0 1-2-1.6z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg><span class="badge" id="badge2">0</span></button>
+        <button class="x" id="close" aria-label="Zavřít"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+      </div>
+    </div>
+    <div class="abody">
+      <div class="car" id="car">
+        <div class="hint">← Swipujte mezi modely →</div>
+        <div class="floor"></div>
+        <div class="track" id="track"></div>
+        <button class="arr l" id="prev" aria-label="Předchozí"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg></button>
+        <button class="arr r" id="next" aria-label="Další"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"/></svg></button>
+        <div class="dots" id="dots"></div>
+      </div>
+      <div class="det" id="det">
+        <div id="info"></div>
+        <div><div class="k">Barva</div><div class="sw" id="sw"></div></div>
+        <div><div class="k">Úložiště</div><div class="st" id="st"></div></div>
+        <div class="specs" id="specs"></div>
+        <div class="buy"><div class="price"><small>Cena</small><span id="price">0 Kč</span></div><button class="btn p" id="add"><span>Do košíku</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3v10M3 8h10"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"><i>✓</i><span id="ttx">Přidáno do košíku</span></div>
+<div class="demo">Ukázkový web · MarikMedia.cz</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P=[
+ {n:"Nova X1 Pro",t:"Vlajková loď s titanovým rámem a nejlepším fotoaparátem v řadě.",p:28990,s:[["200 Mpx","fotoaparát"],["6,7″","displej"],["5200 mAh","baterie"]],c:[["Ametyst","#7C3AED","#E879F9","#3b2766"],["Noc","#1E1B4B","#6366F1","#1d1b33"],["Růže","#BE185D","#F9A8D4","#4a2036"]]},
+ {n:"Nova X1",t:"Všechno podstatné z Pro modelu v lehčím a dostupnějším těle.",p:22490,s:[["108 Mpx","fotoaparát"],["6,4″","displej"],["4800 mAh","baterie"]],c:[["Laguna","#0EA5E9","#A78BFA","#1f3550"],["Ametyst","#7C3AED","#E879F9","#3b2766"],["Grafit","#334155","#94A3B8","#2a2f38"]]},
+ {n:"Nova Fold",t:"Skládací displej 7,8″. Tablet, který se vejde do kapsy.",p:44990,s:[["7,8″","rozložený"],["50 Mpx","fotoaparát"],["4600 mAh","baterie"]],c:[["Mlhovina","#6D28D9","#22D3EE","#2c2550"],["Noc","#1E1B4B","#6366F1","#1d1b33"]]},
+ {n:"Nova Lite",t:"Chytrý, rychlý a překvapivě levný. Ideální první Nova.",p:11990,s:[["64 Mpx","fotoaparát"],["6,5″","displej"],["5000 mAh","baterie"]],c:[["Limetka","#65A30D","#FDE047","#344020"],["Korál","#EA580C","#F472B6","#4a2a22"],["Ametyst","#7C3AED","#E879F9","#3b2766"]]}
+];
+const ST=[["128 GB",0],["256 GB",2000],["512 GB",5000]];
+let idx=0,ci=P.map(()=>0),si=1,cnt=0,shown=0;
+const track=$('#track');
+track.innerHTML=P.map((p,i)=>`<div class="slot" data-i="${i}"><div class="ph"><div class="scr"></div><div class="hole"></div><div class="tm">9:41</div><div class="dt">${p.n}</div><div class="wd"><span></span><span></span><span></span></div><div class="sheen"></div></div></div>`).join('');
+$('#dots').innerHTML=P.map((_,i)=>`<button aria-label="Model ${i+1}"></button>`).join('');
+const slots=$$('.slot');
+function paint(i){const c=P[i].c[ci[i]],ph=slots[i].querySelector('.ph');ph.style.setProperty('--c1',c[1]);ph.style.setProperty('--c2',c[2]);ph.style.setProperty('--fr',c[3])}
+P.forEach((_,i)=>paint(i));
+function layout(drag=0){slots.forEach((s,i)=>{const o=i-idx+drag,a=Math.abs(o);
+  s.style.transform=`translateX(${o*250}px) translateZ(${-a*180}px) rotateY(${-o*32}deg) scale(${1-Math.min(a,2)*.08})`;
+  s.style.opacity=a>2.2?0:1-a*.28;s.style.filter=`blur(${Math.min(a,2)*2.5}px) brightness(${1-a*.25})`;s.style.zIndex=10-Math.round(a)})}
+function go(i){idx=(i+P.length)%P.length;layout();$$('#dots button').forEach((d,j)=>d.classList.toggle('on',j===idx));detail()}
+function detail(){const p=P[idx];
+  const info=$('#info');info.innerHTML=`<div class="k">Model ${idx+1} / ${P.length}</div><h2 class="nm">${p.n}</h2><p class="tg">${p.t}</p>`;info.classList.remove('swap');void info.offsetWidth;info.classList.add('swap');
+  $('#sw').innerHTML=p.c.map((c,j)=>`<button style="--a:${c[1]};--b:${c[2]}" class="${j===ci[idx]?'on':''}" title="${c[0]}" aria-label="${c[0]}"></button>`).join('');
+  $$('#sw button').forEach((b,j)=>b.onclick=()=>{ci[idx]=j;paint(idx);$$('#sw button').forEach((x,k)=>x.classList.toggle('on',k===j));const s=slots[idx];s.animate([{transform:s.style.transform},{transform:s.style.transform+' rotateY(360deg)'}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)'})});
+  $('#st').innerHTML=ST.map((s,j)=>`<button class="${j===si?'on':''}">${s[0]}</button>`).join('');
+  $$('#st button').forEach((b,j)=>b.onclick=()=>{si=j;$$('#st button').forEach((x,k)=>x.classList.toggle('on',k===j));price()});
+  $('#specs').innerHTML=p.s.map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join('');const sp=$('#specs');sp.classList.remove('swap');void sp.offsetWidth;sp.classList.add('swap');
+  price()}
+function price(){const to=P[idx].p+ST[si][1],from=shown,t0=performance.now();shown=to;
+  (function f(t){const k=Math.min(1,(t-t0)/700),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));$('#price').textContent=v.toLocaleString('cs-CZ')+' Kč';if(k<1)requestAnimationFrame(f)})(t0)}
+$('#prev').onclick=()=>go(idx-1);$('#next').onclick=()=>go(idx+1);
+$$('#dots button').forEach((d,i)=>d.onclick=()=>go(i));
+slots.forEach((s,i)=>s.addEventListener('click',()=>{if(!moved&&i!==idx)go(i)}));
+// drag / swipe
+const car=$('#car');let sx=null,dx=0,moved=false;
+car.addEventListener('pointerdown',e=>{if(e.target.closest('.arr,.dots'))return;sx=e.clientX;dx=0;moved=false;slots.forEach(s=>s.style.transition='none')});
+addEventListener('pointermove',e=>{if(sx===null)return;dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;layout(dx/250)});
+addEventListener('pointerup',()=>{if(sx===null)return;slots.forEach(s=>s.style.transition='');const st=Math.round(-dx/250)||(Math.abs(dx)>60?(dx<0?1:-1):0);sx=null;go(idx+st);setTimeout(()=>moved=false,50)});
+addEventListener('keydown',e=>{if(!$('#ov').classList.contains('on'))return;if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1);if(e.key==='Escape')close()});
+// open / close
+function open(){$('#ov').classList.add('on');$('#ov').setAttribute('aria-hidden','false');slots.forEach((s,i)=>{s.style.transition='none';s.style.transform=`translateX(${(i-idx)*250}px) translateY(120px) scale(.6)`;s.style.opacity=0});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{slots.forEach((s,i)=>{s.style.transition=`transform 1s cubic-bezier(.34,1.56,.64,1) ${.15+Math.abs(i-idx)*.08}s,opacity .8s ease ${.15+Math.abs(i-idx)*.08}s,filter .8s`});go(idx);setTimeout(()=>slots.forEach(s=>s.style.transition=''),1600)}))}
+function close(){$('#ov').classList.remove('on');$('#ov').setAttribute('aria-hidden','true')}
+$('#open').onclick=open;$('#open2').onclick=open;$('#close').onclick=close;$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+// add to cart
+$('#add').onclick=e=>{const ph=slots[idx].querySelector('.ph'),r=ph.getBoundingClientRect(),t=$('#cart2').getBoundingClientRect(),c=P[idx].c[ci[idx]];
+  const f=document.createElement('div');f.className='fly';f.style.setProperty('--c1',c[1]);f.style.setProperty('--c2',c[2]);f.style.left=(r.left+r.width/2-22)+'px';f.style.top=(r.top+r.height/2-45)+'px';document.body.appendChild(f);
+  const dx=t.left+t.width/2-(r.left+r.width/2),dy=t.top+t.height/2-(r.top+r.height/2);
+  f.animate([{transform:'translate(0,0) scale(1) rotate(0)',opacity:1},{transform:`translate(${dx*.5}px,${dy-120}px) scale(.8) rotate(-20deg)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.15) rotate(-40deg)`,opacity:.2}],{duration:900,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>{f.remove();cnt++;
+   ['#badge','#badge2'].forEach(s=>{const b=$(s);b.textContent=cnt;b.classList.add('on');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')});
+   $('#ttx').textContent=`${P[idx].n} · ${c[0]} · ${ST[si][0]} je v košíku`;$('#toast').classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>$('#toast').classList.remove('on'),2600)}};
+// hero tilt
+const tilt=$('#tilt'),stage=$('#stage');
+addEventListener('pointermove',e=>{if($('#ov').classList.contains('on'))return;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform=`rotateY(${x*28}deg) rotateX(${-y*20}deg)`});
+// feature glow + reveal
+$$('.f').forEach(f=>f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect();f.style.setProperty('--mx',e.clientX-r.left+'px');f.style.setProperty('--my',e.clientY-r.top+'px')}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});$$('.rv').forEach(el=>io.observe(el));
+go(0);
+</script>
+<a href="https://marikmedia.cz/" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;background:rgba(17,17,17,.92);color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:8px 12px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.25)">Ukázkový web · vytvořil Marik Media</a></body>
+</html>
