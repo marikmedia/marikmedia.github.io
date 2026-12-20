@@ -21,10 +21,26 @@ function status(url) {
   const page = await ctx.newPage();
   const jsErr = [];
   page.on('pageerror', e => jsErr.push(String(e).slice(0, 160)));
+  // všechny weby, které běží u nás: každá složka s index.html v repu marikmedia.github.io (ukázky, /n/*, klienti) + samostatná repa
+  try {
+    const tree = JSON.parse(execFileSync('curl', ['-s', '--max-time', '20', 'https://api.github.com/repos/marikmedia/marikmedia.github.io/git/trees/main?recursive=1']).toString());
+    for (const t of (tree.tree || [])) if (/(^|\/)index\.html$/.test(t.path) && !t.path.startsWith('.')) pages.add('/' + t.path.replace(/index\.html$/, ''));
+  } catch (e) { P('repo', 'nepodařilo se načíst seznam webů z GitHubu'); }
+  for (const extra of ['/ke-kotlarce/']) pages.add(extra);
   try {
     const sm = execFileSync('curl', ['-s', '--max-time', '20', BASE + '/sitemap.xml']).toString();
     for (const m of sm.matchAll(/<loc>https:\/\/marikmedia\.cz(\/[^<]*)<\/loc>/g)) pages.add(m[1]);
   } catch (e) {}
+  // VŠECHNY weby, které běží u nás (user 20.12: Viktor hlídá i weby klientů a ukázky):
+  // 1) každá složka s index.html v repu marikmedia.github.io (ukázky /n/, /ukazka-*, /nahled/…)
+  // 2) každé další repo organizace marikmedia s GitHub Pages (weby klientů, např. ke-kotlarce) = /<repo>/
+  const ghJson = path => { try { return JSON.parse(execFileSync('gh', ['api', path]).toString()); } catch (e) {
+    try { return JSON.parse(execFileSync('curl', ['-s', '--max-time', '20', 'https://api.github.com/' + path]).toString()); } catch (e2) { return null; } } };
+  const tree = ghJson('repos/marikmedia/marikmedia.github.io/git/trees/main?recursive=1');
+  if (tree && Array.isArray(tree.tree)) for (const t of tree.tree) { const m = t.path.match(/^(.+\/)index\.html$/); if (m && !/^(\.|assets\/|node_modules\/)/.test(m[1])) pages.add('/' + m[1]); }
+  const repos = ghJson('orgs/marikmedia/repos?per_page=100');
+  if (Array.isArray(repos)) for (const r of repos) if (r.has_pages && r.name !== 'marikmedia.github.io' && !r.archived) pages.add('/' + r.name + '/');
+  if (!tree) P('seznam webů', 'nepodařilo se načíst seznam složek z GitHubu, zkontrolovány jen známé stránky');
   const visited = new Set();
   for (const p of [...pages]) {
     if (visited.has(p)) continue; visited.add(p);
