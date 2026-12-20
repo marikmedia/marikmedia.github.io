@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /n/
 
 Sitemap: https://marikmedia.cz/sitemap.xml

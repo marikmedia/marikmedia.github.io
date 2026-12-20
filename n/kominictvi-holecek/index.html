@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kominictví Petr Holeček – návrh webu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--soot:#151514;--soot2:#1f1e1c;--ash:#a8a49c;--paper:#efece6;--cu:#c8733a;--cu2:#e08f52;--line:#34322e}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--soot);color:var(--paper);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.w{max-width:1140px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ash)}
+.bar{border-bottom:1px solid var(--line)}
+.bar .w{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.01em;text-decoration:none}
+.logo span{color:var(--cu2)}
+.live{margin-left:auto;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:#4fd17a;box-shadow:0 0 0 0 rgba(79,209,122,.6);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 9px rgba(79,209,122,0)}100%{box-shadow:0 0 0 0 rgba(79,209,122,0)}}
+
+.hero{padding:clamp(46px,8vw,104px) 0 clamp(50px,7vw,90px);position:relative}
+.hero h1{font-size:clamp(46px,9.5vw,128px);line-height:.9;font-weight:800;letter-spacing:-.045em}
+.hero h1 .cu{color:var(--cu2)}
+.hero .sub{max-width:46ch;margin-top:24px;font-size:clamp(17px,1.7vw,20px);color:#d6d2ca}
+.tel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px;max-width:720px}
+.tel a{display:block;text-decoration:none;border:1px solid var(--line);padding:16px 18px;background:var(--soot2);transition:border-color .15s}
+.tel a:hover{border-color:var(--cu)}
+.tel a.main{background:var(--cu);border-color:var(--cu);color:#1a0f07}
+.tel a.main .mono{color:#3b1f0c}
+.tel b{display:block;font-size:clamp(24px,3.4vw,34px);font-weight:700;letter-spacing:-.01em;margin-top:2px}
+@media(max-width:560px){.tel{grid-template-columns:1fr}}
+.smoke{position:absolute;right:max(4vw,16px);top:40px;width:clamp(70px,12vw,150px);opacity:.9}
+.smoke rect{fill:#2a2926}
+.smoke path{fill:none;stroke:#5d5a54;stroke-width:3;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;animation:s .9s ease-out .15s forwards}
+@keyframes s{to{stroke-dashoffset:0}}
+@media(max-width:760px){.smoke{display:none}}
+
+section{padding:clamp(56px,8vw,100px) 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(32px,4.6vw,56px);line-height:1;font-weight:800;letter-spacing:-.03em}
+.lead{color:#cfcac1;max-width:58ch;margin-top:12px}
+
+/* cihly */
+.wall{margin-top:40px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.br{grid-column:span 2;background:#2b2018;border:1px solid #3d2c20;padding:18px 18px 20px;min-height:150px}
+.wall .br:nth-child(4){grid-column:2/span 2}
+.br h3{font-size:21px;font-weight:700;line-height:1.15}
+.br p{font-size:15px;color:#cdbfb2;margin-top:8px}
+.br .mono{color:var(--cu2);display:block;margin-bottom:8px}
+@media(max-width:900px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.br,.wall .br:nth-child(4){grid-column:auto}}
+@media(max-width:520px){.wall{grid-template-columns:1fr}}
+
+/* revize vs kontrola */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:36px;border:1px solid var(--line)}
+.two>div{padding:clamp(20px,3vw,34px)}
+.two>div+div{border-left:1px solid var(--line)}
+.two h3{font-size:26px;font-weight:700}
+.two ul{list-style:none;margin-top:12px;display:grid;gap:8px;color:#d6d2ca}
+.two li{padding-left:20px;position:relative}.two li:before{content:"—";position:absolute;left:0;color:var(--cu2)}
+@media(max-width:760px){.two{grid-template-columns:1fr}.two>div+div{border-left:0;border-top:1px solid var(--line)}}
+
+.area{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}
+.area .card{background:var(--paper);color:var(--soot);padding:clamp(22px,3vw,34px)}
+.area .card .mono{color:#6b665d}
+.area .card b{display:block;font-size:clamp(24px,3vw,32px);line-height:1.15;margin:8px 0 14px}
+.area .card a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;background:var(--soot);color:var(--paper);text-decoration:none;font-weight:600;margin:4px 6px 0 0}
+@media(max-width:760px){.area{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--ash);font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.dot,.smoke path{animation:none}.smoke path{stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="w">
+ <a class="logo" href="#">Kominictví <span>Holeček</span></a>
+ <span class="mono">Netvořice · okres Benešov</span>
+ <span class="live mono"><i class="dot"></i>pohotovost non-stop</span>
+</div></div>
+
+<main>
+<header class="hero"><div class="w">
+ <p class="mono">Člen Společenstva kominíků ČR</p>
+ <h1>Komín v pořádku.<br><span class="cu">Kdykoli.</span></h1>
+ <p class="sub">Kontroly a čištění spalinových cest, revize, vložkování a frézování komínů v okrese Benešov. Když hoří, jsme na telefonu i v noci.</p>
+ <div class="tel">
+  <a class="main" href="tel:+420606740333"><span class="mono">Kominík · pohotovost</span><b>606 740 333</b></a>
+  <a href="tel:+420724917477"><span class="mono">Objednávky</span><b>724 917 477</b></a>
+ </div>
+</div></header>
+
+<section id="sluzby"><div class="w">
+ <h2>Co pro Vás uděláme</h2>
+ <p class="lead">Ke každé zakázce přistupujeme individuálně. Záleží nám na kvalitě práce i na tom, abyste měli doma klid.</p>
+ <div class="wall">
+  <div class="br"><span class="mono">01</span><h3>Kontrola a čištění</h3><p>Pravidelná kontrola spalinové cesty dle vyhlášky č. 34/2016 Sb., 1–2× ročně podle paliva.</p></div>
+  <div class="br"><span class="mono">02</span><h3>Revize spalinových cest</h3><p>Zpráva o revizi při novém spotřebiči, změně paliva nebo po požáru.</p></div>
+  <div class="br"><span class="mono">03</span><h3>Vložkování</h3><p>Nerezové vložky do komínů včetně prodeje komínových komponentů.</p></div>
+  <div class="br"><span class="mono">04</span><h3>Frézování</h3><p>Rozšíření průduchu vlastní frézou, čistě a bez bourání.</p></div>
+  <div class="br"><span class="mono">05</span><h3>Strojní čištění a opravy</h3><p>Odstranění dehtu a usazenin, opravy komínových těles.</p></div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <h2>Revize, nebo kontrola?</h2>
+ <p class="lead">Lidé si to často pletou. Rádi Vám poradíme, co právě potřebujete.</p>
+ <div class="two">
+  <div><span class="mono">Pravidelně</span><h3>Kontrola a čištění</h3><ul><li>1–2× ročně podle druhu paliva</li><li>čištění spalinové cesty</li><li>potvrzení o provedené kontrole</li></ul></div>
+  <div><span class="mono">Při změně</span><h3>Revize</h3><ul><li>nový nebo jiný spotřebič</li><li>změna druhu paliva</li><li>po komínovém požáru nebo při trhlinách</li></ul></div>
+ </div>
+</div></section>
+
+<section id="kontakt"><div class="w area">
+ <div><h2>Netvořice a okolí</h2><p class="lead">Působíme v okrese Benešov a okolí. Zavolejte nebo napište, domluvíme termín.</p></div>
+ <div class="card"><span class="mono">Kominictví Petr Holeček</span><b>Mírové náměstí 20<br>257 44 Netvořice</b>
+  <a href="tel:+420606740333">606 740 333</a><a href="tel:+420724917477">724 917 477</a><a href="mailto:kominik29@seznam.cz">kominik29@seznam.cz</a>
+  <p class="mono" style="margin-top:14px">IČ 71122648</p></div>
+</div></section>
+</main>
+<footer><div class="w"><span>© Kominictví Petr Holeček</span><span>Ukázka návrhu webu pro Kominictví Petr Holeček · připravil <a href="https://marikmedia.cz">marikmedia.cz</a></span></div></footer>
+</body>
+</html>
