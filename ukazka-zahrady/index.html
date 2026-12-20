@@ -168,9 +168,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </header>
 
 <section class="hero" id="uvod">
-  <video id="walk" muted playsinline preload="auto" poster="pruchod-poster.jpg" aria-label="Průchod večerní zahradou">
-    <source src="pruchod.mp4" type="video/mp4">
-  </video>
+  <video id="walk" muted autoplay playsinline webkit-playsinline preload="auto" poster="pruchod-poster.jpg" aria-label="Průchod večerní zahradou"></video>
   <img class="poster" id="poster" src="pruchod-poster.jpg" alt="Vstup do večerní zahrady přes cortenovou branku v živém plotě">
   <div class="veil"></div>
   <div class="cap c1 on"><span class="lab">Moderní zahrady pro rodinné domy · Říčany a okolí Prahy</span><h1>Vstupte.</h1></div>
@@ -307,30 +305,30 @@ addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});on
 $('#burger').onclick=()=>{const n=$('#nav');n.classList.toggle('open');$('#burger').setAttribute('aria-expanded',n.classList.contains('open'))};
 $$('#nav a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')));
 
-/* hero: one scroll plays the whole walk-through video */
+/* hero: the walk-through plays by itself right after the page opens (~4.3 s), no scrolling needed */
 (function(){
-const v=$('#walk'),poster=$('#poster'),cap=$$('.cap'),hint=$('#hint'),bar=$('#bar'),H=document.documentElement;
-let played=false,playing=false,half=false,pausedAt=0;const RATE=1.75;
-const lock=on=>{H.style.overflow=on?'hidden':'';document.body.style.overflow=on?'hidden':''};
-function tick(){if(!playing)return;const d=v.duration||1,t=v.currentTime/d;bar.style.width=(t*100)+'%';
- cap[0].classList.toggle('on',t<.06);cap[1].classList.toggle('on',t>.3&&t<.66);cap[2].classList.toggle('on',t>.86);
- if(!half&&t>=.5){v.pause();playing=false;half=true;pausedAt=performance.now();hint.style.opacity=1;return}
+const v=$('#walk'),poster=$('#poster'),cap=$$('.cap'),hint=$('#hint'),bar=$('#bar');
+const RATE=1.75;let started=false,finished=false;
+hint.style.display='none';
+const small=matchMedia('(max-width:900px),(pointer:coarse)').matches;
+v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
+v.src=small?'pruchod-m.mp4':'pruchod.mp4';
+function tick(){if(finished)return;const d=v.duration||1,t=v.currentTime/d;bar.style.width=(t*100)+'%';
+ cap[0].classList.toggle('on',t<.2);cap[1].classList.toggle('on',t>.3&&t<.66);cap[2].classList.toggle('on',t>.84);
  requestAnimationFrame(tick)}
-function done(){playing=false;played=true;lock(false);cap[0].classList.remove('on');cap[1].classList.remove('on');cap[2].classList.add('on');bar.style.width='100%';setTimeout(()=>bar.style.opacity=0,600)}
-function play(){if(played||playing)return;
- if(half){if(performance.now()-pausedAt<450)return;playing=true;hint.style.opacity=0;v.playbackRate=RATE;const p=v.play();if(p&&p.catch)p.catch(()=>done());requestAnimationFrame(tick);return}
- playing=true;scrollTo(0,0);lock(true);hint.style.opacity=0;
- const go=()=>{poster.style.opacity=0;v.playbackRate=RATE;const p=v.play();if(p&&p.catch)p.catch(()=>done());requestAnimationFrame(tick)};
- if(v.readyState>=3)go();else{v.addEventListener('canplay',go,{once:true});setTimeout(()=>{if(playing&&v.paused)done()},9000)}}
+function done(){if(finished)return;finished=true;cap[0].classList.remove('on');cap[1].classList.remove('on');cap[2].classList.add('on');bar.style.width='100%';setTimeout(()=>bar.style.opacity=0,600)}
+function shown(){if(started)return;started=true;poster.style.opacity=0;requestAnimationFrame(tick)}
+function go(){if(finished||started)return;v.defaultPlaybackRate=RATE;v.playbackRate=RATE;const p=v.play();
+ if(p&&p.then)p.then(shown).catch(()=>{});else shown()}
+v.addEventListener('playing',()=>{shown();if(v.playbackRate!==RATE)v.playbackRate=RATE});
 v.addEventListener('ended',done);
-window._play=play;
-const atTop=()=>scrollY<5;
-addEventListener('wheel',e=>{if(playing){e.preventDefault();return}if(!played&&atTop()&&e.deltaY>0){e.preventDefault();play()}},{passive:false});
-let ty=0;addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
-addEventListener('touchmove',e=>{if(playing){e.preventDefault();return}if(!played&&atTop()&&ty-e.touches[0].clientY>8){e.preventDefault();play()}},{passive:false});
-addEventListener('keydown',e=>{const k=/^(ArrowDown|PageDown| |End)$/.test(e.key);if(playing&&k){e.preventDefault();return}if(!played&&atTop()&&k){e.preventDefault();play()}});
-addEventListener('scroll',()=>{if(!played&&!playing&&scrollY>20)play()},{passive:true});
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){played=true;cap[0].classList.remove('on');cap[2].classList.add('on');hint.style.display='none'}
+v.addEventListener('error',done);
+/* if the phone blocks autoplay (e.g. iPhone low-power mode), start on the first touch, click or scroll */
+const kick=()=>{if(!started&&!finished)go()};
+['touchstart','pointerdown','click','scroll','keydown'].forEach(ev=>addEventListener(ev,kick,{passive:true,once:true}));
+setTimeout(()=>{if(!started)done()},12000);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){done()}
+else{v.load();go();v.addEventListener('canplay',go,{once:true})}
 })();
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3800)};
 $$('.demo').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('Toto je ukázkový web od Marik Media. Kontakty jsou smyšlené.')}));
