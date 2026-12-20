@@ -310,14 +310,17 @@ $$('#nav a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remov
 /* hero: one scroll plays the whole walk-through video */
 (function(){
 const v=$('#walk'),poster=$('#poster'),cap=$$('.cap'),hint=$('#hint'),bar=$('#bar'),H=document.documentElement;
-let played=false,playing=false;
+let played=false,playing=false,half=false,pausedAt=0;const RATE=1.75;
 const lock=on=>{H.style.overflow=on?'hidden':'';document.body.style.overflow=on?'hidden':''};
 function tick(){if(!playing)return;const d=v.duration||1,t=v.currentTime/d;bar.style.width=(t*100)+'%';
- cap[0].classList.toggle('on',t<.06);cap[1].classList.toggle('on',t>.34&&t<.64);cap[2].classList.toggle('on',t>.86);
+ cap[0].classList.toggle('on',t<.06);cap[1].classList.toggle('on',t>.3&&t<.66);cap[2].classList.toggle('on',t>.86);
+ if(!half&&t>=.5){v.pause();playing=false;half=true;pausedAt=performance.now();hint.style.opacity=1;return}
  requestAnimationFrame(tick)}
 function done(){playing=false;played=true;lock(false);cap[0].classList.remove('on');cap[1].classList.remove('on');cap[2].classList.add('on');bar.style.width='100%';setTimeout(()=>bar.style.opacity=0,600)}
-function play(){if(played||playing)return;playing=true;scrollTo(0,0);lock(true);hint.style.opacity=0;
- const go=()=>{poster.style.opacity=0;const p=v.play();if(p&&p.catch)p.catch(()=>done());requestAnimationFrame(tick)};
+function play(){if(played||playing)return;
+ if(half){if(performance.now()-pausedAt<450)return;playing=true;hint.style.opacity=0;v.playbackRate=RATE;const p=v.play();if(p&&p.catch)p.catch(()=>done());requestAnimationFrame(tick);return}
+ playing=true;scrollTo(0,0);lock(true);hint.style.opacity=0;
+ const go=()=>{poster.style.opacity=0;v.playbackRate=RATE;const p=v.play();if(p&&p.catch)p.catch(()=>done());requestAnimationFrame(tick)};
  if(v.readyState>=3)go();else{v.addEventListener('canplay',go,{once:true});setTimeout(()=>{if(playing&&v.paused)done()},9000)}}
 v.addEventListener('ended',done);
 window._play=play;
