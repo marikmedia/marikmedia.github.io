@@ -415,6 +415,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)step(dx<0?1:-1)});
 
  // formulář (ukázka: nic neodesílá)
+ var W3KEY='';// klíč Web3Forms registrovaný na info@stehovanizenker.cz (doplnit při předání; prázdný = ukázka, nic neodesílá)
  var f=document.getElementById('frm'),err=document.getElementById('err'),d=f.elements.datum;
  var t=new Date();d.min=t.toISOString().slice(0,10);
  f.addEventListener('submit',function(e){
@@ -424,7 +425,12 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   if(em.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim()))bad.push(em);
   if(tel.value.trim()&&!/^\+?[\d ]{9,16}$/.test(tel.value.trim()))bad.push(tel);
   if(bad.length){bad.forEach(function(el){el.classList.add('bad')});err.textContent='Vyplňte prosím správně označená pole.';bad[0].focus();return}
-  err.textContent='';f.classList.add('sent');f.scrollIntoView({block:'center'});
+  err.textContent='';
+  if(!W3KEY){f.classList.add('sent');f.scrollIntoView({block:'center'});return}
+  var fd=new FormData(f);fd.append('access_key',W3KEY);fd.append('subject',fd.get('typ')+' stěhování – web');fd.append('from_name','Web stehovanizenker.cz');
+  var btn=f.querySelector('[type=submit]');btn.disabled=true;
+  fetch('https://api.web3forms.com/submit',{method:'POST',body:fd}).then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;f.classList.add('sent');f.scrollIntoView({block:'center'})})
+  .catch(function(){err.innerHTML='Odeslání se nepovedlo. Zavolejte prosím <a href="tel:+420602309500">602 309 500</a> nebo napište na info@stehovanizenker.cz.'}).finally(function(){btn.disabled=false});
  });
 
  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1}):null;
