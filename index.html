@@ -595,6 +595,16 @@ footer a{color:inherit;text-underline-offset:3px}
 .svc-web>section.rv:not(.price)>.demo{max-width:500px!important;margin:0 auto 1.2rem!important}
 .svc-web .demo figcaption{font-size:.85rem}
 @media (max-width:560px){.svc-web>section.rv:not(.price)>.demo{max-width:86%!important}}
+/* ukázky vlevo, text vpravo na PC (20.12) */
+@media (min-width:1000px){
+.svc-web>section.rv:not(.price)>.demo{max-width:none!important;margin:0 0 1.6rem!important;display:grid;grid-template-columns:500px minmax(0,1fr);column-gap:2.6rem;align-items:center;overflow:visible;border:0;background:none;box-shadow:none;border-radius:0}
+.svc-web .demo .bar{grid-column:1;grid-row:1;border:1px solid var(--line);border-radius:var(--r) var(--r) 0 0}
+.svc-web .demo .shot{grid-column:1;grid-row:2;display:block;border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r) var(--r);overflow:hidden}
+.svc-web .demo figcaption{grid-column:2;grid-row:1/3;background:none;padding:0;font-size:1.12rem;line-height:1.6;color:var(--fg);max-width:34ch}
+.svc-web .demo figcaption a{display:inline-block;margin-top:.7rem}
+}
+.demo figcaption .dt{display:block;color:var(--fg);font-size:1.05em;margin-bottom:.25rem}
+@media (min-width:1000px){.svc-web .demo figcaption{line-height:1.5}.svc-web .demo figcaption .dt{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:.5rem}}
 
 /* FAQ (20.12) */
 .faq{grid-column:1/-1;min-width:0;max-width:100%}
@@ -677,17 +687,17 @@ footer a{color:inherit;text-underline-offset:3px}
     <figure class="demo">
       <div class="bar"><i></i><i></i><i></i><span>Ukázka: Hana Podzimková, zahrady</span></div>
       <a class="shot" href="ukazka-zahrady/" aria-label="Ukázka webu zahradní architektky Hany Podzimkové"><video class="lazyv" data-src="ukazky-videa/zahrady.mp4" data-auto="1" poster="ukazky-videa/zahrady.jpg" muted loop playsinline preload="none" aria-label="Video ukázky webu zahradní architektky"></video></a>
-      <figcaption>Web zahradní architektky, jedním scrollnutím vstoupíte do večerní zahrady. <a href="ukazka-zahrady/">Proklikejte si ho →</a></figcaption>
+      <figcaption><b class="dt">Hana Podzimková, zahradní architektka</b>Web zahradní architektky, jedním scrollnutím vstoupíte do večerní zahrady. <a href="ukazka-zahrady/">Proklikejte si ho →</a></figcaption>
     </figure>
     <figure class="demo">
       <div class="bar"><i></i><i></i><i></i><span>Ukázka: Autoškola Na Zelenou</span></div>
       <a class="shot" href="ukazka-autoskola/" aria-label="Ukázka webu autoškoly Na Zelenou"><video class="lazyv" data-src="ukazky-videa/autoskola.mp4" data-auto="1" poster="ukazky-videa/autoskola.jpg" muted loop playsinline preload="none" aria-label="Video ukázky webu autoškoly"></video></a>
-      <figcaption>Výrazný a animovaný web autoškoly. <a href="ukazka-autoskola/">Proklikejte si ho →</a></figcaption>
+      <figcaption><b class="dt">Autoškola Na Zelenou</b>Výrazný a animovaný web autoškoly. <a href="ukazka-autoskola/">Proklikejte si ho →</a></figcaption>
     </figure>
     <figure class="demo">
       <div class="bar"><i></i><i></i><i></i><span>Ukázka: Elektro Kolář</span></div>
       <a class="shot" href="ukazka-elektro/" aria-label="Ukázka webu elektrikáře Elektro Kolář"><video class="lazyv" data-src="ukazky-videa/elektro.mp4" data-auto="1" poster="ukazky-videa/elektro.jpg" muted loop playsinline preload="none" aria-label="Video ukázky webu elektrikáře"></video></a>
-      <figcaption>Jednoduchý a přehledný web elektrikáře. <a href="ukazka-elektro/">Proklikejte si ho →</a></figcaption>
+      <figcaption><b class="dt">Elektro Kolář</b>Jednoduchý a přehledný web elektrikáře. <a href="ukazka-elektro/">Proklikejte si ho →</a></figcaption>
     </figure>
     <h3 class="sub-h">Jaké weby děláme</h3>
     <ul class="types">
