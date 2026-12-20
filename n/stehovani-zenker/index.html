@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f4f3ec;--card:#fff;--ink:#1d2a17;--mut:#5d6656;--line:#dcdccf;--lime:#7cc142;--green:#3e7a1f;--rust:#c2501c;--rust2:#a4410f}
+:root{--paper:#f4f3ec;--card:#fff;--ink:#1d2a17;--mut:#5d6656;--line:#dcdccf;--lime:#7cc142;--green:#3e7a1f;--rust:#3e7a1f;--rust2:#2d5c14}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{background:var(--paper);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -116,12 +116,12 @@ form{background:var(--card);border:1px solid var(--line);border-radius:6px;paddi
 .f input,.f select,.f textarea{font:inherit;font-size:16px;color:var(--ink);background:#fbfbf7;border:1px solid #cfd0c2;border-radius:4px;padding:12px 13px;width:100%}
 .f textarea{min-height:120px;resize:vertical}
 .f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--green);outline-offset:0;border-color:var(--green)}
-.f .bad{border-color:var(--rust)}
+.f .bad{border-color:var(--ink);border-width:2px}
 .send{margin-top:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .send button{border:0;cursor:pointer;background:var(--rust);color:#fff;min-height:54px;padding:0 30px;border-radius:4px;font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase}
 .send button:hover{background:var(--rust2)}
 .send small{color:var(--mut);font-size:13px;max-width:24em}
-.err{color:var(--rust);font-weight:600;font-size:15px;margin-top:14px;min-height:1px}
+.err{color:var(--ink);font-weight:600;font-size:15px;margin-top:14px;min-height:1px}
 .done{display:none;text-align:left}
 .done h3{font-size:34px;text-transform:uppercase;margin:10px 0}
 .done p{color:var(--mut)}
