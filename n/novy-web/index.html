@@ -96,7 +96,7 @@ h1{font-size:clamp(2.1rem,4.3vw,3.35rem);letter-spacing:-.02em;line-height:1.02;
 .hero-txt{max-width:820px}
 .svc{list-style:none;margin:clamp(2.5rem,6vw,4rem) 0 0;padding:0;border-top:1px solid var(--ink);counter-reset:none}
 .s{position:relative;display:grid;grid-template-columns:minmax(0,600px);gap:1rem;padding:1.6rem 0;border-bottom:1px solid var(--line)}
-.s-t h2{font-size:clamp(1.35rem,2.4vw,1.75rem);margin:0 0 .35rem;letter-spacing:-.01em}
+.s-t h3{font-size:clamp(1.35rem,2.4vw,1.75rem);margin:0 0 .35rem;letter-spacing:-.01em}
 .s-t p{margin:0;color:var(--ink2);max-width:52ch}
 .s-a{display:flex;gap:.8rem;align-items:center}
 .s-more{font:inherit;font-weight:700;color:var(--ink);background:none;border:1px solid #4a4d55;border-radius:4px;padding:.7rem 1rem;cursor:pointer;display:none}
@@ -111,18 +111,18 @@ h1{font-size:clamp(2.1rem,4.3vw,3.35rem);letter-spacing:-.02em;line-height:1.02;
 .pv-a img{width:100%;height:auto}
 .hero{padding-top:clamp(2rem,4.5vw,3.5rem)}
 .hero h1{font-size:clamp(2rem,3.6vw,2.9rem);max-width:31ch;margin-bottom:1rem}
-.s-t h2{max-width:none}
+.s-t h3{max-width:none}
 .hero-act{margin-top:1.3rem}
 .svc{margin-top:clamp(2rem,4vw,3rem)}
 .s{padding:1.2rem 0;gap:.7rem;grid-template-columns:minmax(0,640px)}
-.s-t h2{font-size:clamp(1.25rem,2vw,1.5rem);margin-bottom:.25rem}
+.s-t h3{font-size:clamp(1.25rem,2vw,1.5rem);margin-bottom:.25rem}
 .s-t p{font-size:.98rem}
 .s .btn{padding:.6rem 1.05rem;font-size:.95rem}
 .s .s-more{padding:.55rem .9rem;font-size:.95rem}
 @media (hover:hover) and (min-width:1100px){
  .pv{display:grid;position:absolute;right:0;top:50%;width:min(560px,calc(100% - 640px));padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);opacity:0;visibility:hidden;transform:translate(-12px,-50%) scale(.97);transform-origin:left center;transition:opacity .18s,transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s .22s;z-index:5;gap:.7rem}
  .s:hover .pv,.s:focus-within .pv{opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:0s}
- .s:hover .s-t h2,.s:focus-within .s-t h2{text-decoration:underline;text-decoration-color:var(--act);text-decoration-thickness:3px;text-underline-offset:6px}
+ .s:hover .s-t h3,.s:focus-within .s-t h3{text-decoration:underline;text-decoration-color:var(--act);text-decoration-thickness:3px;text-underline-offset:6px}
  .pv-v{grid-template-columns:repeat(4,auto);justify-content:start}
  .pv-v img{height:170px}
  .pv-w{grid-template-columns:repeat(3,1fr)}
@@ -359,9 +359,47 @@ html.cc-lock{overflow:hidden}
 .copy-b{font:600 .85rem var(--f);color:var(--ink);background:transparent;border:1px solid #4a4e56;border-radius:4px;padding:.4rem .7rem;cursor:pointer}
 .copy-b:hover{border-color:var(--ink)}
 .copy-b.ok{border-color:var(--act);color:var(--act)}
+
+/* úvod + karta + intro (21.12) */
+.hero{padding-bottom:clamp(3rem,6vw,4.5rem)}
+.hero-in{grid-template-columns:minmax(0,1fr) 340px;gap:3rem;align-items:center}
+.who{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.4rem 1.4rem 1.3rem;display:grid;gap:1rem}
+.who-p{display:flex;align-items:center;gap:1rem}
+.who-p img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:1px solid #3a3d44}
+.who-p b{display:block;font-size:1.08rem}.who-p span{color:var(--ink2)}
+.who-t{margin:0;color:var(--ink2)}
+.who .copy{flex-wrap:wrap}
+#sluzby{background:var(--band)}
+.svc-h{font-size:clamp(1.8rem,3.2vw,2.5rem);margin:0}
+#sluzby .svc{margin-top:1.6rem}
+.sec{border-top:1px solid var(--line)}
+#automatizace{background:var(--paper)}#aplikace{background:var(--band)}#ukazky{background:var(--paper)}#weby{background:var(--band)}#videa{background:var(--paper);border-top:1px solid var(--line)}#kontakt{background:var(--band)}#recenze{background:var(--paper)}#faq{background:var(--band)}
+@media (max-width:860px){.hero-in{grid-template-columns:1fr;gap:2rem}.who{max-width:420px}}
+/* intro */
+.intro{position:fixed;inset:0;z-index:100;background:var(--paper);display:grid;place-items:center;pointer-events:none}
+.intro .wm{font-size:clamp(2.4rem,7vw,4.4rem)}
+html.in .intro{animation:introOut .38s cubic-bezier(.7,0,.2,1) .62s both}
+html.in .intro .wm{animation:introWm .5s cubic-bezier(.2,.7,.2,1) both}
+html.in .intro svg path{stroke-dasharray:44;stroke-dashoffset:44;animation:introH .34s ease-out .2s forwards}
+.intro i{display:block;height:2px;margin-top:16px;background:var(--act);transform-origin:left;transform:scaleX(0)}
+html.in .intro i{animation:introL .55s cubic-bezier(.6,0,.2,1) .05s forwards}
+@keyframes introL{to{transform:scaleX(1)}}
+@keyframes introWm{from{opacity:0;transform:translateY(14px)}}
+@keyframes introH{to{stroke-dashoffset:0}}
+@keyframes introOut{to{clip-path:inset(0 0 100% 0)}}
+html.in .hero h1,html.in .hero-sub,html.in .hero-act{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+html.in .hero h1{animation-delay:.78s}html.in .hero-sub{animation-delay:.9s}html.in .hero-act{animation-delay:.98s}
+html.in .who{animation:cardIn .5s cubic-bezier(.2,.7,.2,1) 1.12s both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes cardIn{from{opacity:0;transform:translateX(28px) scale(.97)}}
+html.skip .intro{display:none}html.skip .hero *,html.skip .who{animation:none!important}
+html:not(.in) .intro{display:none}
+@media (prefers-reduced-motion:reduce){.intro{display:none!important}html.in .hero *,html.in .who{animation:none!important}}
 </style>
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("in")</script>
 </head>
 <body>
+<div class="intro" aria-hidden="true"><div><span class="wm">ma<span class="r">r<svg viewBox="0 0 34 18" aria-hidden="true"><path d="M3 3 L17 14 L31 3" fill="none" stroke="#FFD60A" stroke-width="7" stroke-linecap="square"/></svg></span>ik media</span><i></i></div></div>
 <div class="glow" id="glow" aria-hidden="true"></div>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
 <header class="top">
@@ -379,13 +417,22 @@ html.cc-lock{overflow:hidden}
     <div class="hero-txt">
       <h1>Programy a aplikace na míru, weby a prodejní videa, které firmám šetří čas a přivádějí zákazníky.</h1>
       <p class="hero-sub">Jsem Filip a s týmem v Praze dělám každou zakázku pro jednu konkrétní firmu. Ukázku Vám pošlu zdarma, obvykle do 48&nbsp;h. Píšete přímo mně.</p>
-      <p class="hero-act"><a class="btn" href="#poptavka">Chci ukázku zdarma</a> <span class="copy"><span class="copy-t">marikmedia.cz@gmail.com</span><button type="button" class="copy-b" data-copy="marikmedia.cz@gmail.com">Kopírovat</button></span></p>
+      <p class="hero-act"><a class="btn" href="#poptavka">Chci ukázku zdarma</a></p>
     </div>
+    <aside class="who" aria-label="Kontakt na Filipa">
+      <div class="who-p"><img src="/img/filip-192.jpg" alt="Filip Mařík" width="96" height="96"><div><b>Filip Mařík (CEO)</b><span>MarikMedia.cz</span></div></div>
+      <p class="who-t">Napište mi rovnou. Ozvu se osobně.</p>
+      <span class="copy"><span class="copy-t">marikmedia.cz@gmail.com</span><button type="button" class="copy-b" data-copy="marikmedia.cz@gmail.com">Kopírovat</button></span>
+    </aside>
   </div>
+</section>
+
+<section class="sec" id="sluzby">
   <div class="wrap">
+    <h2 class="svc-h">Jak Vám můžeme pomoct?</h2>
     <ol class="svc">
       <li class="s" id="s-auto">
-        <div class="s-t"><h2>Automatizace firemního procesu</h2><p>Program udělá jednu opakovanou práci za Vaše lidi, třeba přepisování faktur. Ušetří hodiny každý týden, ubere chyby a lidem zbude čas na zákazníky.</p></div>
+        <div class="s-t"><h3>Automatizace firemního procesu</h3><p>Program udělá jednu opakovanou práci za Vaše lidi, třeba přepisování faktur. Ušetří hodiny každý týden, ubere chyby a lidem zbude čas na zákazníky.</p></div>
         <div class="s-a"><button type="button" class="s-more" aria-expanded="false" aria-controls="pv-auto">Ukázky</button><a class="btn" href="#poptavka" data-sluzba="Automatizace">Chci se ozvat</a></div>
         <div class="pv pv-a" id="pv-auto">
           <a href="#automatizace"><img src="/ukazky-nahledy/automatizace.jpg" alt="Ukázka programu, který přepíše faktury z e-mailu do tabulky" loading="lazy"><span>Faktury z e-mailu rovnou do tabulky</span></a>
@@ -393,7 +440,7 @@ html.cc-lock{overflow:hidden}
         </div>
       </li>
       <li class="s" id="s-app">
-        <div class="s-t"><h2>Webové aplikace a nástroje na míru</h2><p>Kalkulačka pro zákazníky, objednávky nebo přehled zakázek na jedné obrazovce. Nástroj přesně podle toho, jak Vaše firma pracuje, bez měsíčních licencí za cizí software.</p></div>
+        <div class="s-t"><h3>Webové aplikace a nástroje na míru</h3><p>Kalkulačka pro zákazníky, objednávky nebo přehled zakázek na jedné obrazovce. Nástroj přesně podle toho, jak Vaše firma pracuje, bez měsíčních licencí za cizí software.</p></div>
         <div class="s-a"><button type="button" class="s-more" aria-expanded="false" aria-controls="pv-app">Ukázky</button><a class="btn" href="#poptavka" data-sluzba="Aplikace">Chci se ozvat</a></div>
         <div class="pv pv-a" id="pv-app">
           <a href="#aplikace"><img src="/ukazky-nahledy/aplikace.jpg" alt="Ukázka kalkulačky ceny střechy pro zákazníky pokrývačské firmy" loading="lazy"><span>Kalkulačka ceny pro zákazníky pokrývače</span></a>
@@ -401,17 +448,20 @@ html.cc-lock{overflow:hidden}
         </div>
       </li>
       <li class="s" id="s-weby">
-        <div class="s-t"><h2>Prezentační weby</h2><p>Web, podle kterého si Vás zákazník vybere místo konkurence. Působí důvěryhodně, dobře se čte na mobilu a vede návštěvníka k poptávce.</p></div>
+        <div class="s-t"><h3>Prezentační weby</h3><p>Web, podle kterého si Vás zákazník vybere místo konkurence. Působí důvěryhodně, dobře se čte na mobilu a vede návštěvníka k poptávce.</p></div>
         <div class="s-a"><button type="button" class="s-more" aria-expanded="false" aria-controls="pv-weby">Ukázky</button><a class="btn" href="#poptavka" data-sluzba="Web">Chci se ozvat</a></div>
         <div class="pv pv-w" id="pv-weby">
+          <a href="/ukazky/vr-arena/"><video data-src="/ukazky-videa/vr-arena.mp4" poster="/ukazky-videa/vr-arena.jpg" muted loop playsinline preload="none" aria-label="Video: proklikání ukázky webu VR arény"></video><span>VR aréna</span></a>
+          <a href="/ukazky/fyzioterapie/"><video data-src="/ukazky-videa/fyzioterapie.mp4" poster="/ukazky-videa/fyzioterapie.jpg" muted loop playsinline preload="none" aria-label="Video: proklikání ukázky webu fyzioterapie"></video><span>Fyzioterapie</span></a>
+          <a href="/ukazky/autoservis/"><video data-src="/ukazky-videa/autoservis.mp4" poster="/ukazky-videa/autoservis.jpg" muted loop playsinline preload="none" aria-label="Video: proklikání ukázky webu autoservisu"></video><span>Autoservis</span></a>
+          <a href="/ukazky/kvetinarstvi/"><video data-src="/ukazky-videa/kvetinarstvi.mp4" poster="/ukazky-videa/kvetinarstvi.jpg" muted loop playsinline preload="none" aria-label="Video: proklikání ukázky webu květinářství"></video><span>Květinářství</span></a>
+          <a href="/ukazky/horska-bouda/"><video data-src="/ukazky-videa/horska-bouda.mp4" poster="/ukazky-videa/horska-bouda.jpg" muted loop playsinline preload="none" aria-label="Video: proklikání ukázky webu horské boudy"></video><span>Horská bouda</span></a>
           <a href="/ukazka-zahrady/"><video data-src="/ukazky-videa/zahrady.mp4?v=3" poster="/ukazky-videa/zahrady.jpg?v=3" muted loop playsinline preload="none" aria-label="Video: proklikání ukázky webu zahradní architektky"></video><span>Zahradní architektka</span></a>
-          <a href="/ukazka-autoskola/"><video data-src="/ukazky-videa/autoskola.mp4" poster="/ukazky-videa/autoskola.jpg" muted loop playsinline preload="none" aria-label="Video: proklikání ukázky webu autoškoly"></video><span>Autoškola</span></a>
-          <a href="/ukazka-elektro/"><video data-src="/ukazky-videa/elektro.mp4" poster="/ukazky-videa/elektro.jpg" muted loop playsinline preload="none" aria-label="Video: proklikání ukázky webu elektrikáře"></video><span>Elektrikář</span></a>
           <p class="pv-c"><a href="#ukazky">Všechny ukázky webů</a></p>
         </div>
       </li>
       <li class="s" id="s-videa">
-        <div class="s-t"><h2>Prodejní videa a grafika</h2><p>Zákazník během pár vteřin pochopí, proč koupit právě u Vás. Krátká videa s českým dabingem a grafika, které přivedou nové objednávky ze sociálních sítí.</p></div>
+        <div class="s-t"><h3>Prodejní videa a grafika</h3><p>Zákazník během pár vteřin pochopí, proč koupit právě u Vás. Krátká videa s českým dabingem a grafika, které přivedou nové objednávky ze sociálních sítí.</p></div>
         <div class="s-a"><button type="button" class="s-more" aria-expanded="false" aria-controls="pv-videa">Ukázky</button><a class="btn" href="#poptavka" data-sluzba="Videa a grafika">Chci se ozvat</a></div>
         <div class="pv pv-v" id="pv-videa">
           <a href="#videa"><img src="/videa/v2/kavamonro.jpg" alt="Ukázka videa pro pražírnu kávy" width="360" height="640" loading="lazy"></a>
@@ -522,16 +572,28 @@ html.cc-lock{overflow:hidden}
     <div class="sec-h"><h2>Ukázky webů</h2><p>Klikněte a proklikejte si je</p></div>
     <div class="gal">
       <figure class="demo">
+        <a class="shot" href="/ukazky/vr-arena/" aria-label="Ukázka webu VR arény"><video class="lazyv" data-src="/ukazky-videa/vr-arena.mp4" data-auto="1" poster="/ukazky-videa/vr-arena.jpg" muted loop playsinline preload="none" aria-label="Video ukázky webu VR arény"></video></a>
+        <figcaption><b>Apogeum, VR aréna Ostrava</b><span>Výrazný web s animacemi a rezervací termínu.</span><a href="/ukazky/vr-arena/">Proklikejte si ho</a></figcaption>
+      </figure>
+      <figure class="demo">
+        <a class="shot" href="/ukazky/fyzioterapie/" aria-label="Ukázka webu fyzioterapie"><video class="lazyv" data-src="/ukazky-videa/fyzioterapie.mp4" data-auto="1" poster="/ukazky-videa/fyzioterapie.jpg" muted loop playsinline preload="none" aria-label="Video ukázky webu fyzioterapie"></video></a>
+        <figcaption><b>Fyzioterapie Osa, Plzeň</b><span>Čistý a jednoduchý web s objednáním na terapii.</span><a href="/ukazky/fyzioterapie/">Proklikejte si ho</a></figcaption>
+      </figure>
+      <figure class="demo">
+        <a class="shot" href="/ukazky/autoservis/" aria-label="Ukázka webu autoservisu"><video class="lazyv" data-src="/ukazky-videa/autoservis.mp4" data-auto="1" poster="/ukazky-videa/autoservis.jpg" muted loop playsinline preload="none" aria-label="Video ukázky webu autoservisu"></video></a>
+        <figcaption><b>Autoservis Brabec, Kolín</b><span>Normální poctivý web servisu bez zbytečností.</span><a href="/ukazky/autoservis/">Proklikejte si ho</a></figcaption>
+      </figure>
+      <figure class="demo">
+        <a class="shot" href="/ukazky/kvetinarstvi/" aria-label="Ukázka webu květinářství"><video class="lazyv" data-src="/ukazky-videa/kvetinarstvi.mp4" data-auto="1" poster="/ukazky-videa/kvetinarstvi.jpg" muted loop playsinline preload="none" aria-label="Video ukázky webu květinářství"></video></a>
+        <figcaption><b>Ostružina, květiny a vazba, Brno</b><span>Estetický web květinářství.</span><a href="/ukazky/kvetinarstvi/">Proklikejte si ho</a></figcaption>
+      </figure>
+      <figure class="demo">
+        <a class="shot" href="/ukazky/horska-bouda/" aria-label="Ukázka webu horské boudy"><video class="lazyv" data-src="/ukazky-videa/horska-bouda.mp4" data-auto="1" poster="/ukazky-videa/horska-bouda.jpg" muted loop playsinline preload="none" aria-label="Video ukázky webu horské boudy"></video></a>
+        <figcaption><b>Bouda Jeřabina, Krkonoše</b><span>Atmosférický web horské boudy s rezervací pobytu.</span><a href="/ukazky/horska-bouda/">Proklikejte si ho</a></figcaption>
+      </figure>
+      <figure class="demo">
         <a class="shot" href="/ukazka-zahrady/" aria-label="Ukázka webu zahradní architektky Hany Podzimkové"><video class="lazyv" data-src="/ukazky-videa/zahrady.mp4?v=3" data-auto="1" poster="/ukazky-videa/zahrady.jpg?v=3" muted loop playsinline preload="none" aria-label="Video ukázky webu zahradní architektky"></video></a>
         <figcaption><b>Hana Podzimková, zahradní architektka</b><span>Web zahradní architektky, hned po otevření Vás provede večerní zahradou.</span><a href="/ukazka-zahrady/">Proklikejte si ho</a></figcaption>
-      </figure>
-      <figure class="demo">
-        <a class="shot" href="/ukazka-autoskola/" aria-label="Ukázka webu autoškoly Na Zelenou"><video class="lazyv" data-src="/ukazky-videa/autoskola.mp4" data-auto="1" poster="/ukazky-videa/autoskola.jpg" muted loop playsinline preload="none" aria-label="Video ukázky webu autoškoly"></video></a>
-        <figcaption><b>Autoškola Na Zelenou</b><span>Výrazný a animovaný web autoškoly.</span><a href="/ukazka-autoskola/">Proklikejte si ho</a></figcaption>
-      </figure>
-      <figure class="demo">
-        <a class="shot" href="/ukazka-elektro/" aria-label="Ukázka webu elektrikáře Elektro Kolář"><video class="lazyv" data-src="/ukazky-videa/elektro.mp4" data-auto="1" poster="/ukazky-videa/elektro.jpg" muted loop playsinline preload="none" aria-label="Video ukázky webu elektrikáře"></video></a>
-        <figcaption><b>Elektro Kolář</b><span>Jednoduchý a přehledný web elektrikáře.</span><a href="/ukazka-elektro/">Proklikejte si ho</a></figcaption>
       </figure>
     </div>
   </div>
@@ -850,5 +912,6 @@ clM.addEventListener("click",function(){if(W>0){W--;r()}});clP.addEventListener(
 function play(li,on){li.querySelectorAll(".pv video").forEach(function(v){if(on){if(!v.src&&v.dataset.src)v.src=v.dataset.src;if(!rm){var p=v.play();p&&p.catch(function(){})}}else{v.pause()}})}
 var hv=matchMedia("(hover:hover) and (min-width:1100px)").matches;document.querySelectorAll(".s").forEach(function(li){if(hv){li.addEventListener("mouseenter",function(){play(li,1)});li.addEventListener("mouseleave",function(){play(li,0)});li.addEventListener("focusin",function(){play(li,1)})}
 var b=li.querySelector(".s-more");b&&b.addEventListener("click",function(){play(li,li.classList.contains("open"))})})})();</script>
+<script>(function(){var d=document.documentElement;if(!d.classList.contains("in"))return;function sk(){d.classList.add("skip");off()}function off(){["pointerdown","keydown","wheel","touchstart"].forEach(function(e){removeEventListener(e,sk)})}["pointerdown","keydown","wheel","touchstart"].forEach(function(e){addEventListener(e,sk,{passive:true})});setTimeout(function(){off();var i=document.querySelector(".intro");i&&i.remove()},1700)})();</script>
 </body>
 </html>
