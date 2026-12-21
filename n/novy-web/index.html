@@ -418,16 +418,22 @@ html:not(.in) .intro{display:none}
  .pv-g img{height:min(28vh,250px)}
  .pv-r video{height:min(36vh,330px)}
 }
+.brand{font-size:1.2rem;color:var(--ink)}
+.intro .il{display:flex;align-items:center;gap:.45em;font-weight:800;font-size:clamp(2rem,6vw,3.6rem);letter-spacing:-.02em;font-variation-settings:"wdth" 112}
+.intro .il img{width:1.35em;height:1.35em;border-radius:50%}
+html.in .intro .il img{animation:introLogo .5s cubic-bezier(.3,1.4,.5,1) both}
+html.in .intro .il span{animation:introWm .45s cubic-bezier(.2,.7,.2,1) .12s both}
+@keyframes introLogo{from{opacity:0;transform:scale(.5) rotate(-25deg)}}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("in")</script>
 </head>
 <body>
-<div class="intro" aria-hidden="true"><div><span class="wm">ma<span class="r">r<svg viewBox="0 0 34 18" aria-hidden="true"><path d="M3 3 L17 14 L31 3" fill="none" stroke="#FFD60A" stroke-width="7" stroke-linecap="square"/></svg></span>ik media</span><i></i></div></div>
+<div class="intro" aria-hidden="true"><div><span class="il"><img src="/icon-192.png" alt="" width="96" height="96"><span>Marik Media</span></span><i></i></div></div>
 <div class="glow" id="glow" aria-hidden="true"></div>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="/" aria-label="Marik Media, úvod"><span class="wm">ma<span class="r">r<svg viewBox="0 0 34 18" aria-hidden="true"><path d="M3 3 L17 14 L31 3" fill="none" stroke="#FFD60A" stroke-width="7" stroke-linecap="square"/></svg></span>ik media</span></a>
+    <a class="brand" href="/" aria-label="Marik Media, úvod"><img src="/icon-192.png" alt="" width="36" height="36"><span>Marik Media</span></a>
     <nav class="nav" aria-label="Hlavní">
       <a href="#automatizace">Automatizace</a><a href="#aplikace">Aplikace</a><a href="#weby">Weby</a><a href="#videa">Videa a grafika</a><a href="#kontakt">Kontakt</a>
     </nav>
