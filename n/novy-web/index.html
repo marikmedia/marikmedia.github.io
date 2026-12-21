@@ -395,6 +395,14 @@ html.in .who{animation:cardIn .5s cubic-bezier(.2,.7,.2,1) 1.12s both}
 html.skip .intro{display:none}html.skip .hero *,html.skip .who{animation:none!important}
 html:not(.in) .intro{display:none}
 @media (prefers-reduced-motion:reduce){.intro{display:none!important}html.in .hero *,html.in .who{animation:none!important}}
+.reach{background:var(--paper);border-top:1px solid var(--line);padding:2.2rem 0}
+.reach-in{display:grid;grid-template-columns:1.3fr 1fr 1fr}
+.reach-in>div{display:grid;gap:.35rem;align-content:start;padding:0 1.6rem;border-left:1px solid var(--line)}
+.reach-in>div:first-child{padding-left:0;border-left:0}
+.reach-in>div>span:first-child{font-size:.8rem;color:var(--ink2)}
+.reach-in a,.reach-in b,.reach .copy-t{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none}
+.reach-in a:hover{text-decoration:underline;text-decoration-color:var(--act);text-underline-offset:5px}
+@media (max-width:760px){.reach-in{grid-template-columns:1fr;gap:1.2rem}.reach-in>div{padding:0;border-left:0}}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("in")</script>
 </head>
@@ -744,6 +752,13 @@ html:not(.in) .intro{display:none}
 <details><summary>Děláte e-shopy?</summary><p>Ne. Specializujeme se na prezentační weby a weby pro služby, například pro řemeslníky, salony, autoškoly nebo stavební firmy.</p></details>
 <details><summary>Kde působíte?</summary><p>Sídlíme v Praze a pracujeme pro firmy z celého Česka a Slovenska. Vše vyřešíme online, stačí vyplnit krátkou poptávku nebo napsat e-mail na marikmedia.cz@gmail.com.</p></details>
     </div>
+  </div>
+</section>
+<section class="reach" aria-label="Kontakt">
+  <div class="wrap reach-in">
+    <div><span>E-mail</span><span class="copy"><span class="copy-t">marikmedia.cz@gmail.com</span><button type="button" class="copy-b" data-copy="marikmedia.cz@gmail.com">Kopírovat</button></span></div>
+    <div><span>Telefon</span><a href="tel:+420777082142">+420 777 082 142</a></div>
+    <div><span>Sídlo</span><b>Praha, Česká republika</b></div>
   </div>
 </section>
 </main>
