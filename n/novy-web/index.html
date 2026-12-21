@@ -107,7 +107,7 @@ h1{font-size:clamp(2.1rem,4.3vw,3.35rem);letter-spacing:-.02em;line-height:1.02;
 .pv-c{grid-column:1/-1;margin:.2rem 0 0;font-size:.9rem}
 .pv-c a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .pv-v img{height:200px;width:auto}
-.pv-w img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.pv-w img,.pv-w video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid #3a3d44;border-radius:4px;background:#000}
 .pv-a img{width:100%;height:auto}
 .hero{padding-top:clamp(2rem,4.5vw,3.5rem)}
 .hero h1{font-size:clamp(2rem,3.6vw,2.9rem);max-width:31ch;margin-bottom:1rem}
@@ -404,9 +404,9 @@ html.cc-lock{overflow:hidden}
         <div class="s-t"><h2>Prezentační weby</h2><p>Web, podle kterého si Vás zákazník vybere místo konkurence. Působí důvěryhodně, dobře se čte na mobilu a vede návštěvníka k poptávce.</p></div>
         <div class="s-a"><button type="button" class="s-more" aria-expanded="false" aria-controls="pv-weby">Ukázky</button><a class="btn" href="#poptavka" data-sluzba="Web">Chci se ozvat</a></div>
         <div class="pv pv-w" id="pv-weby">
-          <a href="/ukazka-zahrady/"><img src="/ukazky-nahledy/zahrady.jpg" alt="Ukázka webu zahradní architektky" loading="lazy"><span>Zahradní architektka</span></a>
-          <a href="/ukazka-autoskola/"><img src="/ukazky-nahledy/autoskola.jpg" alt="Ukázka webu autoškoly" loading="lazy"><span>Autoškola</span></a>
-          <a href="/ukazka-elektro/"><img src="/ukazky-nahledy/elektro.jpg" alt="Ukázka webu elektrikáře" loading="lazy"><span>Elektrikář</span></a>
+          <a href="/ukazka-zahrady/"><video data-src="/ukazky-videa/zahrady.mp4?v=3" poster="/ukazky-videa/zahrady.jpg?v=3" muted loop playsinline preload="none" aria-label="Video: proklikání ukázky webu zahradní architektky"></video><span>Zahradní architektka</span></a>
+          <a href="/ukazka-autoskola/"><video data-src="/ukazky-videa/autoskola.mp4" poster="/ukazky-videa/autoskola.jpg" muted loop playsinline preload="none" aria-label="Video: proklikání ukázky webu autoškoly"></video><span>Autoškola</span></a>
+          <a href="/ukazka-elektro/"><video data-src="/ukazky-videa/elektro.mp4" poster="/ukazky-videa/elektro.jpg" muted loop playsinline preload="none" aria-label="Video: proklikání ukázky webu elektrikáře"></video><span>Elektrikář</span></a>
           <p class="pv-c"><a href="#ukazky">Všechny ukázky webů</a></p>
         </div>
       </li>
@@ -846,5 +846,9 @@ clA.textContent=a+" m²";clW.textContent=W;var t=0;clRows.innerHTML="";rows.forE
 clSum.textContent=f(t);var d=Math.max(2,Math.ceil(a/(clZat.checked?18:25)));clDays.textContent="Práce zabere zhruba "+d+" pracovních dní.";clOk.hidden=true}
 A.addEventListener("input",r);document.querySelectorAll("[name=clK],#clOdvoz,#clZat").forEach(function(i){i.addEventListener("change",r)});
 clM.addEventListener("click",function(){if(W>0){W--;r()}});clP.addEventListener("click",function(){if(W<6){W++;r()}});clSend.addEventListener("click",function(){clOk.hidden=false});r()})();</script>
+<script>(function(){var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function play(li,on){li.querySelectorAll(".pv video").forEach(function(v){if(on){if(!v.src&&v.dataset.src)v.src=v.dataset.src;if(!rm){var p=v.play();p&&p.catch(function(){})}}else{v.pause()}})}
+var hv=matchMedia("(hover:hover) and (min-width:1100px)").matches;document.querySelectorAll(".s").forEach(function(li){if(hv){li.addEventListener("mouseenter",function(){play(li,1)});li.addEventListener("mouseleave",function(){play(li,0)});li.addEventListener("focusin",function(){play(li,1)})}
+var b=li.querySelector(".s-more");b&&b.addEventListener("click",function(){play(li,li.classList.contains("open"))})})})();</script>
 </body>
 </html>
