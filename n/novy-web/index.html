@@ -147,6 +147,14 @@ h1{font-size:clamp(2.1rem,4.3vw,3.35rem);letter-spacing:-.02em;line-height:1.02;
 .reels video{width:100%;aspect-ratio:9/16;object-fit:cover;border:1px solid #3a3d44;border-radius:4px;background:#000}
 .reels figcaption{font-size:.88rem;color:var(--ink2);margin-top:.5rem;line-height:1.35}
 .reels figcaption b{display:block;color:var(--ink)}
+.graf{margin-top:3rem;border-top:1px solid var(--line);padding-top:2rem}
+.graf-h{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.graf-h h3{margin:0;font-size:1.25rem}.graf-h p{margin:0;color:var(--ink2)}
+.graf-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.graf-g figure{margin:0}
+.graf-g img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid #3a3d44;border-radius:4px;background:#000}
+.graf-g figcaption{font-size:.88rem;color:var(--ink2);margin-top:.5rem}
+@media (max-width:860px){.graf-g{grid-template-columns:repeat(3,minmax(200px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px 6px}.graf-g figure{scroll-snap-align:start}}
 @media (max-width:860px){.vid{grid-template-columns:1fr;gap:2rem}.reels{grid-template-columns:repeat(3,minmax(150px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px 6px}.reels figure{scroll-snap-align:start}}
 
 /* contact */
@@ -358,9 +366,17 @@ html.cc-lock{overflow:hidden}
       <p><a class="btn" href="#poptavka" data-sluzba="Videa a grafika">Chci ukázku videa zdarma</a></p>
     </div>
     <div class="reels">
-      <figure><video src="/videa/kavamonro.mp4" poster="/videa/kavamonro.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro pražírnu Káva Monro" title="Krátké prodejní video pro pražírnu Káva Monro"></video><figcaption><b>Káva Monro</b> pražírna kávy</figcaption></figure>
-      <figure><video src="/videa/mircinamydla.mp4" poster="/videa/mircinamydla.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro Mirčina mýdla" title="Krátké prodejní video pro Mirčina mýdla"></video><figcaption><b>Mirčina mýdla</b> ruční mýdla</figcaption></figure>
-      <figure><video src="/videa/naturescandles.mp4" poster="/videa/naturescandles.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro Nature’s Candles" title="Krátké prodejní video pro Nature’s Candles"></video><figcaption><b>Nature’s Candles</b> svíčky</figcaption></figure>
+      <figure><video src="/videa/v2/kavamonro.mp4" poster="/videa/v2/kavamonro.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro pražírnu Káva Monro" title="Krátké prodejní video pro pražírnu Káva Monro"></video><figcaption><b>Káva Monro</b> pražírna kávy</figcaption></figure>
+      <figure><video src="/videa/v2/mircinamydla.mp4" poster="/videa/v2/mircinamydla.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro Mirčina mýdla" title="Krátké prodejní video pro Mirčina mýdla"></video><figcaption><b>Mirčina mýdla</b> ruční mýdla</figcaption></figure>
+      <figure><video src="/videa/v2/naturescandles.mp4" poster="/videa/v2/naturescandles.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro Nature’s Candles" title="Krátké prodejní video pro Nature’s Candles"></video><figcaption><b>Nature’s Candles</b> svíčky</figcaption></figure>
+    </div>
+  </div>
+  <div class="wrap graf">
+    <div class="graf-h"><h3>Grafika na sítě a do reklam</h3><p>Plakáty, příspěvky a kampaně</p></div>
+    <div class="graf-g">
+      <figure><img src="/grafika/plakat-mandarinka-600.webp" srcset="/grafika/plakat-mandarinka-600.webp 600w, /grafika/plakat-mandarinka-1080.webp 1080w" sizes="(max-width:860px) 70vw, 33vw" width="1080" height="1350" loading="lazy" alt="Reklamní plakát na mandarinkovou limonádu"><figcaption>Plakát na nápoj</figcaption></figure>
+      <figure><img src="/grafika/plakat-boty-600.webp" srcset="/grafika/plakat-boty-600.webp 600w, /grafika/plakat-boty-1080.webp 1080w" sizes="(max-width:860px) 70vw, 33vw" width="1080" height="1350" loading="lazy" alt="Reklamní plakát na tenisky"><figcaption>Kampaň na obuv</figcaption></figure>
+      <figure><img src="/grafika/plakat-mikina-600.webp" srcset="/grafika/plakat-mikina-600.webp 600w, /grafika/plakat-mikina-1080.webp 1080w" sizes="(max-width:860px) 70vw, 33vw" width="1080" height="1350" loading="lazy" alt="Produktový plakát na mikinu"><figcaption>Produktový plakát</figcaption></figure>
     </div>
   </div>
 </section>
