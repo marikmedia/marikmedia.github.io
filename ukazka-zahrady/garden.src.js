@@ -537,7 +537,9 @@ export function createGarden(canvas, opts = {}) {
 
   // ---------- frame ----------
   let progress = 0, lastT = -1;
-  function setProgress(p) { progress = clamp01(p); }
+  // the walk starts just inside the gate (user 21.12); 0..1 from the page maps onto that part of the path
+  const START = opts.start ?? 0.4;
+  function setProgress(p) { progress = START + (1 - START) * clamp01(p); }
   function update(time) {
     const p = progress;
     uTime.value = time; rip.offset.set(time * 0.006, time * 0.004);
@@ -571,6 +573,6 @@ export function createGarden(canvas, opts = {}) {
     camera.aspect = w / h; camera.fov = w / h < 1 ? 68 : 52; camera.updateProjectionMatrix();
   }
   function render(time) { update(time); composer.render(); }
-  function warmUp() { const p = progress; for (const q of [0.75, 0]) { progress = q; update(0); composer.render(); } progress = p; }
+  function warmUp() { const p = progress; for (const q of [0.75, START]) { progress = q; update(0); composer.render(); } progress = p; }
   return { warm: warmUp, setProgress, render, resize, renderer, get pixelRatio() { return pixelRatio; }, dispose() { renderer.dispose(); } };
 }
