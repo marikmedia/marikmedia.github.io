@@ -56,16 +56,20 @@ function status(url) {
       const links = [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')).filter(h => h && !h.startsWith('#') && !h.startsWith('mailto:') && !h.startsWith('tel:') && !h.startsWith('javascript') && !h.includes("'+"));
       const imgs = [...document.querySelectorAll('img')].filter(i => i.getAttribute('src') && i.complete && i.naturalWidth === 0 && i.getAttribute('loading') !== 'lazy').map(i => i.src);
       const text = document.body.innerText;
+      const meta = [...document.querySelectorAll('script[type="application/ld+json"],meta[content]')].map(e => e.textContent + ' ' + (e.getAttribute('content') || '')).join(' ');
       let autoText = '';
       const auto = [...document.querySelectorAll('section,div')].find(s => /^\s*Automatizace/i.test((s.querySelector('h1,h2,h3') || {}).innerText || '') && s.innerText.length < 4000);
       if (auto) autoText = auto.innerText;
       const form = document.querySelector('#poptavka form, form#poptavka, #poptavka');
-      return { vids, links: links.map(abs), imgs, text, autoText, hasForm: !!form, formAction: form ? (form.getAttribute('action') || (form.querySelector('form') || {}).action || '') : '' };
+      return { vids, links: links.map(abs), imgs, text, meta, autoText, hasForm: !!form, formAction: form ? (form.getAttribute('action') || (form.querySelector('form') || {}).action || '') : '' };
     });
     checked.push(p);
     if (jsErr.length) P(p, 'chyba JavaScriptu: ' + jsErr[0]);
-    if (FORBIDDEN_PHONE.test(info.text)) P(p, 'NA WEBU JE FILIPŮV TELEFON');
-    if ((p === '/' || p === '/soukromi/') && ANY_PHONE.test(info.text)) P(p, 'na webu je telefonní číslo: ' + info.text.match(ANY_PHONE)[0]);
+    // Filip 21. 12. 16:34: svůj telefon CHCE jako viditelný text v kontaktu dole na hlavním webu (/ a náhled /n/novy-web/); nikdy ale v JSON-LD/meta/llms.txt ani na ukázkách a webech klientů
+    const PHONE_OK = (p === '/' || p === '/n/novy-web/');
+    if (FORBIDDEN_PHONE.test(info.meta || '')) P(p, 'Filipův telefon je v údajích pro Google/AI (JSON-LD/meta)');
+    if (!PHONE_OK && FORBIDDEN_PHONE.test(info.text)) P(p, 'NA WEBU JE FILIPŮV TELEFON');
+    if (p === '/soukromi/' && ANY_PHONE.test(info.text)) P(p, 'na webu je telefonní číslo: ' + info.text.match(ANY_PHONE)[0]);
     if (p === '/' && /\d[\d\s\u00a0]*\s?Kč/.test(info.autoText)) P(p, 'u Automatizace je cena: ' + info.autoText.match(/[^\n]*Kč[^\n]*/)[0]);
     if (p === '/' && !info.hasForm) P(p, 'chybí poptávkový formulář #poptavka');
     for (const u of info.imgs) { const s = status(u); if (s === 'ERR' || s === '000') unverified.add(host(u)); else P(p, `nenačtený obrázek (${s}) ${u}`); }
