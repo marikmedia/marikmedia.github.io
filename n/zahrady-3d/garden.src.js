@@ -83,7 +83,8 @@ export function createGarden(canvas, opts = {}) {
   scene.add(hemi);
   const sun = new THREE.DirectionalLight(C('#ffd2a0'), 3);
   sun.castShadow = true;
-  const sm = low ? 2048 : 8192;
+  const sm = low ? 2048 : 4096;
+  renderer.shadowMap.autoUpdate = false; let shadowT = -1;
   sun.shadow.mapSize.set(sm, sm);
   Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 17, bottom: -17, near: 25, far: 100 });
   sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.02; sun.shadow.radius = 2;
@@ -126,7 +127,7 @@ export function createGarden(canvas, opts = {}) {
           float k = ${mode === 'blade' ? 'uv.y*uv.y' : '1.0'};
           float gust = 0.6 + 0.4*sin(uTime*0.7 + ip.x*0.15 + ip.z*0.11);
           vec3 w = vec3(sin(uTime*1.9 + ip.x*1.7 + ip.z*0.9), 0., cos(uTime*1.5 + ip.z*1.3 + ip.x*0.6)) * uAmp * gust * k;
-          w = (inverse(mat3(instanceMatrix)) * w);
+          w = transpose(mat3(instanceMatrix)) * w;
           transformed += w;`);
       if (mode === 'blade') {
         sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= mix(0.38, 1.12, vBladeY);')
@@ -397,7 +398,7 @@ export function createGarden(canvas, opts = {}) {
     m.castShadow = cast; m.receiveShadow = true; m.frustumCulled = false; scene.add(m); return m;
   }
   bladeMesh(blades, bladeGeo(0.028, 3, 0.25), bladeMat, false);
-  bladeMesh(tall, bladeGeo(0.022, 5, 0.5), tallMat, !low);
+  bladeMesh(tall, bladeGeo(0.022, 5, 0.5), tallMat, false);
 
   // leaf instances
   {
@@ -408,7 +409,7 @@ export function createGarden(canvas, opts = {}) {
       tmpO.position.set(leaves[o], leaves[o + 1], leaves[o + 2]); tmpO.quaternion.copy(q); tmpO.rotateZ(R() * 6.283); tmpO.scale.setScalar(leaves[o + 6]); tmpO.updateMatrix(); m.setMatrixAt(i, tmpO.matrix);
       col.setRGB(leaves[o + 7], leaves[o + 8], leaves[o + 9]); m.setColorAt(i, col);
     }
-    m.castShadow = !low; m.receiveShadow = true; m.frustumCulled = false; scene.add(m);
+    m.castShadow = false; m.receiveShadow = true; m.frustumCulled = false; scene.add(m);
     m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: leafTex, alphaTest: 0.5 });
   }
 
@@ -508,6 +509,7 @@ export function createGarden(canvas, opts = {}) {
   };
   const k3 = (arr, t, out) => { if (t < 0.5) return out.copy(arr[0]).lerp(arr[1], t * 2); return out.copy(arr[1]).lerp(arr[2], (t - 0.5) * 2); };
   const tmpC = new THREE.Color();
+  const ENV_N = 9, envMaps = [];
   function setTime(t) {
     const elev = lerp(15, -5, t) * Math.PI / 180, az = -2.3; // sun behind-left of the walk direction, low
     const sd = new THREE.Vector3(Math.cos(elev) * Math.sin(az), Math.sin(elev), Math.cos(elev) * Math.cos(az));
@@ -520,11 +522,18 @@ export function createGarden(canvas, opts = {}) {
     const sunK = sstep(-0.04, 0.12, Math.sin(elev));
     sun.intensity = 3.2 * sunK; k3([C('#ffe2bc'), C('#ff9a55'), C('#ff6a3a')], t, sun.color);
     sun.position.copy(sd).multiplyScalar(60).add(sun.target.position);
-    sun.castShadow = sunK > 0.01;
+    if (sunK > 0.001 && Math.abs(t - shadowT) > 0.012) { shadowT = t; renderer.shadowMap.needsUpdate = true; }
     renderer.toneMappingExposure = lerp(0.95, 1.15, t);
     // env map refresh (cheap, small)
-    if (Math.abs(t - envT) > 0.04) { envT = t; if (envRT) envRT.dispose(); envRT = pmrem.fromScene(envScene, 0, 0.1, 100, { size: 128 }); scene.environment = envRT.texture; scene.environmentIntensity = lerp(0.6, 0.25, t); }
+    const ei = Math.round(t * (ENV_N - 1)); if (envMaps.length === ENV_N && ei !== envT) { envT = ei; scene.environment = envMaps[ei]; scene.environmentIntensity = lerp(0.6, 0.25, t); }
   }
+
+  // all reflection maps are prepared up front, so nothing heavy is computed while scrolling
+  for (let i = 0; i < ENV_N; i++) { setTime(i / (ENV_N - 1)); envMaps.push(pmrem.fromScene(envScene, 0, 0.1, 100, { size: 128 }).texture); }
+  envT = -1; setTime(0);
+  renderer.shadowMap.needsUpdate = true;
+  camera.position.set(0, 1.6, 8); camera.lookAt(0, 1.4, 0);
+  renderer.compile(scene, camera);
 
   // ---------- frame ----------
   let progress = 0, lastT = -1;
@@ -535,7 +544,7 @@ export function createGarden(canvas, opts = {}) {
     const t = sstep(0.05, 0.8, p);
     if (Math.abs(t - lastT) > 0.002) { setTime(t); lastT = t; }
     const night = sstep(0.3, 0.62, p);
-    uNight.value = night;
+    uNight.value = night; bloom.enabled = night > 0.01;
     uFront.value = lerp(-0.08, 1.12, sstep(0.3, 0.84, p));
     const tr = (s) => sstep(s - 0.01, s + 0.06, uFront.value) * night;
     interiorMat.emissiveIntensity = lerp(0.12, 1.15, tr(0.95)); upWin.material.emissiveIntensity = interiorMat.emissiveIntensity * 0.85;
@@ -562,5 +571,6 @@ export function createGarden(canvas, opts = {}) {
     camera.aspect = w / h; camera.fov = w / h < 1 ? 68 : 52; camera.updateProjectionMatrix();
   }
   function render(time) { update(time); composer.render(); }
-  return { setProgress, render, resize, renderer, get pixelRatio() { return pixelRatio; }, dispose() { renderer.dispose(); } };
+  function warmUp() { const p = progress; for (const q of [0.75, 0]) { progress = q; update(0); composer.render(); } progress = p; }
+  return { warm: warmUp, setProgress, render, resize, renderer, get pixelRatio() { return pixelRatio; }, dispose() { renderer.dispose(); } };
 }

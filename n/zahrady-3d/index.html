@@ -265,12 +265,12 @@ try{
   g=createGarden(cv,{low});
 }catch(e){console.warn('3D nelze spustit, zůstává obrázek',e)}
 if(g){
-  // resolution: the display's native pixels (up to 4K); fast GPUs on 1x screens get supersampling for crisper edges,
-  // slow devices step down automatically so the walk stays fluid
-  const DPR=devicePixelRatio||1,maxPix=3840*2160*(low?0.55:1);
-  let scale=1,maxScale=DPR<1.5?1.5:1;
-  function fit(){const w=stage.clientWidth,h=stage.clientHeight;let pr=DPR*scale;pr=Math.min(pr,low?2:3,Math.sqrt(maxPix/(w*h)));g.resize(w,h,Math.max(0.6,pr))}
-  fit();addEventListener('resize',fit);
+  // resolution: the display's own pixels (Full HD screen = full 1920x1080), capped at 4K pixels.
+  // It only ever steps down, and only if the device really can't keep up, so there is no resizing back and forth.
+  const DPR=devicePixelRatio||1,maxPix=3840*2160*(low?0.5:1);
+  let scale=1,steps=0;
+  function fit(){const w=stage.clientWidth,h=stage.clientHeight;let pr=Math.min(DPR,low?2:1.5)*scale;pr=Math.max(0.6,Math.min(pr,Math.sqrt(maxPix/(w*h))));const k=w+'x'+h+'@'+pr.toFixed(3);if(k===fit.k)return;fit.k=k;g.resize(w,h,pr)}
+  fit();addEventListener('resize',fit);g.warm();
   let visible=true;new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)loop.last=performance.now()}).observe(walk);
   let ft=[],first=true,t0=performance.now();
   function loop(now){
@@ -282,8 +282,8 @@ if(g){
     if(Math.abs(target-cur)<1e-5)cur=target;
     g.setProgress(cur);g.render(reduce?0:(now-t0)/1000);overlay(cur);
     if(first){first=false;stage.classList.add('live')}
-    ft.push(dt);if(ft.length===40){const s=[...ft].sort((a,b)=>a-b),med=s[20];ft=[];
-      if(med>0.022&&scale>0.5){scale=Math.max(0.5,scale*0.85);fit()}else if(med<0.0125&&scale<maxScale){scale=Math.min(maxScale,scale*1.12);fit()}}
+    if(now-t0>1500){ft.push(dt);if(ft.length===90){const q=[...ft].sort((a,b)=>a-b),med=q[45];ft=[];
+      if(med>0.024&&steps<3){steps++;scale*=0.85;fit()}}}
   }
   requestAnimationFrame(loop);
 }
