@@ -403,6 +403,21 @@ html:not(.in) .intro{display:none}
 .reach-in a,.reach-in b,.reach .copy-t{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none}
 .reach-in a:hover{text-decoration:underline;text-decoration-color:var(--act);text-underline-offset:5px}
 @media (max-width:760px){.reach-in{grid-template-columns:1fr;gap:1.2rem}.reach-in>div{padding:0;border-left:0}}
+
+/* velké ukázky po najetí (21.12) */
+.pv-g,.pv-r{display:flex;gap:.7rem}.pv-g>a,.pv-r>a{flex:none}
+.pv-g img{width:auto;height:180px;aspect-ratio:4/5;object-fit:cover}
+.pv-r video{display:block;height:220px;width:auto;aspect-ratio:9/16;object-fit:cover;border:1px solid #3a3d44;border-radius:4px;background:#000}
+.pv-v{grid-template-columns:1fr!important;grid-auto-flow:row!important}
+.pv-v>.pv-c{grid-row:auto!important;width:auto!important}
+@media not ((hover:hover) and (min-width:1100px)){.pv-v{overflow:visible!important;margin:0!important;padding-left:0!important;padding-right:0!important}.pv-g,.pv-r{overflow-x:auto;margin:0 -24px;padding:0 24px 4px}.pv-g img{height:200px}.pv-r video{height:260px}}
+@media (hover:hover) and (min-width:1100px){
+ .s{grid-template-columns:minmax(0,470px)}
+ .pv{position:fixed;left:calc(max(0px,(100vw - var(--w))/2) + 24px + 500px);right:calc(max(0px,(100vw - var(--w))/2) + 24px);width:auto;top:calc(50% + 32px);max-height:calc(100vh - 100px);overflow:hidden;padding:1.2rem;align-content:start}
+ .pv-w{grid-template-columns:1fr 1fr}
+ .pv-g img{height:min(28vh,250px)}
+ .pv-r video{height:min(36vh,330px)}
+}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("in")</script>
 </head>
@@ -472,11 +487,17 @@ html:not(.in) .intro{display:none}
         <div class="s-t"><h3>Prodejní videa a grafika</h3><p>Zákazník během pár vteřin pochopí, proč koupit právě u Vás. Krátká videa s českým dabingem a grafika, které přivedou nové objednávky ze sociálních sítí.</p></div>
         <div class="s-a"><button type="button" class="s-more" aria-expanded="false" aria-controls="pv-videa">Ukázky</button><a class="btn" href="#poptavka" data-sluzba="Videa a grafika">Chci se ozvat</a></div>
         <div class="pv pv-v" id="pv-videa">
-          <a href="#videa"><img src="/videa/v2/kavamonro.jpg" alt="Ukázka videa pro pražírnu kávy" width="360" height="640" loading="lazy"></a>
-          <a href="#videa"><img src="/grafika/plakat-lampy-600.webp" alt="Ukázka reklamního plakátu na stolní lampy" width="600" height="750" loading="lazy"></a>
-          <a href="#videa"><img src="/videa/v2/naturescandles.jpg" alt="Ukázka videa pro výrobce svíček" width="360" height="640" loading="lazy"></a>
-          <a href="#videa"><img src="/grafika/plakat-dresy-600.webp" alt="Ukázka reklamního plakátu na cyklistické dresy" width="600" height="750" loading="lazy"></a>
-          <p class="pv-c"><a href="#videa">Pustit videa a celou grafiku</a></p>
+          <div class="pv-g">
+            <a href="#videa"><img src="/grafika/plakat-lampy-600.webp" alt="Ukázka reklamního plakátu na stolní lampy" width="600" height="750" loading="lazy"></a>
+            <a href="#videa"><img src="/grafika/plakat-kvetiny-600.webp" alt="Ukázka reklamního plakátu květinového ateliéru" width="600" height="750" loading="lazy"></a>
+            <a href="#videa"><img src="/grafika/plakat-dresy-600.webp" alt="Ukázka reklamního plakátu na cyklistické dresy" width="600" height="750" loading="lazy"></a>
+          </div>
+          <div class="pv-r">
+            <a href="#videa"><video data-src="/videa/v2/kavamonro.mp4" poster="/videa/v2/kavamonro.jpg" muted loop playsinline preload="none" aria-label="Ukázka prodejního videa pro pražírnu kávy"></video></a>
+            <a href="#videa"><video data-src="/videa/v2/mircinamydla.mp4" poster="/videa/v2/mircinamydla.jpg" muted loop playsinline preload="none" aria-label="Ukázka prodejního videa pro výrobce mýdel"></video></a>
+            <a href="#videa"><video data-src="/videa/v2/naturescandles.mp4" poster="/videa/v2/naturescandles.jpg" muted loop playsinline preload="none" aria-label="Ukázka prodejního videa pro výrobce svíček"></video></a>
+          </div>
+          <p class="pv-c"><a href="#videa">Pustit videa se zvukem a celou grafiku</a></p>
         </div>
       </li>
     </ol>
