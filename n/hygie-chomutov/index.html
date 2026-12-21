@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hygie – družstvo kadeřníků · Chomutov a Louny · návrh webu</title>
+<meta name="description" content="Kadeřnictví a kosmetika Hygie v Chomutově a Lounech. Stříháme od roku 1951, bez objednání.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HairSalon","name":"Hygie – družstvo kadeřníků","foundingDate":"1951","telephone":"+420474651294","email":"hygie@razdva.cz",
+"department":[
+{"@type":"HairSalon","name":"Hygie Chomutov","address":{"@type":"PostalAddress","streetAddress":"nám. 1. máje 88","postalCode":"430 01","addressLocality":"Chomutov","addressCountry":"CZ"},"telephone":"+420474651293","openingHours":["Mo-Fr 07:00-18:00","Sa 07:30-12:30"]},
+{"@type":"HairSalon","name":"Hygie Louny","address":{"@type":"PostalAddress","streetAddress":"Pražská 91","postalCode":"440 01","addressLocality":"Louny","addressCountry":"CZ"},"telephone":"+420415652581","openingHours":["Mo-Fr 07:00-18:00","Sa 07:00-12:30"]}]}
+</script>
+<style>
+:root{--paper:#F4EFE6;--ink:#1C1A17;--red:#24479B;--red-d:#1A3474;--mustard:#E3B23C;--line:#D9CFBF;--muted:#5A5249}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:'Abril Fatface',Georgia,serif;font-weight:400;line-height:1.08}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px;gap:12px}
+.mark{font-family:'Abril Fatface',serif;font-size:22px;letter-spacing:.06em;text-decoration:none}
+.mark small{font-family:Manrope;font-size:12px;letter-spacing:.02em;color:var(--muted);margin-left:8px}
+.top nav a{font-size:14px;font-weight:500;text-decoration:none;margin-left:18px}
+.top nav a:hover{color:var(--red)}
+.call{background:var(--red);color:#fff!important;padding:9px 16px;border-radius:2px;font-weight:700}
+.call:hover{background:var(--red-d)}
+/* hero = shop sign */
+.hero{padding:56px 0 40px}
+.sign{border:3px solid var(--ink);padding:28px 26px 24px;position:relative;background:#FBF8F2}
+.sign:before{content:"";position:absolute;inset:7px;border:1px solid var(--ink);pointer-events:none}
+.sign .since{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+.sign h1{font-size:clamp(54px,11vw,128px);letter-spacing:.04em;margin:6px 0 4px}
+.sign p.lead{font-size:clamp(17px,2.2vw,21px);max-width:620px}
+.stamp{position:absolute;right:26px;top:24px;width:118px;height:118px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--red);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-8deg);line-height:1.3}
+.stamp b{display:block;font-family:'Abril Fatface',serif;font-size:21px;letter-spacing:.02em;text-transform:none;font-weight:400}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:12px 20px;border:2px solid var(--ink);text-decoration:none;font-weight:700;border-radius:2px}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+/* branches */
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:24px}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.br{background:#fff;border:1px solid var(--line);padding:26px}
+.br h3{font-size:30px;margin-bottom:6px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:4px 10px;border-radius:20px;background:#EDE6DA;margin-bottom:14px}
+.status i{width:9px;height:9px;border-radius:50%;background:#8C8378}
+.status.open{background:#E3EFE2;color:#1E5631}.status.open i{background:#2E7D46}
+.br dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:15px}
+.br dt{color:var(--muted)}
+.br a.tel{display:inline-block;margin-top:16px;font-weight:700;font-size:18px;text-decoration:none;border-bottom:2px solid var(--red)}
+.note{margin-top:16px;font-size:14px;color:var(--muted)}
+/* services */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--ink)}
+.svc>div{padding:28px}
+.svc>div+div{border-left:1px solid var(--ink);background:var(--ink);color:var(--paper)}
+.svc h3{font-size:28px;margin-bottom:4px}
+.svc .sub{font-size:14px;margin-bottom:16px;color:var(--muted)}
+.svc>div+div .sub{color:#CFC6B8}
+.svc ul{list-style:none}
+.svc li{padding:9px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px}
+.svc>div+div li{border-color:#4A443C}
+.svc li span{font-size:13px;color:var(--muted)}
+.svc>div+div li span{color:var(--mustard)}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:3px solid var(--ink)}
+.tl div{padding:18px 16px 0 0}
+.tl b{font-family:'Abril Fatface',serif;font-weight:400;font-size:40px;color:var(--red);display:block}
+.tl p{font-size:15px}
+/* walk-in band */
+.band{background:var(--red);color:#fff;border:0}
+.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.band h2{margin:0;font-size:clamp(28px,4vw,40px)}
+.band .btn{border-color:#fff;color:#fff}
+.band .btn:hover{background:#fff;color:var(--red)}
+footer{padding:28px 0 40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:760px){
+ .top nav a:not(.call){display:none}
+ .stamp{position:static;transform:rotate(-6deg);margin:0 0 14px auto;width:116px;height:116px;font-size:11px}.stamp b{font-size:18px}
+ .branches,.svc{grid-template-columns:1fr}
+ .svc>div+div{border-left:0;border-top:1px solid var(--ink)}
+ .tl{grid-template-columns:1fr 1fr}
+ .sign{padding:22px 18px}
+}
+@media (prefers-reduced-motion:no-preference){.stamp{transition:transform .4s}.sign:hover .stamp{transform:rotate(0)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="mark" href="#">HYGIE<small>družstvo kadeřníků</small></a>
+ <nav><a href="#provozovny">Provozovny</a><a href="#sluzby">Služby</a><a href="#historie">Od roku 1951</a><a class="call" href="tel:+420474651293">Zavolat</a></nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+ <div class="sign">
+  <div class="stamp"><div>bez<b>objednání</b>stačí přijít</div></div>
+  <div class="since">Kadeřnictví · Kosmetika · od roku 1951</div>
+  <h1>HYGIE</h1>
+  <p class="lead">Stříháme dámy, pány i děti v Chomutově a v Lounech. Přijďte rovnou, bez objednání, otevřeno už od sedmi ráno.</p>
+  <div class="row"><a class="btn solid" href="#provozovny">Kde nás najdete</a><a class="btn" href="#sluzby">Co pro Vás uděláme</a></div>
+ </div>
+</div></div>
+
+<section id="provozovny"><div class="wrap">
+ <div class="kicker">Dvě provozovny</div>
+ <h2>Vyberte si, kam to máte blíž</h2>
+ <div class="branches">
+  <article class="br" data-hours='{"1":[7,18],"2":[7,18],"3":[7,18],"4":[7,18],"5":[7,18],"6":[7.5,12.5]}'>
+   <h3>Chomutov</h3><div class="status"><i></i><span>Otevírací doba</span></div>
+   <dl><dt>Adresa</dt><dd>nám. 1. máje 88, 430 01 Chomutov</dd><dt>Po–Pá</dt><dd>7:00–18:00</dd><dt>So</dt><dd>7:30–12:30</dd><dt>Služby</dt><dd>kadeřnictví a kosmetika</dd></dl>
+   <a class="tel" href="tel:+420474651293">474 65 12 93</a>
+  </article>
+  <article class="br" data-hours='{"1":[7,18],"2":[7,18],"3":[7,18],"4":[7,18],"5":[7,18],"6":[7,12.5]}'>
+   <h3>Louny</h3><div class="status"><i></i><span>Otevírací doba</span></div>
+   <dl><dt>Adresa</dt><dd>Pražská 91, 440 01 Louny</dd><dt>Po–Pá</dt><dd>7:00–18:00</dd><dt>So</dt><dd>7:00–12:30</dd><dt>Služby</dt><dd>kadeřnictví</dd></dl>
+   <a class="tel" href="tel:+420415652581">415 65 25 81</a>
+  </article>
+ </div>
+ <p class="note">Provozovna v ulici Palackého je od 1. 6. 2026 uzavřena, rádi Vás uvidíme na náměstí 1. máje.</p>
+</div></section>
+
+<section id="sluzby"><div class="wrap">
+ <div class="kicker">Služby</div>
+ <h2>Vlasy i pleť pod jednou střechou</h2>
+ <div class="svc">
+  <div><h3>Kadeřnictví</h3><p class="sub">Chomutov i Louny · bez objednání</p>
+   <ul><li>Dámský, pánský a dětský střih<span>nůžky i strojek</span></li><li>Barvení a přelivy<span>SUBRÍNA</span></li><li>Melír a balayage</li><li>Trvalá a vodová ondulace</li><li>Regenerace, vitamínové zábaly</li><li>Úprava a péče o vousy</li><li>Účes na společenskou akci</li></ul></div>
+  <div><h3>Kosmetika</h3><p class="sub">Chomutov, nám. 1. máje</p>
+   <ul><li>Čištění pleti a masky</li><li>Peeling, ošetření akné</li><li>Masáž obličeje a dekoltu</li><li>Barvení obočí a řas</li><li>Denní i večerní líčení</li><li>Depilace teplým voskem</li><li>Poradenství v péči o pleť</li></ul></div>
+ </div>
+</div></section>
+
+<section id="historie"><div class="wrap">
+ <div class="kicker">Od roku 1951</div>
+ <h2>Družstvo, které stříhá Chomutov už přes sedmdesát let</h2>
+ <div class="tl">
+  <div><b>1951</b><p>Vzniká družstvo kadeřníků Hygie v Chomutově.</p></div>
+  <div><b>2</b><p>provozovny dnes: Chomutov a Louny.</p></div>
+  <div><b>7:00</b><p>otevíráme každý všední den, ještě před prací.</p></div>
+  <div><b>0</b><p>objednávek potřeba. Stačí přijít.</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Máte chvilku? Stavte se rovnou.</h2>
+ <a class="btn" href="tel:+420474651294">Ústředí 474 651 294</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <span>Hygie družstvo kadeřníků Chomutov · IČO 00029432 · hygie@razdva.cz</span>
+ <span>Ukázka návrhu webu pro Hygie · připravil marikmedia.cz</span>
+</div></footer>
+
+<script>
+(function(){
+ var now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+ document.querySelectorAll('.br').forEach(function(el){
+  var hrs=JSON.parse(el.dataset.hours)[d],s=el.querySelector('.status'),t=s.querySelector('span');
+  if(hrs&&h>=hrs[0]&&h<hrs[1]){s.classList.add('open');var c=hrs[1],m=Math.round((c%1)*60);t.textContent='Teď otevřeno, do '+Math.floor(c)+':'+(m<10?'0':'')+m;}
+  else{t.textContent='Teď zavřeno';}
+ });
+})();
+</script>
+</body>
+</html>
