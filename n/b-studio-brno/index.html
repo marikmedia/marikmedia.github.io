@@ -19,7 +19,7 @@
 {"@type":"Question","name":"Připravíte účes i make-up na svatbu?","acceptedAnswer":{"@type":"Answer","text":"Ano, svatební, plesové a společenské účesy i make-up, také pro focení."}}]}
 </script>
 <style>
-:root{--bone:#F2EEE6;--esp:#3B2B22;--gold:#A68A3D;--steel:#4C6273;--night:#1C2126;--muted:#6D655C;--rule:#DED6C9}
+:root{--bone:#F2EEE6;--esp:#3B2B22;--gold:#7A6424;--gold2:#C9A95A;--steel:#4C6273;--night:#1C2126;--muted:#6D655C;--rule:#DED6C9}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bone);color:var(--esp);font:400 17px/1.65 "Karla",system-ui,sans-serif}
 a{color:inherit}
@@ -32,12 +32,13 @@ a{color:inherit}
 .side{padding:70px 48px 56px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
 .side.her{background:var(--bone);padding-left:max(48px,calc((100vw - 1160px)/2 + 22px))}
 .side.him{background:var(--night);color:#EDE8DF}
+.side.him small,.contact .kick{color:var(--gold2)}
 .side .big{position:absolute;top:-40px;right:-10px;font:400 300px/1 "Rozha One",serif;opacity:.07;pointer-events:none}
 .side small{font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--gold)}
 .side h1,.side h2{font:400 clamp(44px,6vw,76px)/1 "Rozha One",serif;margin:12px 0 16px}
-.side p{max-width:430px;opacity:.85}
+.side p{max-width:430px}
 .side ul{list-style:none;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-.side li{border:1px solid currentColor;border-radius:30px;padding:5px 13px;font-size:14px;opacity:.85}
+.side li{border:1px solid currentColor;border-radius:30px;padding:5px 13px;font-size:14px}
 .strip{background:var(--gold);color:#fff;padding:14px 0;font-weight:500}
 .strip .wrap{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between}
 section{padding:72px 0}
@@ -59,7 +60,7 @@ details p{margin-top:8px;color:var(--muted)}
 .contact .row{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:end}
 .btn{display:inline-block;padding:14px 22px;background:var(--gold);color:#fff;text-decoration:none;font-weight:700;margin:6px 8px 0 0}
 .btn.o{background:transparent;border:1.5px solid #EDE8DF}
-footer{padding:26px 0 36px;font-size:13px;color:#9A9286;background:var(--night)}
+footer{padding:26px 0 36px;font-size:13px;color:#B5AEA3;background:var(--night)}
 @media (max-width:860px){
  .split,.owner,.contact .row{grid-template-columns:1fr}
  .side{padding:54px 22px 44px;min-height:380px}
