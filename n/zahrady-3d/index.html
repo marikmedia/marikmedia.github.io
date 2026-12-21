@@ -1,0 +1,291 @@
+<!doctype html>
+<!-- Ukazkovy web (fiktivni firma). 3D pruchod zahradou je zivy WebGL render (vlastni procedura, three.js, MIT). Fotografie realizaci: Unsplash (Unsplash License). -->
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#11150f">
+<title>Hana Podzimková · zahradní architektka – ukázkový web</title>
+<meta name="description" content="Ukázkový web zahradní architektky, který vytvořil Marik Media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="poster.jpg">
+<link rel="modulepreload" href="garden.min.js">
+<style>
+:root{--ink:#11150f;--ink2:#1a2017;--paper:#f0eee7;--paper2:#e6e3d9;--text:#20241d;--soft:#62665c;--line:rgba(32,36,29,.14);--lineD:rgba(240,238,231,.14);--corten:#a8562b;--moss:#44522f;--ease:cubic-bezier(.22,.7,.12,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--text);font:400 17px/1.6 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:500;letter-spacing:-.025em;line-height:1.04}
+h2{font-size:clamp(34px,4.6vw,64px)}
+h3{font-size:clamp(21px,1.8vw,26px);line-height:1.2;letter-spacing:-.015em}
+.wrap{width:min(1240px,100% - clamp(40px,8vw,120px));margin:0 auto}
+.small{font-size:14px;color:var(--soft)}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px clamp(20px,4vw,52px);color:var(--paper);transition:background .5s,color .5s,padding .5s var(--ease)}
+.top.solid{background:rgba(240,238,231,.92);color:var(--text);padding-block:13px;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.brand{text-decoration:none;font-family:"Familjen Grotesk",sans-serif;font-weight:600;font-size:18px;letter-spacing:-.01em}
+.brand span{font-weight:500;opacity:.7;margin-left:8px}
+.nav{display:flex;gap:28px;list-style:none;font-size:15px;align-items:center}
+.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.nav .cta{opacity:1;background:var(--corten);color:#fff;padding:8px 16px;border-radius:6px}
+.nav .cta:hover{text-decoration:none;background:#934923}
+.burger{display:none;background:none;border:1px solid currentColor;color:inherit;border-radius:6px;padding:6px 12px;font:inherit;font-size:14px}
+
+/* 3D walk */
+.walk{position:relative;height:460vh;background:var(--ink)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage canvas,.stage .poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .poster{object-fit:cover;transition:opacity .9s var(--ease)}
+.stage.live .poster{opacity:0}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,12,9,.5),rgba(10,12,9,0) 34%,rgba(10,12,9,0) 66%,rgba(10,12,9,.45))}
+.cap{position:absolute;left:clamp(20px,6vw,90px);right:clamp(20px,6vw,90px);color:var(--paper);pointer-events:none;will-change:opacity,transform}
+.cap h1{font-size:clamp(44px,7.4vw,118px);max-width:12ch}
+.cap h2{font-size:clamp(28px,3.6vw,52px);max-width:17ch}
+.cap p{margin-top:18px;max-width:40ch;font-size:clamp(16px,1.3vw,19px);color:rgba(240,238,231,.86)}
+.c1{top:20vh}.c2{bottom:16vh}.c3{top:18vh}
+.c3 a{pointer-events:auto;display:inline-block;margin-top:26px;background:var(--paper);color:var(--text);text-decoration:none;padding:13px 22px;border-radius:6px;font-weight:500;transition:background .3s,color .3s}
+.c3 a:hover{background:var(--corten);color:#fff}
+.hint{position:absolute;left:clamp(20px,6vw,90px);bottom:34px;color:var(--paper);font-size:14px;display:flex;align-items:center;gap:14px;pointer-events:none}
+.track{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(240,238,231,.12)}
+.track i{display:block;height:100%;width:100%;background:var(--paper);transform-origin:left;transform:scaleX(0)}
+.mouse{width:20px;height:32px;border:1.5px solid rgba(240,238,231,.8);border-radius:10px;position:relative}
+.mouse::after{content:"";position:absolute;left:50%;top:6px;width:2px;height:6px;margin-left:-1px;border-radius:1px;background:var(--paper);animation:wh 1.8s var(--ease) infinite}
+@keyframes wh{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+
+/* content */
+.sec{padding:clamp(80px,11vw,150px) 0;scroll-margin-top:60px}
+.intro{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(30px,6vw,100px);align-items:start}
+.intro p.lead{font-size:clamp(22px,2.3vw,32px);line-height:1.32;letter-spacing:-.01em;font-family:"Familjen Grotesk",sans-serif;font-weight:500}
+.intro .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.intro .facts b{display:block;font-family:"Familjen Grotesk",sans-serif;font-size:34px;font-weight:500;letter-spacing:-.02em}
+.intro .facts span{font-size:15px;color:var(--soft)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:clamp(36px,5vw,64px)}
+.head p{max-width:42ch;color:var(--soft)}
+.proj{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(16px,2vw,28px)}
+.proj figure{display:flex;flex-direction:column}
+.proj .im{overflow:hidden;background:var(--paper2);aspect-ratio:4/5}
+.proj figure:first-child .im{aspect-ratio:auto;flex:1;min-height:420px}
+.proj img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.proj figure:hover img{transform:scale(1.03)}
+.proj figcaption{padding-top:14px}
+.proj figcaption h3{font-size:21px}
+.proj figcaption p{font-size:15px;color:var(--soft);margin-top:4px}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .head p,.dark .small{color:rgba(240,238,231,.62)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--lineD)}
+.steps div{padding:26px 24px 8px 0}
+.steps div+div{padding-left:24px;border-left:1px solid var(--lineD)}
+.steps .when{font-size:14px;color:#d49a72}
+.steps b{display:block;font-family:"Familjen Grotesk",sans-serif;font-weight:500;font-size:22px;margin:12px 0 8px;letter-spacing:-.01em}
+.steps p{font-size:15px;color:rgba(240,238,231,.7)}
+.price{border-top:1px solid var(--line)}
+.price div{display:grid;grid-template-columns:1.1fr 1.6fr auto;gap:30px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.price h3{font-size:22px}
+.price p{color:var(--soft);font-size:16px}
+.price strong{font-family:"Familjen Grotesk",sans-serif;font-weight:500;font-size:20px;white-space:nowrap}
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px)}
+.rv blockquote{border-top:1px solid var(--text);padding-top:20px}
+.rv p{font-size:clamp(18px,1.5vw,21px);line-height:1.45}
+.rv cite{display:block;margin-top:16px;font-style:normal;font-weight:500}
+.rv cite span{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px)}
+.ct dl{display:grid;grid-template-columns:100px 1fr;gap:14px 18px;margin-top:36px;padding-top:24px;border-top:1px solid var(--lineD)}
+.ct dt{font-size:14px;color:rgba(240,238,231,.55);padding-top:2px}
+form{display:grid;gap:20px;background:var(--ink2);padding:clamp(24px,3vw,40px);border-radius:4px}
+form label{display:grid;gap:6px;font-size:14px;color:rgba(240,238,231,.65)}
+form input,form textarea,form select{font:inherit;font-size:16px;color:var(--paper);background:transparent;border:0;border-bottom:1px solid rgba(240,238,231,.3);padding:8px 0;border-radius:0;outline:none}
+form select option{color:#111}
+form input:focus,form textarea:focus,form select:focus{border-color:#d49a72}
+form button{justify-self:start;font:inherit;font-weight:500;background:var(--corten);color:#fff;border:0;border-radius:6px;padding:13px 22px;cursor:pointer}
+form button:hover{background:#934923}
+footer{background:var(--ink);color:rgba(240,238,231,.5);font-size:14px;padding:24px 0 80px;border-top:1px solid var(--lineD)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.toast{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--text);color:var(--paper);padding:13px 17px;border-radius:6px;font-size:15px;max-width:340px;opacity:0;visibility:hidden;transition:.4s}
+.toast.on{opacity:1;visibility:visible}
+.mm{position:fixed;left:12px;bottom:12px;z-index:60;background:rgba(17,17,17,.9);color:#fff;font:600 12px/1.2 system-ui,sans-serif;padding:8px 12px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.22)}
+@media(max-width:900px){
+ .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);color:var(--text);padding:4px 22px 16px;border-bottom:1px solid var(--line)}
+ .nav.open{display:flex}.nav a{padding:12px 0;border-bottom:1px solid var(--line)}.nav .cta{margin-top:10px;text-align:center}
+ .burger{display:block}.brand span{display:none}
+ .walk{height:380vh}
+ .intro,.ct{grid-template-columns:1fr}
+ .intro .facts{grid-template-columns:1fr;gap:14px}
+ .proj{grid-template-columns:1fr}.proj figure:first-child .im{min-height:0;aspect-ratio:4/5}
+ .head{flex-direction:column;align-items:start}
+ .steps{grid-template-columns:1fr 1fr}.steps div{padding:20px 14px 14px 0!important;border-left:0!important;border-bottom:1px solid var(--lineD)}
+ .price div{grid-template-columns:1fr;gap:6px}
+ .rv{grid-template-columns:1fr}
+ .c1{top:16vh}.c3{top:14vh}
+ .hint{bottom:64px}
+ .shade{background:linear-gradient(180deg,rgba(10,12,9,.66),rgba(10,12,9,.1) 46%,rgba(10,12,9,.1) 60%,rgba(10,12,9,.55))}
+}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <a class="brand" href="#">Hana Podzimková<span>zahradní architektka</span></a>
+  <button class="burger" id="burger" aria-expanded="false">Menu</button>
+  <nav><ul class="nav" id="nav">
+    <li><a href="#realizace">Realizace</a></li>
+    <li><a href="#postup">Postup</a></li>
+    <li><a href="#ceny">Ceny</a></li>
+    <li><a class="cta" href="#kontakt">Domluvit konzultaci</a></li>
+  </ul></nav>
+</header>
+
+<section class="walk" id="walk" aria-label="Procházka zahradou od branky k terase">
+  <div class="stage" id="stage">
+    <img class="poster" src="poster.jpg" alt="Vstup do moderní zahrady přes cortenovou branku v živém plotě, za ní rodinný dům">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <div class="cap c1" data-in="-1" data-out="0.16"><h1>Zahrady k rodinným domům</h1><p>Navrhuji a stavím moderní zahrady v Říčanech a okolí Prahy. Od první procházky po poslední trvalku.</p></div>
+    <div class="cap c2" data-in="0.42" data-out="0.66" style="opacity:0"><h2>Večer se zahrada rozsvítí.</h2><p>Osvětlení navrhuji spolu s rostlinami, ne až dodatečně. Cesta, stromy i terasa mají své světlo.</p></div>
+    <div class="cap c3" data-in="0.86" data-out="2" style="opacity:0"><h2>Takhle může vypadat i ta Vaše.</h2><p>Na první konzultaci projdeme pozemek a řekneme si, co je možné.</p><a href="#kontakt">Domluvit konzultaci</a></div>
+    <div class="hint" id="hint"><span class="mouse"></span>Projděte se zahradou</div>
+    <div class="track"><i id="bar"></i></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap intro">
+    <h2>Ateliér</h2>
+    <div>
+      <p class="lead">Navrhuji zahrady, které jsou hezké celý rok a nepotřebují každý víkend sekat a zalévat. Kamenné plochy, travní trvalky, stromy s vícero kmeny a světlo, které zahradu večer promění.</p>
+      <div class="facts">
+        <div><b>140+</b><span>navržených zahrad od roku 2011</span></div>
+        <div><b>3D</b><span>průchod každým návrhem, ve dne i večer</span></div>
+        <div><b>1 člověk</b><span>od skici po předání, bez přeposílání</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="realizace" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Realizace</h2><p>Každá zahrada vzniká pro konkrétní dům a způsob života. Tři z posledních let.</p></div>
+    <div class="proj">
+      <figure><div class="im"><img src="https://images.unsplash.com/photo-1762811054947-605b20298615?auto=format&fit=crop&w=1400&q=78" alt="Večerně nasvícená kamenná cesta k modernímu domu" loading="lazy"></div><figcaption><h3>Vila pod lesem</h3><p>Mukařov · 1 400 m² · 2024. Kamenné desky od branky ke vstupu, buxusy, trávy a světlo v obrubách.</p></figcaption></figure>
+      <figure><div class="im"><img src="https://images.unsplash.com/photo-1633330948542-0b3bdeefcdb3?auto=format&fit=crop&w=900&q=78" alt="Terasa v malém atriu" loading="lazy"></div><figcaption><h3>Terasa v atriu</h3><p>Praha 10 · 90 m² · 2024. Malý prostor, posezení pro šest, habrová stěna.</p></figcaption></figure>
+      <figure><div class="im"><img src="https://images.unsplash.com/photo-1783125127199-860da9744dcc?auto=format&fit=crop&w=900&q=78" alt="Zahrada u novostavby s bazénem" loading="lazy"></div><figcaption><h3>Zahrada u novostavby</h3><p>Strančice · 1 600 m² · 2025. Terasa kolem bazénu, trávy v cortenových truhlících.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="postup">
+  <div class="wrap">
+    <div class="head"><h2>Jak spolu postupujeme</h2><p>Od první schůzky po hotovou zahradu obvykle uplynou tři až šest měsíců. Nejlepší je začít v zimě.</p></div>
+    <div class="steps">
+      <div><span class="when">týden 1</span><b>Schůzka na zahradě</b><p>Poznám pozemek, dům i Vás. Zaměříme, co zůstane a co půjde pryč.</p></div>
+      <div><span class="when">týden 3</span><b>Návrh a 3D průchod</b><p>Dvě varianty a procházka zahradou ve dne i večer, jako tahle nahoře.</p></div>
+      <div><span class="when">týden 6</span><b>Prováděcí plán</b><p>Osazovací plán, rozpočet a harmonogram. Nic Vás nepřekvapí.</p></div>
+      <div><span class="when">jaro</span><b>Realizace</b><p>Stavba, výsadba a osvětlení. Předám zahradu i s návodem na péči.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ceny">
+  <div class="wrap">
+    <div class="head"><h2>Ceny</h2><p>Můžete začít jen konzultací, nebo nechat celou zahradu na mně.</p></div>
+    <div class="price">
+      <div><h3>Konzultace na místě</h3><p>Projdeme pozemek, odcházíte s poznámkami a jasným dalším krokem.</p><strong>1 800 Kč</strong></div>
+      <div><h3>Návrh a 3D průchod</h3><p>Studie, osazovací plán, seznam rostlin a procházka zahradou ve dne i večer.</p><strong>od 14 000 Kč</strong></div>
+      <div><h3>Realizace na klíč</h3><p>Dlažby, záhony, osvětlení i závlaha s prověřenou partou zahradníků.</p><strong>podle rozsahu</strong></div>
+      <div><h3>Péče během roku</h3><p>Jaro, začátek léta, podzim a zimní řez.</p><strong>4 návštěvy ročně</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv">
+      <blockquote><p>„Večer rozsvítíme cestu a stromy a nechce se nám domů. Přesně taková zahrada k novostavbě, jakou jsme chtěli.“</p><cite>Jitka a Pavel<span>zahrada u novostavby, Strančice</span></cite></blockquote>
+      <blockquote><p>„Myslel jsem, že na 90 metrech se nedá nic vymyslet. Paní Podzimková nás přesvědčila o opaku.“</p><cite>Tomáš<span>atrium u řadového domu, Praha 10</span></cite></blockquote>
+      <blockquote><p>„3D průchod nám ukázal zahradu dřív, než se kopalo. Výsledek vypadá přesně tak, jen je ještě hezčí.“</p><cite>Kateřina<span>vila pod lesem, Mukařov</span></cite></blockquote>
+    </div>
+    <p class="small" style="margin-top:24px">Ukázkové recenze pro účely vzorového webu.</p>
+  </div>
+</section>
+
+<section class="sec dark" id="kontakt">
+  <div class="wrap ct">
+    <div>
+      <h2>Napište mi pár vět o své zahradě.</h2>
+      <p style="margin-top:18px;color:rgba(240,238,231,.7);max-width:40ch">Ozývám se do dvou pracovních dnů. Na jaře bývá plno, proto je dobré se domluvit už v zimě.</p>
+      <dl>
+        <dt>Telefon</dt><dd>+420 123 456 789</dd>
+        <dt>E-mail</dt><dd>hana@zahrady-podzimkova.cz</dd>
+        <dt>Ateliér</dt><dd>Říčany u Prahy</dd>
+        <dt>Kdy</dt><dd>Po–Čt 8–16, schůzky na zahradě i v sobotu</dd>
+      </dl>
+    </div>
+    <form id="form">
+      <label>Jméno<input required autocomplete="name"></label>
+      <label>E-mail nebo telefon<input required></label>
+      <label>Velikost zahrady<select><option>do 300 m²</option><option>300–800 m²</option><option>800–2 000 m²</option><option>větší</option></select></label>
+      <label>O zahradě<textarea rows="4"></textarea></label>
+      <button type="submit">Odeslat</button>
+    </form>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Hana Podzimková · zahradní architektka</span><span>Fiktivní firma, ukázkový web</span></div></footer>
+<div class="toast" id="toast"></div>
+<a class="mm" href="https://marikmedia.cz/">Ukázkový web · fiktivní firma · vytvořil Marik Media</a>
+
+<script>
+const $=s=>document.querySelector(s);
+$('#burger').onclick=()=>{const n=$('#nav');n.classList.toggle('open');$('#burger').setAttribute('aria-expanded',n.classList.contains('open'))};
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')));
+$('#form').addEventListener('submit',e=>{e.preventDefault();const t=$('#toast');t.textContent='Tohle je ukázkový web, formulář nic neodesílá.';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3800)});
+</script>
+<script type="module">
+const walk=document.getElementById('walk'),stage=document.getElementById('stage'),cv=document.getElementById('gl'),bar=document.getElementById('bar'),hint=document.getElementById('hint'),top=document.getElementById('top');
+const caps=[...document.querySelectorAll('.cap')].map(el=>({el,a:+el.dataset.in,b:+el.dataset.out}));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse=matchMedia('(pointer: coarse)').matches;
+const low=coarse||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
+
+function scrollP(){const r=walk.getBoundingClientRect(),h=walk.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/h))}
+let target=scrollP(),cur=target;
+function overlay(p){
+  bar.style.transform=`scaleX(${p})`;
+  hint.style.opacity=Math.max(0,1-p*14);
+  for(const c of caps){const fi=c.a<0?1:Math.min(1,Math.max(0,(p-c.a)/0.05)),fo=Math.min(1,Math.max(0,(c.b-p)/0.05));const o=Math.min(fi,fo);c.el.style.opacity=o;c.el.style.transform=`translateY(${(1-o)*14}px)`}
+}
+function onScroll(){target=scrollP();top.classList.toggle('solid',walk.getBoundingClientRect().bottom<70)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();overlay(cur);
+
+let g=null;
+try{
+  const {createGarden}=await import('./garden.min.js');
+  g=createGarden(cv,{low});
+}catch(e){console.warn('3D nelze spustit, zůstává obrázek',e)}
+if(g){
+  // resolution: native up to 4K pixels, lowered automatically if the device can't keep up
+  const maxPR=low?1.5:2, maxPix=3840*2160;
+  let pr=1;
+  function fit(){const w=stage.clientWidth,h=stage.clientHeight;pr=Math.min(devicePixelRatio||1,maxPR,Math.sqrt(maxPix/(w*h)));pr=Math.min(pr,scale*(devicePixelRatio||1));g.resize(w,h,Math.max(0.6,pr))}
+  let scale=1;fit();addEventListener('resize',fit);
+  let visible=true;new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)loop.last=performance.now()}).observe(walk);
+  let ft=[],first=true,t0=performance.now();
+  function loop(now){
+    requestAnimationFrame(loop);
+    if(!visible||document.hidden)return;
+    const dt=Math.min(0.1,(now-(loop.last||now))/1000);loop.last=now;
+    // critically damped follow of the scroll position: wheel steps turn into one continuous glide
+    cur+=(target-cur)*(reduce?1:1-Math.exp(-dt*5.5));
+    if(Math.abs(target-cur)<1e-5)cur=target;
+    g.setProgress(cur);g.render(reduce?0:(now-t0)/1000);overlay(cur);
+    if(first){first=false;stage.classList.add('live')}
+    ft.push(dt);if(ft.length===50){const avg=ft.reduce((a,b)=>a+b)/50;ft=[];
+      if(avg>0.026&&scale>0.5){scale*=0.85;fit()}else if(avg<0.013&&scale<1){scale=Math.min(1,scale/0.9);fit()}}
+  }
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
