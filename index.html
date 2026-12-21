@@ -477,6 +477,12 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
  .s.open .pv-h{display:block;grid-column:1/-1;margin:.4rem 0 -.3rem;color:var(--act)}
  .s-more,.s .btn{touch-action:manipulation}
 }
+.cal{grid-template-columns:1fr;max-width:620px}
+.cal-o{border-top:1px solid #3a3d44}
+.cal-o .dt{font-size:.76rem;color:var(--ink2)}.cal-o .dt td{padding:5px 12px}.cal-o .dt td.n{font-weight:600;color:var(--ink2)}
+.cal-p{margin:0;padding:10px 12px 0;font-size:.82rem;color:var(--ink2);line-height:1.45}.cal-p b{color:var(--ink);font-weight:700}
+@media(max-width:600px){.cal .dt{display:table}}
+@media(min-width:861px){.cal{max-width:none}.cal-f{display:grid;grid-template-columns:1fr 1fr}.cal-f>.dh{grid-column:1/-1}.cal-o{border-top:0;border-left:1px solid #3a3d44;display:flex;flex-direction:column}.cal-o .cal-b{margin-top:auto}}
 @keyframes pvIn{from{opacity:0;transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){.s.open .pv{animation:none}}
 </style>
@@ -686,12 +692,11 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
               <div class="cal-st"><span>Střešní okna <small>14 900 Kč/ks</small></span><span class="st"><button type="button" id="clM" aria-label="Ubrat okno">−</button><b id="clW">1</b><button type="button" id="clP" aria-label="Přidat okno">+</button></span></div>
             </fieldset>
           </div>
-        </div>
-        <div class="dp cal-o"><div class="dh">Orientační cena <small>bez DPH</small></div>
-          <table class="dt"><tbody id="clRows"></tbody></table>
-          <div class="cal-t"><span>Celkem</span><b id="clSum">0 Kč</b></div>
-          <p class="cal-d" id="clDays"></p>
-          <div class="cal-b"><button type="button" class="btn" id="clSend">Poslat poptávku</button><p id="clOk" hidden>Hotovo. Poptávka i s výpočtem by teď přišla firmě do e-mailu a zapsala se do tabulky zakázek.</p></div>
+          <div class="cal-o">
+            <table class="dt"><tbody id="clRows"></tbody></table>
+            <p class="cal-p">Celkem za střechu u Střech Novák (ukázkové ceny, bez DPH): <b id="clSum">0 Kč</b>. <span id="clDays"></span></p>
+            <div class="cal-b"><button type="button" class="btn" id="clSend">Poslat poptávku</button><p id="clOk" hidden>Hotovo. Poptávka i s výpočtem by teď přišla firmě do e-mailu a zapsala se do tabulky zakázek.</p></div>
+          </div>
         </div>
       </div>
       <p class="dmN">Ukázková data, nic se neodesílá. Skutečný nástroj postavíme podle Vašich cen a postupů a napojíme ho třeba na Vaši Google tabulku.</p>
