@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kadeřnictví Gáby &amp; Andy · Kolín, Na Hradbách · návrh webu</title>
+<meta name="description" content="Kadeřnictví Gáby & Andy v Kolíně. Pánské střihy, holení břitvou, dámské střihy, melír, AirTouch, balayage a diagnostika vlasů kamerou.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HairSalon","name":"Kadeřnictví Gáby & Andy","address":{"@type":"PostalAddress","streetAddress":"Na Hradbách 93","addressLocality":"Kolín","addressCountry":"CZ"},"telephone":["+420606272007","+420607968569"],"email":"ajkalaura@seznam.cz","openingHours":["Mo-Fr 09:00-18:00"],"employee":[{"@type":"Person","name":"Gabriela Mertlová"},{"@type":"Person","name":"Andrea Vojtíšková"}]}
+</script>
+<style>
+:root{--bg:#F5F1EA;--ink:#191A1C;--sun:#F2C14E;--sky:#BCD3E3;--mut:#55585E;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.1;font-weight:700}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-family:Unbounded;font-weight:700;font-size:19px;text-decoration:none}
+.logo span{background:var(--sun);padding:0 6px;margin:0 2px}
+.top a.c{font-weight:800;text-decoration:none;border:2px solid var(--ink);padding:8px 14px;border-radius:40px}
+.top a.c:hover{background:var(--ink);color:var(--bg)}
+.hero{padding:40px 0 56px}
+.hero h1{font-size:clamp(34px,6.4vw,72px);max-width:900px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--sun) 58%)}
+.hero p{max-width:600px;margin-top:18px;font-size:19px;color:var(--mut)}
+/* chooser */
+.pick{background:var(--ink);color:var(--bg);border-radius:28px;padding:34px 30px;margin-top:34px}
+.pick h2{font-size:clamp(20px,2.6vw,26px);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font:inherit;font-weight:700;font-size:15px;border:2px solid #4A4D52;background:transparent;color:var(--bg);padding:9px 16px;border-radius:40px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.chip:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.ans{margin-top:20px;min-height:52px;font-size:18px}
+.ans b{color:var(--sun)}
+/* chairs */
+section{padding:64px 0}
+.k{font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+h2.big{font-size:clamp(26px,4vw,42px);margin-bottom:28px}
+.chairs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.chair{background:var(--card);border-radius:24px;padding:28px;position:relative;transition:box-shadow .25s,transform .25s;border:2px solid transparent}
+.chair.on{border-color:var(--ink);transform:translateY(-4px);box-shadow:0 14px 30px rgba(25,26,28,.12)}
+.ini{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:Unbounded;font-weight:700;font-size:22px;margin-bottom:16px}
+.g .ini{background:var(--sky)}.a .ini{background:var(--sun)}
+.chair h3{font-size:22px}
+.chair .role{color:var(--mut);margin:4px 0 16px}
+.chair ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.chair li{background:var(--bg);padding:6px 12px;border-radius:30px;font-size:15px;font-weight:600}
+.chair .also{margin-top:14px;font-size:15px;color:var(--mut)}
+.chair a.t{display:inline-block;margin-top:18px;font-weight:800;text-decoration:none;border-bottom:3px solid var(--sun)}
+/* diag */
+.diag{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:center}
+.lens{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff 0 18%,var(--sky) 18.5% 40%,#fff 40.5% 43%,var(--ink) 43.5% 100%);position:relative;max-width:360px;width:100%;margin:0 auto}
+.lens:after{content:"";position:absolute;inset:30%;border-radius:50%;background:repeating-linear-gradient(115deg,#6B4A2E 0 3px,#8A6440 3px 6px,#C49A6C 6px 8px);opacity:.9}
+.diag p{color:var(--mut);margin-top:12px}
+.steps{list-style:none;margin-top:20px;counter-reset:s}
+.steps li{counter-increment:s;padding:10px 0 10px 46px;position:relative;border-top:1px solid #DDD6CA}
+.steps li:before{content:counter(s);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px}
+/* contact */
+.ct{background:var(--sun);border-radius:28px;padding:36px 30px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px}
+.ct h2{font-size:clamp(24px,3.4vw,36px)}
+.ct dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+.ct dt{font-weight:800}
+.ct .tels a{display:block;font-family:Unbounded;font-weight:700;font-size:20px;text-decoration:none;margin-top:8px}
+footer{padding:26px 0 40px;font-size:14px;color:var(--mut)}
+@media (max-width:780px){.chairs,.diag,.ct{grid-template-columns:1fr}.pick{padding:26px 20px}.lens{max-width:240px}}
+@media (prefers-reduced-motion:reduce){.chair{transition:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<header class="top"><a class="logo" href="#">Gáby<span>&amp;</span>Andy</a><a class="c" href="#kontakt">Objednat se</a></header>
+
+<div class="hero">
+ <h1>Dvě křesla na Hradbách. <em>Každé umí něco jiného.</em></h1>
+ <p>Gabriela a Andrea stříhají v Kolíně dámy, pány i děti. Řekněte nám, co potřebujete, a hned uvidíte, ke komu se objednat.</p>
+ <div class="pick" aria-live="polite">
+  <h2>Co si přejete?</h2>
+  <div class="chips" role="group" aria-label="Vyberte službu">
+   <button class="chip" data-who="g" data-txt="Holení břitvou dělá <b>Gabriela</b>. Zavolejte jí na 607 968 569.">Holení břitvou</button>
+   <button class="chip" data-who="ga" data-txt="Úpravu vousů zvládnou <b>obě</b>, holení břitvou jen Gabriela.">Úprava vousů</button>
+   <button class="chip" data-who="ga" data-txt="Pánský i dětský střih stříhají <b>Gabriela i Andrea</b>.">Pánský nebo dětský střih</button>
+   <button class="chip" data-who="ga" data-txt="Dámský střih udělají <b>obě</b>, na barvy je specialistka Andrea.">Dámský střih</button>
+   <button class="chip" data-who="a" data-txt="Melír, AirTouch i balayage dělá <b>Andrea</b>. Volejte 606 272 007.">Melír, AirTouch, balayage</button>
+   <button class="chip" data-who="a" data-txt="Prodlužování vlasů a nanotape má na starosti <b>Andrea</b>.">Prodloužení vlasů</button>
+   <button class="chip" data-who="a" data-txt="Diagnostiku kamerou a čištění malibuC dělá <b>Andrea</b>.">Diagnostika vlasů</button>
+  </div>
+  <div class="ans" id="ans">Vyberte službu a ukážeme Vám, kdo Vás obslouží.</div>
+ </div>
+</div>
+</div>
+
+<section id="tym"><div class="w">
+ <div class="k">Kdo Vás ostříhá</div>
+ <h2 class="big">Gabriela a Andrea</h2>
+ <div class="chairs">
+  <article class="chair g" id="c-g">
+   <div class="ini">G</div><h3>Gabriela Mertlová</h3><p class="role">Pánské střihy a holení</p>
+   <ul><li>Pánský střih</li><li>Úprava vousů</li><li>Holení břitvou</li></ul>
+   <p class="also">Stříhá i dámy a děti.</p>
+   <a class="t" href="tel:+420607968569">607 968 569</a>
+  </article>
+  <article class="chair a" id="c-a">
+   <div class="ini">A</div><h3>Andrea Vojtíšková</h3><p class="role">Dámské střihy a barvy</p>
+   <ul><li>Melír</li><li>AirTouch</li><li>Balayage</li><li>Zesvětlení</li><li>Čištění malibuC</li><li>Diagnostika kamerou</li><li>Prodlužování, nanotape</li></ul>
+   <p class="also">Stříhá i pány a upraví vousy.</p>
+   <a class="t" href="tel:+420606272007">606 272 007</a>
+  </article>
+ </div>
+</div></section>
+
+<section><div class="w diag">
+ <div class="lens" role="img" aria-label="Ilustrace: detail vlasu pod kamerou"></div>
+ <div>
+  <div class="k">Diagnostika vlasů</div>
+  <h2 class="big" style="margin-bottom:0">Nejdřív se podíváme, pak barvíme</h2>
+  <p>Než Andrea sáhne po barvě, prohlédne Vaše vlasy a pokožku speciální kamerou. Uvidíte na vlastní oči, v jakém jsou stavu, a společně vyberete, co jim prospěje.</p>
+  <ol class="steps"><li>Kamera ukáže vlas i pokožku zblízka.</li><li>Domluvíte se na barvě a péči.</li><li>Když je třeba, vlasy nejdřív vyčistí malibuC.</li></ol>
+ </div>
+</div></section>
+
+<section id="kontakt"><div class="w">
+ <div class="ct">
+  <div><h2>Na Hradbách 93, Kolín</h2>
+   <dl style="margin-top:16px"><dt>Po–Pá</dt><dd>9:00–18:00</dd><dt>So–Ne</dt><dd>na objednání</dd><dt>E-mail</dt><dd><a href="mailto:ajkalaura@seznam.cz">ajkalaura@seznam.cz</a></dd></dl></div>
+  <div class="tels"><b>Zavolejte přímo do křesla</b>
+   <a href="tel:+420607968569">Gabriela 607 968 569</a>
+   <a href="tel:+420606272007">Andrea 606 272 007</a></div>
+ </div>
+</div></section>
+
+<footer><div class="w">Ukázka návrhu webu pro Kadeřnictví Gáby &amp; Andy · připravil marikmedia.cz</div></footer>
+
+<script>
+(function(){
+ var chips=document.querySelectorAll('.chip'),ans=document.getElementById('ans'),g=document.getElementById('c-g'),a=document.getElementById('c-a');
+ chips.forEach(function(c){c.setAttribute('aria-pressed','false');c.addEventListener('click',function(){
+  chips.forEach(function(x){x.setAttribute('aria-pressed','false')});c.setAttribute('aria-pressed','true');
+  ans.innerHTML=c.dataset.txt;var w=c.dataset.who;g.classList.toggle('on',w.indexOf('g')>-1);a.classList.toggle('on',w.indexOf('a')>-1);
+ })});
+})();
+</script>
+</body>
+</html>
