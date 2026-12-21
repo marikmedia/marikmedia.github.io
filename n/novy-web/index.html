@@ -432,6 +432,23 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
 .pv-list b{font-size:1.05rem}.pv-list span{color:var(--ink2);font-size:.95rem}
 #seo{background:var(--paper)}#automatizace{background:var(--band)}#aplikace{background:var(--paper)}#ukazky{background:var(--band)}#weby{background:var(--paper)}#videa{background:var(--band)}#kontakt{background:var(--paper)}#recenze{background:var(--band)}#faq{background:var(--paper)}.reach{background:var(--band)}
 @media (hover:hover) and (min-width:1100px){.pv-s{bottom:auto}}
+.pv-seo{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.pv-seo img{display:block;width:100%;height:auto;border-radius:4px}
+.seo-ex{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:2.2rem 0 1.4rem}.seo-ex img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}.seo-ex p{grid-column:1/-1;margin:0;color:var(--ink2);font-size:.9rem}
+@media (max-width:620px){.pv-seo,.seo-ex{grid-template-columns:1fr}}
+.zm{cursor:zoom-in;position:relative;display:block}
+.zm:after{content:"";position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;background:rgba(20,21,24,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ECEAE4' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") center/15px no-repeat;pointer-events:none;opacity:.85;transition:opacity .15s}
+.zm:hover:after,.zm:focus-visible:after{opacity:1}
+.reels figure.zm:after{top:auto;right:auto;left:50%;top:calc(50% - 2.2rem);width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(20,21,24,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5l12 7-12 7z' fill='%23FFD60A'/%3E%3C/svg%3E") 55% 50%/26px no-repeat}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(8,9,11,.86);display:flex;align-items:center;justify-content:center;padding:56px 16px 24px;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb-f{margin:0;cursor:auto;max-width:min(92vw,1000px);animation:lbIn .2s cubic-bezier(.2,.7,.2,1)}
+@keyframes lbIn{from{opacity:0;transform:scale(.96)}}
+.lb-m video,.lb-m img{display:block;max-width:min(92vw,1000px);max-height:76vh;width:auto;height:auto;border-radius:6px;background:#000}
+.lb-m video.w{width:min(92vw,1000px,121.6vh);aspect-ratio:16/10}
+.lb-m video.t{height:min(76vh,163vw);aspect-ratio:9/16}
+.lb-c{color:var(--ink2);font-size:.92rem;margin-top:.7rem;text-align:center}
+.lb-x{position:fixed;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #3a3d44;background:var(--card);color:var(--ink);font-size:1.6rem;line-height:1;cursor:pointer}
+.lb-x:hover{background:var(--ink);color:var(--paper)}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("in")</script>
 </head>
@@ -470,16 +487,14 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
     <h2 class="svc-h">Jak Vám můžeme pomoct?</h2>
     <ol class="svc">
       <li class="s" id="s-seo">
-        <div class="s-t"><h3>SEO &amp; GEO</h3><p>Aby Vás zákazníci našli v Googlu i v odpovědích ChatGPT a Gemini. Web nastavíme tak, aby vyhledávače i AI přesně věděly, co děláte a kde.</p></div>
+        <div class="s-t"><h3>SEO &amp; GEO</h3><p>Aby Vás zákazníci našli, když hledají v Googlu nebo se zeptají ChatGPT. Upravíme web a profil na Google Mapách tak, aby Vás vyhledávače i AI doporučily lidem, kteří zrovna hledají to, co nabízíte.</p></div>
         <div class="s-a"><button type="button" class="s-more" aria-expanded="false" aria-controls="pv-seo">Ukázky</button><a class="btn" href="#poptavka" data-sluzba="SEO a GEO">Chci se ozvat</a></div>
         <div class="pv pv-s" id="pv-seo">
-          <p class="pv-k">Co pro Vás nastavíme</p>
-          <ol class="pv-list">
-            <li><b>Google</b><span>Rychlost, mobil, nadpisy, mapa webu a popisky, které lidé uvidí ve výsledcích.</span></li>
-            <li><b>Profil firmy na Google Mapách</b><span>Kategorie, otevírací doba, fotky a služby, aby Vás našli i v okolí.</span></li>
-            <li><b>ChatGPT, Gemini a další AI</b><span>Strukturovaná data a jasné texty, ze kterých AI pozná, komu Vás doporučit.</span></li>
-            <li><b>Texty podle hledání</b><span>Slova, která zákazníci opravdu píšou do vyhledávače.</span></li>
-          </ol>
+          <div class="pv-seo">
+            <a href="#seo"><img data-lsrc="/ukazky-nahledy/seo-google-640.webp" data-full="/ukazky-nahledy/seo-google.webp" width="640" height="520" alt="Ilustrační ukázka: na dotaz zámečník centrum Liberec je fiktivní Zámečnictví Kotva první v mapě i ve výsledcích Googlu" loading="lazy"></a>
+            <a href="#seo"><img data-lsrc="/ukazky-nahledy/seo-chatgpt-640.webp" data-full="/ukazky-nahledy/seo-chatgpt.webp" width="640" height="520" alt="Ilustrační ukázka: ChatGPT na dotaz na zámečníka v centru Liberce doporučí fiktivní Zámečnictví Kotva" loading="lazy"></a>
+          </div>
+          <p class="pv-k">Ilustrační ukázka s fiktivní firmou. Zákazník hledá zámečníka v centru Liberce v Googlu i v ChatGPT a v obou najde jako první Vás.</p>
           <p class="pv-c"><a href="#seo">Víc o SEO &amp; GEO</a></p>
         </div>
       </li>
@@ -545,15 +560,20 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
     <div class="au">
       <div class="au-l">
         <p class="big">Ať Vás zákazník najde dřív než konkurenci.</p>
-        <p>SEO je péče o to, jak Vás najde Google. GEO je totéž pro AI asistenty jako ChatGPT nebo Gemini, kterých se lidé čím dál častěji ptají, koho si mají objednat.</p>
+        <p>Když lidé shánějí firmu, napíšou to do Googlu, nebo se čím dál častěji zeptají ChatGPT. Většina z nich pak osloví jednu z prvních firem, které uvidí. Naším úkolem je, aby mezi nimi byla ta Vaše.</p>
         <p class="muted">Pozici ve výsledcích nemůže poctivě zaručit nikdo. Nastavíme ale všechno, co ji ovlivňuje, a ukážeme Vám, co jsme změnili.</p>
       </div>
       <dl class="au-r">
-        <div><dt>Technické SEO</dt><dd>Rychlý web, správné nadpisy, mapa webu a popisky ve výsledcích hledání.</dd></div>
-        <div><dt>Google Mapy</dt><dd>Úplný profil firmy, aby Vás našli lidé ve Vašem okolí.</dd></div>
-        <div><dt>AI vyhledávače</dt><dd>Strukturovaná data a texty, ze kterých ChatGPT a Gemini poznají, co nabízíte.</dd></div>
-        <div><dt>Texty podle hledání</dt><dd>Píšeme slovy, která zákazníci opravdu hledají.</dd></div>
+        <div><dt>SEO = Google</dt><dd>Upravíme web a profil firmy na Google Mapách, aby Google přesně věděl, co děláte a kde. Pak Vás ukáže lidem, kteří hledají třeba „zámečník Liberec“.</dd></div>
+        <div><dt>GEO = umělá inteligence</dt><dd>ChatGPT nebo Gemini neodpoví seznamem odkazů, ale doporučí jednu nebo dvě firmy. Připravíme web tak, aby mu AI rozuměla a doporučila právě Vás.</dd></div>
+        <div><dt>Co konkrétně uděláme</dt><dd>Zrychlíme web, doplníme texty slovy, která zákazníci opravdu hledají, vyplníme profil na Mapách a přidáme na web jasné údaje o firmě, kterým rozumí vyhledávače i AI.</dd></div>
+        <div><dt>Co z toho budete mít</dt><dd>Víc lidí, kteří Vás najdou sami ve chvíli, kdy Vaši službu potřebují. Bez placené reklamy, která skončí, jakmile ji přestanete platit.</dd></div>
       </dl>
+    </div>
+    <div class="seo-ex">
+      <a href="/ukazky-nahledy/seo-google.webp"><img src="/ukazky-nahledy/seo-google-640.webp" data-full="/ukazky-nahledy/seo-google.webp" width="640" height="520" loading="lazy" alt="Ilustrační ukázka: na dotaz zámečník centrum Liberec je fiktivní Zámečnictví Kotva první v mapě i ve výsledcích Googlu"></a>
+      <a href="/ukazky-nahledy/seo-chatgpt.webp"><img src="/ukazky-nahledy/seo-chatgpt-640.webp" data-full="/ukazky-nahledy/seo-chatgpt.webp" width="640" height="520" loading="lazy" alt="Ilustrační ukázka: ChatGPT na dotaz na zámečníka v centru Liberce doporučí fiktivní Zámečnictví Kotva"></a>
+      <p>Ilustrační ukázka s fiktivní firmou: takhle Vás po úpravách může najít zákazník, který hledá zámečníka v centru Liberce.</p>
     </div>
     <p><a class="btn" href="#poptavka" data-sluzba="SEO a GEO">Chci se ozvat</a></p>
   </div>
@@ -740,9 +760,9 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
       <p><a class="btn" href="#poptavka" data-sluzba="Videa a grafika">Chci ukázku videa zdarma</a></p>
     </div>
     <div class="reels">
-      <figure><video src="/videa/v2/kavamonro.mp4" data-poster="/videa/v2/kavamonro.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro pražírnu Káva Monro" title="Krátké prodejní video pro pražírnu Káva Monro"></video><figcaption><b>Káva Monro</b> pražírna kávy</figcaption></figure>
-      <figure><video src="/videa/v2/mircinamydla.mp4" data-poster="/videa/v2/mircinamydla.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro Mirčina mýdla" title="Krátké prodejní video pro Mirčina mýdla"></video><figcaption><b>Mirčina mýdla</b> ruční mýdla</figcaption></figure>
-      <figure><video src="/videa/v2/naturescandles.mp4" data-poster="/videa/v2/naturescandles.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro Nature’s Candles" title="Krátké prodejní video pro Nature’s Candles"></video><figcaption><b>Nature’s Candles</b> svíčky</figcaption></figure>
+      <figure><video src="/videa/v2/kavamonro.mp4" data-poster="/videa/v2/kavamonro.jpg" playsinline preload="none" aria-label="Krátké prodejní video pro pražírnu Káva Monro" title="Krátké prodejní video pro pražírnu Káva Monro"></video><figcaption><b>Káva Monro</b> pražírna kávy</figcaption></figure>
+      <figure><video src="/videa/v2/mircinamydla.mp4" data-poster="/videa/v2/mircinamydla.jpg" playsinline preload="none" aria-label="Krátké prodejní video pro Mirčina mýdla" title="Krátké prodejní video pro Mirčina mýdla"></video><figcaption><b>Mirčina mýdla</b> ruční mýdla</figcaption></figure>
+      <figure><video src="/videa/v2/naturescandles.mp4" data-poster="/videa/v2/naturescandles.jpg" playsinline preload="none" aria-label="Krátké prodejní video pro Nature’s Candles" title="Krátké prodejní video pro Nature’s Candles"></video><figcaption><b>Nature’s Candles</b> svíčky</figcaption></figure>
     </div>
   </div>
   <div class="wrap graf">
@@ -814,7 +834,7 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
     <h2>Časté otázky</h2>
     <div>
 <details><summary>Co Marik Media dělá?</summary><p>Marik Media pomáhá firmám růst. Staráme se o to, aby Vás zákazníci našli v Googlu i v AI (SEO a GEO), automatizujeme opakovanou práci, vyvíjíme webové aplikace a nástroje na míru, tvoříme webové stránky a prodejní videa s grafikou. Služby jdou kombinovat.</p></details>
-<details><summary>Co je SEO a GEO?</summary><p>SEO je nastavení webu a profilu firmy tak, aby Vás lidé našli v Googlu. GEO dělá totéž pro AI asistenty jako ChatGPT nebo Gemini, aby Vás doporučili, když se jich někdo zeptá na firmu ve Vašem oboru. Pozici nikdo zaručit nemůže, nastavíme ale vše, co ji ovlivňuje.</p></details>
+<details><summary>Co je SEO a GEO?</summary><p>SEO znamená upravit web a profil firmy na Google Mapách tak, aby Vás lidé našli v Googlu, když hledají Vaši službu, třeba „zámečník Liberec“. GEO je totéž pro umělou inteligenci: když se někdo zeptá ChatGPT nebo Gemini, koho si objednat, AI doporučí Vaši firmu. Pozici nikdo zaručit nemůže, nastavíme ale vše, co ji ovlivňuje.</p></details>
 <details><summary>Co je webová aplikace nebo nástroj na míru?</summary><p>Nástroj, který běží v prohlížeči na počítači i v mobilu a dělá přesně to, co Vaše firma potřebuje: kalkulace ceny pro zákazníky, objednávky a rezervace, přehled zakázek a skladu nebo protokoly z terénu. Neplatíte měsíční licence za cizí software a data zůstávají ve Vašem účtu, například v Google tabulce.</p></details>
 <details><summary>Co je automatizace firemních procesů?</summary><p>Program na míru převezme opakovanou práci, kterou dnes zaměstnanci dělají ručně, například přepisování faktur a objednávek do tabulek. Nejdřív projdeme, co ve firmě děláte ručně, pak program vytvoříme a naučíme tým s ním pracovat. Konzultace je nezávazná.</p></details>
 <details><summary>Kolik stojí web na míru?</summary><p>Cenu stanovíme podle rozsahu webových stránek. Platíte jednorázově, bez měsíčních poplatků, hosting je zdarma.</p></details>
@@ -993,6 +1013,21 @@ window.mmPoster=sp;var vs=[].filter.call(document.querySelectorAll("video[data-p
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){sp(e.target);io.unobserve(e.target)}})},{rootMargin:"500px 0px"});vs.forEach(function(v){io.observe(v)});
 document.querySelectorAll(".s").forEach(function(li){var f=function(){li.querySelectorAll("video[data-poster]").forEach(sp);li.querySelectorAll("img[data-lsrc]").forEach(function(i){i.src=i.dataset.lsrc;i.removeAttribute("data-lsrc")})};li.addEventListener("mouseenter",f);li.addEventListener("focusin",f);var b=li.querySelector(".s-more");b&&b.addEventListener("click",f)})})();</script>
 
+<script>(function(){var Z=".pv a,.gal .shot,.reels figure,.graf-g figure,.seo-ex a";
+document.querySelectorAll(Z).forEach(function(e){if(!e.querySelector("video,img"))return;e.classList.add("zm");if(e.tagName!="A"){e.tabIndex=0;e.setAttribute("role","button")}e.setAttribute("aria-label",(cap(e)||"Ukázka")+" (zvětšit)")});
+var bg=document.createElement("div");bg.className="lb";bg.hidden=true;bg.setAttribute("role","dialog");bg.setAttribute("aria-modal","true");bg.setAttribute("aria-label","Zvětšená ukázka");
+bg.innerHTML='<figure class="lb-f"><div class="lb-m"></div><figcaption class="lb-c"></figcaption></figure><button type="button" class="lb-x" aria-label="Zavřít">\u00d7</button>';document.body.appendChild(bg);
+var M=bg.querySelector(".lb-m"),C=bg.querySelector(".lb-c"),X=bg.querySelector(".lb-x"),last=null;
+function cap(e){var f=e.closest("figure"),fc=f&&f.querySelector("figcaption");if(fc){var b=fc.querySelector("b"),t=fc.textContent.replace(/\s+/g," ").trim();if(b){var bt=b.textContent.trim(),r=t.replace(bt,"").trim();return r?bt+" \u2013 "+r:bt}return t}var sp=e.querySelector("span");if(sp)return sp.textContent.trim();var m=e.querySelector("img,video");return m?(m.getAttribute("alt")||m.getAttribute("aria-label")||""):""}
+function full(i){if(i.dataset.full)return i.dataset.full;var s=i.dataset.lsrc||i.getAttribute("src")||"";return s.replace("-600.webp","-1080.webp")}
+function open(e){var v=e.querySelector("video"),i=e.querySelector("img"),n,c=cap(e);M.textContent="";
+if(v){n=document.createElement("video");n.src=v.dataset.src||v.currentSrc||v.getAttribute("src");var p=v.dataset.poster||v.getAttribute("poster");if(p)n.poster=p;n.controls=true;n.playsInline=true;n.setAttribute("playsinline","");n.loop=true;n.preload="auto";n.className=v.closest(".reels,.pv-r")?"t":"w";n.setAttribute("aria-label",c);M.appendChild(n);var pr=n.play();pr&&pr.catch(function(){n.muted=true;n.play().catch(function(){})})}
+else{n=document.createElement("img");n.src=full(i);n.alt=i.getAttribute("alt")||"";M.appendChild(n)}
+C.textContent=c;last=document.activeElement;bg.hidden=false;document.documentElement.style.overflow="hidden";X.focus()}
+function close(){if(bg.hidden)return;M.textContent="";bg.hidden=true;document.documentElement.style.overflow="";last&&last.focus&&last.focus({preventScroll:true})}
+document.addEventListener("click",function(ev){var e=ev.target.closest&&ev.target.closest(".zm");if(!e||bg.contains(e))return;ev.preventDefault();open(e)});
+document.addEventListener("keydown",function(ev){if(ev.key=="Escape")close();else if((ev.key=="Enter"||ev.key==" ")&&ev.target.classList&&ev.target.classList.contains("zm")&&ev.target.tagName!="A"){ev.preventDefault();open(ev.target)}});
+X.addEventListener("click",close);bg.addEventListener("click",function(ev){if(ev.target==bg||ev.target==bg.firstChild)close()})})();</script>
 <script>document.querySelectorAll(".s-more").forEach(function(b){b.addEventListener("click",function(){var li=b.closest(".s"),o=li.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");b.textContent=o?"Skrýt ukázky":"Ukázky"})})</script>
 <script>(function(){var A=document.getElementById("clArea");if(!A)return;var W=1,f=function(n){return Math.round(n).toLocaleString("cs-CZ").replace(/\u00a0/g," ")+"\u00a0Kč"};
 function r(){var a=+A.value,k=document.querySelector("[name=clK]:checked"),rows=[[k.dataset.n+" ("+a+" m²)",a*k.value],["Montáž ("+a+" m²)",a*350]];
