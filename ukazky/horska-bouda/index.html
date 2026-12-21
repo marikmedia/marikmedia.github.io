@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Fotografie: Unsplash (unsplash.com), Unsplash License: volné použití vč. komerčního, bez nutnosti uvedení autora. -->
 <html lang="cs">
 <head>
 <meta charset="utf-8">
@@ -22,7 +23,10 @@ button,input,select{font:inherit;color:inherit}
 
 /* full screen scene */
 .scene{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#121a33;color:#fff}
-.scene svg,.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2}
+#ph{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;object-position:50% 40%;transform-origin:30% 40%;animation:kb 32s ease-in-out infinite alternate;will-change:transform}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.09) translate(-1%,-1%)}}
+.scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,20,36,.72) 0%,rgba(14,20,36,.35) 42%,rgba(14,20,36,0) 70%),linear-gradient(180deg,rgba(14,20,36,.45) 0%,rgba(14,20,36,0) 22%)}
 .win{animation:flick 7s infinite}
 .win.b{animation-duration:9s;animation-delay:-3s}
 .win.c{animation-duration:11s;animation-delay:-6s}
@@ -40,7 +44,7 @@ button,input,select{font:inherit;color:inherit}
 @media(max-width:760px){.nav nav a:not(.btn){display:none}}
 .title{position:absolute;z-index:3;left:clamp(20px,4vw,48px);top:clamp(110px,20vh,190px);max-width:560px}
 .title h1{font-size:clamp(52px,7.4vw,118px);line-height:.88;font-weight:900;letter-spacing:-.04em}
-.title p{margin:20px 0 26px;font-size:clamp(17px,1.5vw,20px);max-width:34ch;color:#d9def0}
+.title p{margin:20px 0 26px;font-size:clamp(17px,1.5vw,20px);max-width:34ch;color:#e6e9f3;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .title .row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .title .row a.l{font-weight:500;color:#fff}
 .wx{position:absolute;z-index:3;right:clamp(20px,4vw,48px);top:clamp(110px,20vh,190px);text-align:right;font-size:15px;color:#c9d0e6}
@@ -127,55 +131,14 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
 footer b{color:#fff;display:block;margin-bottom:6px}
 @media(max-width:760px){footer .cols{grid-template-columns:1fr}}
 .mm{position:fixed;left:12px;bottom:12px;z-index:30;font:600 12px/1 system-ui,sans-serif;background:#fff;color:#18223f;padding:8px 11px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-@media(prefers-reduced-motion:reduce){.win,.pool{animation:none}.lay{transition:none}}
+@media(prefers-reduced-motion:reduce){#ph{animation:none}}
+@media(max-width:760px){#ph{object-position:28% 40%}.scrim{background:linear-gradient(180deg,rgba(14,20,36,.75) 0%,rgba(14,20,36,.35) 45%,rgba(14,20,36,0) 70%)}}
 </style>
 </head>
 <body>
 <header class="scene" id="scene">
- <svg id="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <rect width="1600" height="900" fill="#121a33"/>
-  <rect y="300" width="1600" height="600" fill="#151e3b"/>
-  <rect y="430" width="1600" height="470" fill="#1a2444"/>
-  <rect y="500" width="1600" height="400" fill="#252c50"/>
-  <rect y="545" width="1600" height="355" fill="#3e3a63"/>
-  <rect y="585" width="1600" height="315" fill="#6e5876"/>
-  <g fill="#e8e6f2" opacity=".8"><circle cx="210" cy="120" r="1.6"/><circle cx="420" cy="70" r="1.2"/><circle cx="640" cy="160" r="1.4"/><circle cx="880" cy="90" r="1.1"/><circle cx="1010" cy="200" r="1.5"/><circle cx="1460" cy="110" r="1.3"/><circle cx="1530" cy="260" r="1"/><circle cx="330" cy="240" r="1"/><circle cx="760" cy="40" r="1.3"/></g>
-  <g class="lay" data-d="4"><circle cx="1290" cy="170" r="36" fill="#efe8d6"/><circle cx="1304" cy="160" r="33" fill="#141d38"/></g>
-  <g class="lay" data-d="8">
-   <polygon fill="#4d5886" points="0,640 180,480 300,550 470,380 600,505 760,330 900,470 1040,400 1200,520 1350,420 1500,505 1600,460 1600,900 0,900"/>
-   <g fill="#d7ddee"><polygon points="470,380 425,425 440,420 452,432 466,422 478,434 490,424 513,421"/><polygon points="760,330 718,376 733,370 745,382 760,372 772,384 786,374 802,372"/><polygon points="1040,400 990,425 1004,424 1015,433 1030,426 1044,434 1058,426 1074,425"/><polygon points="1350,420 1305,450 1318,448 1330,457 1345,450 1360,458 1374,450 1395,446"/><polygon points="180,480 145,511 158,508 170,516 184,509 197,515 212,499"/></g>
-  </g>
-  <g class="lay" data-d="14"><polygon fill="#2c3762" points="0,705 250,600 420,655 650,560 900,645 1150,585 1400,655 1600,612 1600,900 0,900"/></g>
-  <g class="lay" data-d="20" id="forest" fill="#121a33"></g>
-  <g class="lay" data-d="26">
-   <path fill="#e3e9f2" d="M0,770 C300,720 520,735 800,748 C1100,762 1300,720 1600,730 L1600,900 L0,900Z"/>
-   <path fill="#cdd6e5" d="M0,840 C420,800 760,830 1050,822 C1300,815 1480,800 1600,808 L1600,900 L0,900Z"/>
-   <ellipse class="pool" cx="1065" cy="770" rx="70" ry="12" fill="#ffd38a"/>
-   <ellipse class="pool" cx="1235" cy="770" rx="70" ry="12" fill="#ffd38a"/>
-   <!-- rowan tree -->
-   <g stroke="#2b2230" stroke-linecap="round" fill="none"><path stroke-width="9" d="M880,752 L884,640"/><path stroke-width="5" d="M883,670 L850,612 M884,655 L922,600 M884,640 L880,575 M856,622 L832,600 M918,606 L944,590 M881,590 L900,560"/></g>
-   <g fill="#c9362a"><circle cx="832" cy="598" r="6"/><circle cx="842" cy="606" r="5"/><circle cx="826" cy="607" r="5"/><circle cx="944" cy="588" r="6"/><circle cx="952" cy="597" r="5"/><circle cx="936" cy="596" r="5"/><circle cx="900" cy="557" r="6"/><circle cx="909" cy="566" r="5"/><circle cx="878" cy="572" r="6"/><circle cx="870" cy="580" r="5"/><circle cx="850" cy="610" r="4"/></g>
-   <g fill="#f3f6fb"><ellipse cx="834" cy="592" rx="9" ry="3"/><ellipse cx="946" cy="582" rx="9" ry="3"/><ellipse cx="902" cy="551" rx="8" ry="3"/></g>
-   <!-- chalet -->
-   <rect x="1000" y="700" width="300" height="56" fill="#5d6378"/>
-   <g fill="#4b5064"><rect x="1012" y="712" width="38" height="16"/><rect x="1062" y="728" width="44" height="16"/><rect x="1150" y="714" width="40" height="15"/><rect x="1230" y="730" width="46" height="15"/></g>
-   <rect x="1010" y="560" width="280" height="145" fill="#6b4431"/>
-   <g stroke="#57351f" stroke-width="3"><line x1="1010" y1="580" x2="1290" y2="580"/><line x1="1010" y1="600" x2="1290" y2="600"/><line x1="1010" y1="620" x2="1290" y2="620"/><line x1="1010" y1="640" x2="1290" y2="640"/><line x1="1010" y1="660" x2="1290" y2="660"/><line x1="1010" y1="680" x2="1290" y2="680"/></g>
-   <rect x="1235" y="455" width="28" height="80" fill="#5d6378"/><rect x="1230" y="447" width="38" height="11" rx="4" fill="#f3f6fb"/>
-   <polygon points="975,575 1150,440 1325,575" fill="#5a3424"/>
-   <polygon points="955,582 1150,420 1345,582 1328,594 1150,446 972,594" fill="#f3f6fb"/>
-   <polygon points="1150,446 1004,568 1296,568" fill="#7a4e37"/>
-   <g stroke="#6a412d" stroke-width="3"><line x1="1060" y1="525" x2="1240" y2="525"/><line x1="1030" y1="548" x2="1270" y2="548"/><line x1="1095" y1="500" x2="1205" y2="500"/></g>
-   <rect class="win c" x="1132" y="478" width="36" height="40" fill="#ffc46b"/><path d="M1150,478 V518 M1132,498 H1168" stroke="#5a3424" stroke-width="4"/>
-   <rect class="win" x="1035" y="598" width="56" height="58" fill="#ffc46b"/><path d="M1063,598 V656 M1035,627 H1091" stroke="#5a3424" stroke-width="5"/>
-   <rect class="win b" x="1207" y="598" width="56" height="58" fill="#ffc46b"/><path d="M1235,598 V656 M1207,627 H1263" stroke="#5a3424" stroke-width="5"/>
-   <rect x="1031" y="594" width="64" height="66" fill="none" stroke="#3d2418" stroke-width="5"/><rect x="1203" y="594" width="64" height="66" fill="none" stroke="#3d2418" stroke-width="5"/>
-   <rect x="1128" y="625" width="44" height="80" fill="#3d2418"/><rect class="win b" x="1166" y="628" width="3" height="74" fill="#ffc46b"/>
-   <path fill="#f3f6fb" d="M1029,661 h68 v7 h-68z M1201,661 h68 v7 h-68z"/>
-   <path fill="#f3f6fb" d="M985,756 C1050,744 1250,744 1315,756 Z"/>
-   <g fill="#c3cde0"><ellipse cx="1150" cy="782" rx="7" ry="3"/><ellipse cx="1138" cy="798" rx="7" ry="3"/><ellipse cx="1156" cy="815" rx="7" ry="3"/><ellipse cx="1141" cy="834" rx="8" ry="3"/><ellipse cx="1160" cy="854" rx="8" ry="3"/><ellipse cx="1144" cy="876" rx="9" ry="3"/></g>
-  </g>
- </svg>
+ <img id="ph" src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=1920&q=72&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=1080&q=72&auto=format&fit=crop 1080w, https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=1920&q=72&auto=format&fit=crop 1920w, https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=2600&q=70&auto=format&fit=crop 2600w" sizes="100vw" alt="Dřevěná bouda se svítícími okny mezi zasněženými smrky, odraz v jezeře za soumraku">
+ <div class="scrim" aria-hidden="true"></div>
  <canvas id="fx" aria-hidden="true"></canvas>
  <div class="nav"><a class="brand" href="#">Bouda Jeřabina</a><nav><a href="#cesta">Cesta k nám</a><a href="#pokoje">Pokoje</a><a class="btn" href="#rezervace">Volné termíny</a></nav></div>
  <div class="title">
@@ -245,30 +208,27 @@ footer b{color:#fff;display:block;margin-bottom:6px}
 <script>
 const $=s=>document.querySelector(s);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* ---------- scene: forest, framing, snow and chimney smoke ---------- */
-const art=$('#art'),fx=$('#fx'),c=fx.getContext('2d');
-(function(){let s=3;const r=()=>(s=(s*16807)%2147483647)/2147483647;let o='';
- for(let x=-20;x<1640;x+=14+r()*16){const base=690+Math.sin(x/180)*18+r()*10,h=40+r()*55,w=h*.34;o+=`<polygon points="${(x-w).toFixed(0)},${(base+6).toFixed(0)} ${x.toFixed(0)},${(base-h).toFixed(0)} ${(x+w).toFixed(0)},${(base+6).toFixed(0)}"/>`}
- $('#forest').innerHTML=o})();
-let W,H,DPR,VB={x:0,w:1600},S=1,OX=0,OY=0;
-function frame(){DPR=Math.min(devicePixelRatio||1,2);W=fx.clientWidth;H=fx.clientHeight;fx.width=W*DPR;fx.height=H*DPR;c.setTransform(DPR,0,0,DPR,0,0);
- const vw=Math.min(1600,900*W/H);VB.w=vw;VB.x=Math.max(0,Math.min(1600-vw,(W<800?1120:800)-vw/2));art.setAttribute('viewBox',`${VB.x.toFixed(0)} 0 ${vw.toFixed(0)} 900`);
- S=Math.max(W/vw,H/900);OX=(W-vw*S)/2-VB.x*S;OY=H-900*S}
+/* ---------- scene: photo + snow, chimney smoke and drifting mist ---------- */
+const ph=$('#ph'),fx=$('#fx'),c=fx.getContext('2d');let W,H,DPR,IW=1600,IH=2400;
+function frame(){DPR=Math.min(devicePixelRatio||1,2);W=fx.clientWidth;H=fx.clientHeight;fx.width=W*DPR;fx.height=H*DPR;c.setTransform(DPR,0,0,DPR,0,0)}
 frame();addEventListener('resize',frame);
-const flakes=[];for(let i=0;i<(innerWidth<700?110:230);i++)flakes.push({x:Math.random(),y:Math.random(),z:.3+Math.random()*.7,ph:Math.random()*6});
+/* where a point of the photo lands on screen (object-fit: cover) */
+function map(u,v){const r=ph.getBoundingClientRect(),hero=$('#scene').getBoundingClientRect();const s=Math.max(r.width/IW,r.height/IH);const pos=getComputedStyle(ph).objectPosition.split(' ').map(x=>parseFloat(x)/100);
+ const ox=(r.width-IW*s)*pos[0],oy=(r.height-IH*s)*pos[1];return [r.left-hero.left+ox+u*IW*s,r.top-hero.top+oy+v*IH*s,s]}
+const flakes=[];for(let i=0;i<(innerWidth<700?120:260);i++)flakes.push({x:Math.random(),y:Math.random(),z:.3+Math.random()*.7,ph:Math.random()*6});
 const puffs=[];let lastPuff=0;
+const mist=[0,1,2,3,4].map(i=>({x:Math.random(),y:.6+i*.012,w:.35+Math.random()*.2,v:.00003+Math.random()*.00004}));
 function tick(t){c.clearRect(0,0,W,H);
- if(t-lastPuff>420){lastPuff=t;puffs.push({x:1249,y:440,r:7,a:.3,v:.25+Math.random()*.15,dx:.15+Math.random()*.2})}
- for(let i=puffs.length-1;i>=0;i--){const p=puffs[i];p.y-=p.v;p.x+=p.dx+Math.sin((t/900)+i)*.1;p.r+=.12;p.a-=.0011;if(p.a<=0){puffs.splice(i,1);continue}
-  c.fillStyle=`rgba(208,214,232,${p.a.toFixed(3)})`;c.beginPath();c.arc(OX+p.x*S,OY+p.y*S,p.r*S,0,7);c.fill()}
- c.fillStyle='#f3f6fb';
+ const [cx,cy,sc]=map(.306,.356);
+ if(t-lastPuff>380){lastPuff=t;puffs.push({x:0,y:0,r:3,a:.22,v:.18+Math.random()*.1,dx:.12+Math.random()*.12})}
+ for(let i=puffs.length-1;i>=0;i--){const p=puffs[i];p.y-=p.v;p.x+=p.dx+Math.sin(t/900+i)*.08;p.r+=.08;p.a-=.0009;if(p.a<=0){puffs.splice(i,1);continue}
+  c.fillStyle=`rgba(220,224,232,${p.a.toFixed(3)})`;c.beginPath();c.arc(cx+p.x*sc*2.4,cy+p.y*sc*2.4,p.r*sc*2.4,0,7);c.fill()}
+ for(const m of mist){m.x+=m.v;if(m.x>1.3)m.x=-.4;const [mx,my]=map(m.x,m.y);c.fillStyle='rgba(225,230,240,.05)';c.beginPath();c.ellipse(mx,my,m.w*W*.5,H*.03,0,0,7);c.fill()}
+ c.fillStyle='#f5f7fb';
  for(const f of flakes){f.y+=.0007*f.z;f.x+=Math.sin(t/1600+f.ph)*.00025*f.z;if(f.y>1.02){f.y=-.02;f.x=Math.random()}
-  c.globalAlpha=.45+f.z*.5;c.beginPath();c.arc(f.x*W,f.y*H,f.z*2.1,0,7);c.fill()}
+  c.globalAlpha=.4+f.z*.5;c.beginPath();c.arc(f.x*W,f.y*H,f.z*2.2,0,7);c.fill()}
  c.globalAlpha=1;requestAnimationFrame(tick)}
 if(!RM)requestAnimationFrame(tick);
-/* gentle depth on pointer */
-const lays=[...document.querySelectorAll('.lay')];
-if(!RM)$('#scene').addEventListener('pointermove',e=>{const mx=e.clientX/innerWidth-.5,my=e.clientY/innerHeight-.5;lays.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate(${(-mx*d).toFixed(1)}px,${(-my*d*.4).toFixed(1)}px)`})});
 
 /* booking calendar (frontend demo only) */
 const today=new Date();today.setHours(0,0,0,0);
