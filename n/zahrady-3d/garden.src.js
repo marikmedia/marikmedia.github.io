@@ -14,15 +14,17 @@ const sstep = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t 
 function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
 // ---------- procedural textures ----------
-function canvasTex(w, h, draw, { repeat = [1, 1], srgb = true, aniso = 8 } = {}) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  const g = c.getContext('2d'); draw(g, w, h);
+function canvasTex(w, h, draw, { repeat = [1, 1], srgb = true, aniso = 16, scale = TEX_SCALE } = {}) {
+  scale = Math.max(1, Math.min(scale, Math.floor(MAX_TEX / Math.max(w, h))));
+  const c = document.createElement('canvas'); c.width = w * scale; c.height = h * scale;
+  const g = c.getContext('2d'); g.scale(scale, scale); draw(g, w, h);
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat);
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = aniso;
   return t;
 }
+let TEX_SCALE = 2, MAX_TEX = 4096;
 function speckle(g, w, h, n, cols, smin, smax, r) {
   for (let i = 0; i < n; i++) {
     g.fillStyle = cols[(r() * cols.length) | 0];
@@ -35,6 +37,7 @@ function speckle(g, w, h, n, cols, smin, smax, r) {
 
 export function createGarden(canvas, opts = {}) {
   const low = !!opts.low;
+  TEX_SCALE = low ? 2 : 4;
   const R = rng(20261221);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!opts.capture });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -43,6 +46,7 @@ export function createGarden(canvas, opts = {}) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  MAX_TEX = Math.min(4096, renderer.capabilities.maxTextureSize);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(52, 16 / 9, 0.05, 400);
@@ -79,10 +83,10 @@ export function createGarden(canvas, opts = {}) {
   scene.add(hemi);
   const sun = new THREE.DirectionalLight(C('#ffd2a0'), 3);
   sun.castShadow = true;
-  const sm = low ? 2048 : 4096;
+  const sm = low ? 2048 : 8192;
   sun.shadow.mapSize.set(sm, sm);
-  Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 20, bottom: -20, near: 1, far: 120 });
-  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
+  Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 17, bottom: -17, near: 25, far: 100 });
+  sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.02; sun.shadow.radius = 2;
   scene.add(sun, sun.target);
   sun.target.position.set(0, 0, -10);
 
@@ -94,7 +98,7 @@ export function createGarden(canvas, opts = {}) {
   const cortenTex = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#6a3b22'; g.fillRect(0, 0, w, h); speckle(g, w, h, 5000, ['#7c4524', '#57301c', '#8a5232', '#5f3520', '#734630'], 1, 6, R); for (let i = 0; i < 30; i++) { g.strokeStyle = 'rgba(60,25,10,.25)'; g.lineWidth = 1 + R() * 2; const x = R() * w; g.beginPath(); g.moveTo(x, R() * h * .3); g.lineTo(x + R() * 6 - 3, h * (0.5 + R() * .5)); g.stroke(); } }, { repeat: [1, 1], aniso: A });
   const woodTex = canvasTex(1024, 256, (g, w, h) => { const n = 8; for (let i = 0; i < n; i++) { const y = i * h / n; g.fillStyle = ['#7b5a3d', '#866447', '#6f5136', '#8c6a4a'][i % 4]; g.fillRect(0, y, w, h / n); for (let k = 0; k < 40; k++) { g.strokeStyle = 'rgba(50,30,15,.18)'; g.lineWidth = 1; const yy = y + R() * h / n; g.beginPath(); g.moveTo(0, yy); g.bezierCurveTo(w * .3, yy + R() * 4 - 2, w * .7, yy + R() * 4 - 2, w, yy); g.stroke(); } g.fillStyle = 'rgba(20,12,6,.6)'; g.fillRect(0, y, w, 2); } }, { repeat: [2, 4], aniso: A });
   const renderTex = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#e4e0d8'; g.fillRect(0, 0, w, h); speckle(g, w, h, 8000, ['#d8d4cb', '#eeebe4', '#d0ccc2'], 0.4, 1.2, R); }, { repeat: [4, 2], aniso: A });
-  const leafTex = canvasTex(64, 64, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(w / 2, 2); g.bezierCurveTo(w * .95, h * .3, w * .8, h * .8, w / 2, h - 2); g.bezierCurveTo(w * .2, h * .8, w * .05, h * .3, w / 2, 2); g.fill(); g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 2; g.beginPath(); g.moveTo(w / 2, 4); g.lineTo(w / 2, h - 4); g.stroke(); }, { srgb: true, aniso: 4 });
+  const leafTex = canvasTex(64, 64, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(w / 2, 2); g.bezierCurveTo(w * .95, h * .3, w * .8, h * .8, w / 2, h - 2); g.bezierCurveTo(w * .2, h * .8, w * .05, h * .3, w / 2, 2); g.fill(); g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 2; g.beginPath(); g.moveTo(w / 2, 4); g.lineTo(w / 2, h - 4); g.stroke(); }, { srgb: true, aniso: 16 });
 
   const M = {
     lawn: new THREE.MeshStandardMaterial({ map: lawnTex, roughness: 0.95 }),
@@ -230,6 +234,7 @@ export function createGarden(canvas, opts = {}) {
     g.fillStyle = '#1a130d'; g.fillRect(w * 0.18, h * 0.5, w * 0.24, h * 0.14); g.fillRect(w * 0.18, h * 0.42, w * 0.03, h * 0.22); g.fillRect(w * 0.45, h * 0.56, w * 0.1, h * 0.03); g.fillRect(w * 0.49, h * 0.59, w * 0.02, h * 0.05);
     g.beginPath(); for (let k = 0; k < 14; k++) { g.ellipse(w * 0.9 + Math.cos(k) * 40, h * 0.36 + Math.sin(k * 1.7) * 50, 30, 12, k, 0, 6.28); } g.fill(); g.fillRect(w * 0.885, h * 0.45, w * 0.03, h * 0.2);
     // pendant lamps
+    { const c2 = document.createElement('canvas'); c2.width = g.canvas.width; c2.height = g.canvas.height; const g2 = c2.getContext('2d'); g2.drawImage(g.canvas, 0, 0); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.filter = `blur(${g.canvas.width / 900}px)`; g.drawImage(c2, 0, 0); g.restore(); }
     for (const x of [0.3, 0.5]) { g.fillStyle = '#20160e'; g.fillRect(w * x, 0, 2, h * 0.26); const rg = g.createRadialGradient(w * x, h * 0.3, 2, w * x, h * 0.3, 60); rg.addColorStop(0, 'rgba(255,240,210,1)'); rg.addColorStop(1, 'rgba(255,200,140,0)'); g.fillStyle = rg; g.fillRect(w * x - 60, h * 0.3 - 60, 120, 120); }
   }, { aniso: A });
   const interiorMat = new THREE.MeshStandardMaterial({ color: C('#000'), emissive: C('#ffffff'), emissiveMap: interiorTex, emissiveIntensity: 0.2, roughness: 1 });
@@ -338,7 +343,7 @@ export function createGarden(canvas, opts = {}) {
     const n = 900, cx = w / 2, cy = h * (v === 1 ? 0.36 : 0.42), rx = w * (v === 1 ? 0.26 : 0.42), ry = h * (v === 1 ? 0.34 : 0.3);
     for (let i = 0; i < n; i++) { const a = R() * 6.283, d = Math.sqrt(R()); g.beginPath(); g.arc(cx + Math.cos(a) * rx * d, cy + Math.sin(a) * ry * d, 2.5 + R() * 7 * (1 - d * 0.5), 0, 6.283); g.fill(); }
     for (let i = 0; i < 6; i++) { g.save(); g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(w / 2, h * 0.62); g.lineTo(w / 2 + (R() - .5) * w * 0.5, h * (0.25 + R() * 0.3)); g.stroke(); g.restore(); }
-  }, { aniso: 4 }));
+  }, { aniso: 16 }));
   const farMats = farTex.map(t => new THREE.SpriteMaterial({ map: t, color: C('#2d3a26'), fog: true, alphaTest: 0.4 }));
   for (let i = 0; i < 64; i++) {
     const side = i % 3; let x, z;
@@ -366,7 +371,7 @@ export function createGarden(canvas, opts = {}) {
   }
   // grass verge outside the hedge (street side)
   for (let i = 0; i < (low ? 8000 : 24000); i++) {
-    const x = (R() * 2 - 1) * 12, z = 0.15 + R() * 3.0; if (Math.abs(x) < 1.2 && z < 3.2) continue;
+    const x = (R() * 2 - 1) * 12, z = 0.15 + R() * 3.0; if (Math.abs(x) < 0.76 && z < 3.2) continue;
     const c = lawnCols[(R() * lawnCols.length) | 0].clone().multiplyScalar(0.75 + R() * 0.3);
     blades.push(x, 0, z, R() * 6.283, 0.2 + R() * 0.4, 0.08 + R() * 0.08, 1, c.r, c.g, c.b);
   }
@@ -483,7 +488,7 @@ export function createGarden(canvas, opts = {}) {
   const spots = trees.map(([tx, tz, th]) => { const s = new THREE.SpotLight(C('#ffbe7a'), 0, th * 2.2, 0.75, 0.8, 1.2); s.position.set(tx + 0.6, 0.15, tz + 0.6); s.target.position.set(tx, th * 0.8, tz); scene.add(s, s.target); return s; });
 
   // ---------- post ----------
-  const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: low ? 2 : 4 });
+  const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
   const composer = new EffectComposer(renderer, rt);
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.32, 0.4, 0.95);
@@ -509,7 +514,7 @@ export function createGarden(canvas, opts = {}) {
     skyU.uSun.value.copy(sd);
     k3(dayK.zen, t, skyU.uZen.value); k3(dayK.hor, t, skyU.uHor.value); k3(dayK.glow, t, skyU.uGlow.value);
     skyU.uGlowK.value = lerp(1.0, 0.35, t);
-    k3(dayK.fog, t, scene.fog.color); scene.fog.density = lerp(0.009, 0.013, t);
+    k3(dayK.fog, t, scene.fog.color); scene.fog.density = lerp(0.0055, 0.009, t);
     farMats.forEach(m => k3([C('#56644a'), C('#3a3a38'), C('#10141a')], t, m.color));
     k3(dayK.hemiS, t, hemi.color); k3(dayK.hemiG, t, hemi.groundColor); hemi.intensity = lerp(1.25, 0.3, t);
     const sunK = sstep(-0.04, 0.12, Math.sin(elev));

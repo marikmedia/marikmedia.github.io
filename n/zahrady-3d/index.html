@@ -247,7 +247,7 @@ const walk=document.getElementById('walk'),stage=document.getElementById('stage'
 const caps=[...document.querySelectorAll('.cap')].map(el=>({el,a:+el.dataset.in,b:+el.dataset.out}));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse=matchMedia('(pointer: coarse)').matches;
-const low=coarse||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
+const low=coarse||(navigator.deviceMemory&&navigator.deviceMemory<4);
 
 function scrollP(){const r=walk.getBoundingClientRect(),h=walk.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/h))}
 let target=scrollP(),cur=target;
@@ -265,11 +265,12 @@ try{
   g=createGarden(cv,{low});
 }catch(e){console.warn('3D nelze spustit, zůstává obrázek',e)}
 if(g){
-  // resolution: native up to 4K pixels, lowered automatically if the device can't keep up
-  const maxPR=low?1.5:2, maxPix=3840*2160;
-  let pr=1;
-  function fit(){const w=stage.clientWidth,h=stage.clientHeight;pr=Math.min(devicePixelRatio||1,maxPR,Math.sqrt(maxPix/(w*h)));pr=Math.min(pr,scale*(devicePixelRatio||1));g.resize(w,h,Math.max(0.6,pr))}
-  let scale=1;fit();addEventListener('resize',fit);
+  // resolution: the display's native pixels (up to 4K); fast GPUs on 1x screens get supersampling for crisper edges,
+  // slow devices step down automatically so the walk stays fluid
+  const DPR=devicePixelRatio||1,maxPix=3840*2160*(low?0.55:1);
+  let scale=1,maxScale=DPR<1.5?1.5:1;
+  function fit(){const w=stage.clientWidth,h=stage.clientHeight;let pr=DPR*scale;pr=Math.min(pr,low?2:3,Math.sqrt(maxPix/(w*h)));g.resize(w,h,Math.max(0.6,pr))}
+  fit();addEventListener('resize',fit);
   let visible=true;new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)loop.last=performance.now()}).observe(walk);
   let ft=[],first=true,t0=performance.now();
   function loop(now){
@@ -281,8 +282,8 @@ if(g){
     if(Math.abs(target-cur)<1e-5)cur=target;
     g.setProgress(cur);g.render(reduce?0:(now-t0)/1000);overlay(cur);
     if(first){first=false;stage.classList.add('live')}
-    ft.push(dt);if(ft.length===50){const avg=ft.reduce((a,b)=>a+b)/50;ft=[];
-      if(avg>0.026&&scale>0.5){scale*=0.85;fit()}else if(avg<0.013&&scale<1){scale=Math.min(1,scale/0.9);fit()}}
+    ft.push(dt);if(ft.length===40){const s=[...ft].sort((a,b)=>a-b),med=s[20];ft=[];
+      if(med>0.022&&scale>0.5){scale=Math.max(0.5,scale*0.85);fit()}else if(med<0.0125&&scale<maxScale){scale=Math.min(maxScale,scale*1.12);fit()}}
   }
   requestAnimationFrame(loop);
 }
