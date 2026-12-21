@@ -1,12 +1,11 @@
 # Marik Media
 
-> Marik Media (marikmedia.cz) je česká firma z Prahy, která firmám z celého Česka a Slovenska dodává vše potřebné pro růst na jednom místě: automatizaci firemních procesů na míru, webové stránky na míru a krátká prodejní videa. Komunikace probíhá česky a online.
+> Marik Media (marikmedia.cz) je česká firma z Prahy, která firmám z celého Česka a Slovenska dodává vše potřebné pro růst na jednom místě: automatizaci firemních procesů na míru a webové stránky na míru. Komunikace probíhá česky a online.
 
 ## Služby
 
 - [Automatizace firemních procesů](https://marikmedia.cz/#automatizace): programy na míru, které za zaměstnance udělají opakovanou práci (např. přepis faktur a objednávek do tabulek) a ušetří desítky hodin měsíčně. Postup: rozbor, vytvoření programu, zaškolení týmu. Cena individuálně po nezávazné konzultaci.
 - [Webové stránky na míru](https://marikmedia.cz/#weby): prezentační weby a weby pro služby pro mobil i PC. Cena dle rozsahu webu, jednorázová platba, hosting zdarma, bez měsíčních poplatků. Ukázka zdarma obvykle do 48 h, hotový web obvykle do 7 dnů. Každý web je připravený i pro vyhledávání v ChatGPT a dalších AI (GEO). E-shopy nedělá.
-- [Krátká prodejní videa](https://marikmedia.cz/#videa): videa 15–30 s na výšku s českým dabingem pro Instagram, TikTok a Facebook, z produktů nebo fotek klienta.
 
 ## Kontakt
 
