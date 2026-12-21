@@ -426,6 +426,7 @@ h2{font-size:2.6rem}
 .revs{grid-column:1/-1;min-width:0;max-width:100%}
 .rlist{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overscroll-behavior-x:contain}
 .rlist::-webkit-scrollbar{display:none}
+.rlist:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .rev{margin:0;padding:1.4rem 0 1.5rem;display:grid;gap:.8rem;align-content:start;flex:0 0 100%;scroll-snap-align:start}
 .rnav{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem}
 .rnav button.rarr{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:1.1rem;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
@@ -818,7 +819,7 @@ footer a{color:inherit;text-underline-offset:3px}
 </div>
 <section class="rv revs" id="recenze">
   <h2>Co o nás říkají naši <em>klienti</em></h2>
-  <div class="rlist">
+  <div class="rlist" tabindex="0" role="region" aria-label="Recenze klientů">
     <figure class="rev"><span class="stars" role="img" aria-label="Hodnocení 5 z 5">★★★★★</span><blockquote>S firmou marikmedia mám skvělou zkušenost, pomohli mi vytvořit nadčasové webové stránky a videa pro propagaci, díky nim moje malá firmička dosáhla na vyšší metu. Děkuji.</blockquote><figcaption>Jan<span class="obor">Pokrývačská firma</span></figcaption></figure>
     <figure class="rev"><span class="stars" role="img" aria-label="Hodnocení 5 z 5">★★★★★</span><blockquote>Skvělý přístup, vše profesionální, příjemná domluva.</blockquote><figcaption>Adéla<span class="obor">Dámský kosmetický salon</span></figcaption></figure>
     <figure class="rev"><span class="stars" role="img" aria-label="Hodnocení 5 z 5">★★★★★</span><blockquote>Rychlá a příjemná komunikace, spolehlivá služba, web jsme zaplatili jednou a funguje skvěle dodnes. Děkuji za skvělou službu firmy marikmedia.cz</blockquote><figcaption>Petr<span class="obor">Fotovoltaika</span></figcaption></figure>
