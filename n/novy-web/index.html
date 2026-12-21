@@ -7,9 +7,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#141518">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Automatizace firemních procesů a weby na míru | Marik Media</title>
+<title>Automatizace, aplikace na míru, weby a prodejní videa | Marik Media</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Vše pro růst Vaší firmy na jednom místě: automatizace firemních procesů na míru a moderní webové stránky bez měsíčních poplatků. Celé Česko a Slovensko.">
+<meta name="description" content="Automatizace firemních procesů, webové aplikace a nástroje na míru, prezentační weby a prodejní videa s grafikou. Pro firmy z celého Česka a Slovenska.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Marik Media">
 <meta property="og:url" content="https://marikmedia.cz/">
@@ -109,6 +109,16 @@ h1{font-size:clamp(2.1rem,4.3vw,3.35rem);letter-spacing:-.02em;line-height:1.02;
 .pv-v img{height:200px;width:auto}
 .pv-w img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
 .pv-a img{width:100%;height:auto}
+.hero{padding-top:clamp(2rem,4.5vw,3.5rem)}
+.hero h1{font-size:clamp(2rem,3.6vw,2.9rem);max-width:31ch;margin-bottom:1rem}
+.s-t h2{max-width:none}
+.hero-act{margin-top:1.3rem}
+.svc{margin-top:clamp(2rem,4vw,3rem)}
+.s{padding:1.2rem 0;gap:.7rem;grid-template-columns:minmax(0,640px)}
+.s-t h2{font-size:clamp(1.25rem,2vw,1.5rem);margin-bottom:.25rem}
+.s-t p{font-size:.98rem}
+.s .btn{padding:.6rem 1.05rem;font-size:.95rem}
+.s .s-more{padding:.55rem .9rem;font-size:.95rem}
 @media (hover:hover) and (min-width:1100px){
  .pv{display:grid;position:absolute;right:0;top:50%;width:min(560px,calc(100% - 640px));padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);opacity:0;visibility:hidden;transform:translate(-12px,-50%) scale(.97);transform-origin:left center;transition:opacity .18s,transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s .22s;z-index:5;gap:.7rem}
  .s:hover .pv,.s:focus-within .pv{opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:0s}
@@ -287,6 +297,25 @@ html.cc-lock{overflow:hidden}
 .glow.on{opacity:1}
 @media (hover:none),(prefers-reduced-motion:reduce){.glow{display:none}}
 /* automation demo */
+.cal{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin-top:1.4rem}
+.cal .dp{min-height:0}
+.cal-in{padding:16px;display:grid;gap:18px}
+.cal-r{display:grid;gap:10px}.cal-r span{display:flex;justify-content:space-between}
+.cal-r input{width:100%;accent-color:#ffd60a}
+.cal fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.cal legend{font-size:.75rem;color:var(--ink2);font-weight:600;margin-bottom:6px;padding:0}
+.cal fieldset label{display:flex;gap:10px;align-items:center;cursor:pointer}
+.cal fieldset input{accent-color:#ffd60a;width:18px;height:18px;margin:0}
+.cal small{color:var(--ink2);margin-left:auto;font-variant-numeric:tabular-nums}
+.cal-st{display:flex;justify-content:space-between;align-items:center;gap:10px}.cal-st>span:first-child{display:flex;gap:10px;flex:1}
+.st{display:inline-flex;align-items:center;border:1px solid #4a4d55;border-radius:4px}
+.st button{font:inherit;font-weight:700;background:none;border:0;color:var(--ink);width:34px;height:32px;cursor:pointer}
+.st b{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.cal-t{display:flex;justify-content:space-between;align-items:baseline;padding:14px;border-top:2px solid var(--ink);margin-top:-1px}
+.cal-t b{font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums}
+.cal-d{margin:0;padding:0 14px;color:var(--ink2);font-size:.92rem}
+.cal-b{padding:14px 14px 16px}.cal-b p{margin:.6rem 0 0;color:var(--ink)}
+@media (max-width:860px){.cal{grid-template-columns:1fr}}
 .try{margin:3.2rem 0 1rem}
 .try h3{font-size:clamp(1.4rem,2.6vw,2rem)}
 .try>p{color:var(--ink2)}
@@ -339,7 +368,7 @@ html.cc-lock{overflow:hidden}
   <div class="wrap top-in">
     <a class="brand" href="/" aria-label="Marik Media, úvod"><span class="wm">ma<span class="r">r<svg viewBox="0 0 34 18" aria-hidden="true"><path d="M3 3 L17 14 L31 3" fill="none" stroke="#FFD60A" stroke-width="7" stroke-linecap="square"/></svg></span>ik media</span></a>
     <nav class="nav" aria-label="Hlavní">
-      <a href="#videa">Videa a grafika</a><a href="#weby">Weby</a><a href="#automatizace">Automatizace</a><a href="#kontakt">Kontakt</a>
+      <a href="#automatizace">Automatizace</a><a href="#aplikace">Aplikace</a><a href="#weby">Weby</a><a href="#videa">Videa a grafika</a><a href="#kontakt">Kontakt</a>
     </nav>
   </div>
 </header>
@@ -348,22 +377,27 @@ html.cc-lock{overflow:hidden}
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-txt">
-      <h1>Weby, programy a reklamní videa, které firmám šetří čas a přivádějí zákazníky.</h1>
+      <h1>Programy a aplikace na míru, weby a prodejní videa, které firmám šetří čas a přivádějí zákazníky.</h1>
       <p class="hero-sub">Jsem Filip a s týmem v Praze dělám každou zakázku pro jednu konkrétní firmu. Ukázku Vám pošlu zdarma, obvykle do 48&nbsp;h. Píšete přímo mně.</p>
       <p class="hero-act"><a class="btn" href="#poptavka">Chci ukázku zdarma</a> <span class="copy"><span class="copy-t">marikmedia.cz@gmail.com</span><button type="button" class="copy-b" data-copy="marikmedia.cz@gmail.com">Kopírovat</button></span></p>
     </div>
   </div>
   <div class="wrap">
     <ol class="svc">
-      <li class="s" id="s-videa">
-        <div class="s-t"><h2>Reklamní videa a grafika</h2><p>Zákazník během pár vteřin pochopí, proč koupit právě u Vás. Krátká videa s českým dabingem a grafika, které přivedou nové objednávky ze sociálních sítí.</p></div>
-        <div class="s-a"><button type="button" class="s-more" aria-expanded="false" aria-controls="pv-videa">Ukázky</button><a class="btn" href="#poptavka" data-sluzba="Videa a grafika">Chci se ozvat</a></div>
-        <div class="pv pv-v" id="pv-videa">
-          <a href="#videa"><img src="/videa/v2/kavamonro.jpg" alt="Ukázka videa pro pražírnu kávy" width="360" height="640" loading="lazy"></a>
-          <a href="#videa"><img src="/grafika/plakat-lampy-600.webp" alt="Ukázka reklamního plakátu na stolní lampy" width="600" height="750" loading="lazy"></a>
-          <a href="#videa"><img src="/videa/v2/naturescandles.jpg" alt="Ukázka videa pro výrobce svíček" width="360" height="640" loading="lazy"></a>
-          <a href="#videa"><img src="/grafika/plakat-dresy-600.webp" alt="Ukázka reklamního plakátu na cyklistické dresy" width="600" height="750" loading="lazy"></a>
-          <p class="pv-c"><a href="#videa">Pustit videa a celou grafiku</a></p>
+      <li class="s" id="s-auto">
+        <div class="s-t"><h2>Automatizace firemního procesu</h2><p>Program udělá jednu opakovanou práci za Vaše lidi, třeba přepisování faktur. Ušetří hodiny každý týden, ubere chyby a lidem zbude čas na zákazníky.</p></div>
+        <div class="s-a"><button type="button" class="s-more" aria-expanded="false" aria-controls="pv-auto">Ukázky</button><a class="btn" href="#poptavka" data-sluzba="Automatizace">Chci se ozvat</a></div>
+        <div class="pv pv-a" id="pv-auto">
+          <a href="#automatizace"><img src="/ukazky-nahledy/automatizace.jpg" alt="Ukázka programu, který přepíše faktury z e-mailu do tabulky" loading="lazy"><span>Faktury z e-mailu rovnou do tabulky</span></a>
+          <p class="pv-c"><a href="#automatizace">Vyzkoušet si to na stránce</a></p>
+        </div>
+      </li>
+      <li class="s" id="s-app">
+        <div class="s-t"><h2>Webové aplikace a nástroje na míru</h2><p>Kalkulačka pro zákazníky, objednávky nebo přehled zakázek na jedné obrazovce. Nástroj přesně podle toho, jak Vaše firma pracuje, bez měsíčních licencí za cizí software.</p></div>
+        <div class="s-a"><button type="button" class="s-more" aria-expanded="false" aria-controls="pv-app">Ukázky</button><a class="btn" href="#poptavka" data-sluzba="Aplikace">Chci se ozvat</a></div>
+        <div class="pv pv-a" id="pv-app">
+          <a href="#aplikace"><img src="/ukazky-nahledy/aplikace.jpg" alt="Ukázka kalkulačky ceny střechy pro zákazníky pokrývačské firmy" loading="lazy"><span>Kalkulačka ceny pro zákazníky pokrývače</span></a>
+          <p class="pv-c"><a href="#aplikace">Vyzkoušet si ji na stránce</a></p>
         </div>
       </li>
       <li class="s" id="s-weby">
@@ -376,12 +410,15 @@ html.cc-lock{overflow:hidden}
           <p class="pv-c"><a href="#ukazky">Všechny ukázky webů</a></p>
         </div>
       </li>
-      <li class="s" id="s-auto">
-        <div class="s-t"><h2>Automatizace firemního procesu</h2><p>Program udělá jednu opakovanou práci za Vaše lidi, třeba přepisování faktur. Ušetří hodiny každý týden, ubere chyby a lidem zbude čas na zákazníky.</p></div>
-        <div class="s-a"><button type="button" class="s-more" aria-expanded="false" aria-controls="pv-auto">Ukázky</button><a class="btn" href="#poptavka" data-sluzba="Automatizace">Chci se ozvat</a></div>
-        <div class="pv pv-a" id="pv-auto">
-          <a href="#automatizace"><img src="/ukazky-nahledy/automatizace.jpg" alt="Ukázka programu, který přepíše faktury z e-mailu do tabulky" loading="lazy"><span>Faktury z e-mailu rovnou do tabulky</span></a>
-          <p class="pv-c"><a href="#automatizace">Vyzkoušet si to na stránce</a></p>
+      <li class="s" id="s-videa">
+        <div class="s-t"><h2>Prodejní videa a grafika</h2><p>Zákazník během pár vteřin pochopí, proč koupit právě u Vás. Krátká videa s českým dabingem a grafika, které přivedou nové objednávky ze sociálních sítí.</p></div>
+        <div class="s-a"><button type="button" class="s-more" aria-expanded="false" aria-controls="pv-videa">Ukázky</button><a class="btn" href="#poptavka" data-sluzba="Videa a grafika">Chci se ozvat</a></div>
+        <div class="pv pv-v" id="pv-videa">
+          <a href="#videa"><img src="/videa/v2/kavamonro.jpg" alt="Ukázka videa pro pražírnu kávy" width="360" height="640" loading="lazy"></a>
+          <a href="#videa"><img src="/grafika/plakat-lampy-600.webp" alt="Ukázka reklamního plakátu na stolní lampy" width="600" height="750" loading="lazy"></a>
+          <a href="#videa"><img src="/videa/v2/naturescandles.jpg" alt="Ukázka videa pro výrobce svíček" width="360" height="640" loading="lazy"></a>
+          <a href="#videa"><img src="/grafika/plakat-dresy-600.webp" alt="Ukázka reklamního plakátu na cyklistické dresy" width="600" height="750" loading="lazy"></a>
+          <p class="pv-c"><a href="#videa">Pustit videa a celou grafiku</a></p>
         </div>
       </li>
     </ol>
@@ -390,32 +427,93 @@ html.cc-lock{overflow:hidden}
 
 
 
-<section class="sec" id="videa">
-  <div class="wrap vid">
-    <div class="vid-l">
-      <h2>Reklamní videa a grafika</h2>
-      <p class="big">Video, které prodává za Vás.</p>
-      <ul class="ticks">
-        <li>Zaujme lidi na Instagramu, TikToku i Facebooku</li>
-        <li>Za 15–30 s ukáže, proč koupit právě u Vás</li>
-        <li>Přivede nové zákazníky a pracuje pro Vás každý den</li>
-      </ul>
-      <p>Český dabing, z Vašich produktů nebo fotek. K tomu grafika na sociální sítě, letáky a reklamy ve stejném stylu.</p>
-      <p><a class="btn" href="#poptavka" data-sluzba="Videa a grafika">Chci ukázku videa zdarma</a></p>
+
+
+
+
+<section class="sec" id="automatizace">
+  <div class="wrap">
+    <h2>Automatizace firemních procesů</h2>
+    <div class="au">
+      <div class="au-l">
+        <p class="big">Méně rutiny. Víc zakázek.</p>
+        <p>Program na míru udělá opakovanou práci za Vaše zaměstnance. Ušetří desítky hodin měsíčně.</p>
+        <p class="ex"><span>Příklad: měsíční přepis faktur</span><span class="ex-n ex-was"><b>8&nbsp;h</b> ručně</span><span class="ex-n"><b>10&nbsp;min</b> s programem</span></p>
+      </div>
+      <dl class="au-r">
+        <div><dt>Přepisování dat</dt><dd>Faktury a objednávky se samy propíšou do tabulek.</dd></div>
+        <div><dt>Nabídky a dokumenty</dt><dd>Nabídka nebo smlouva hotová na jedno kliknutí.</dd></div>
+        <div><dt>Reporty pro vedení</dt><dd>Přehledy pro vedení se sestaví samy.</dd></div>
+        <div><dt>E-maily a poptávky</dt><dd>Poptávky se samy roztřídí správnému kolegovi.</dd></div>
+      </dl>
     </div>
-    <div class="reels">
-      <figure><video src="/videa/v2/kavamonro.mp4" poster="/videa/v2/kavamonro.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro pražírnu Káva Monro" title="Krátké prodejní video pro pražírnu Káva Monro"></video><figcaption><b>Káva Monro</b> pražírna kávy</figcaption></figure>
-      <figure><video src="/videa/v2/mircinamydla.mp4" poster="/videa/v2/mircinamydla.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro Mirčina mýdla" title="Krátké prodejní video pro Mirčina mýdla"></video><figcaption><b>Mirčina mýdla</b> ruční mýdla</figcaption></figure>
-      <figure><video src="/videa/v2/naturescandles.mp4" poster="/videa/v2/naturescandles.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro Nature’s Candles" title="Krátké prodejní video pro Nature’s Candles"></video><figcaption><b>Nature’s Candles</b> svíčky</figcaption></figure>
+    <div class="try">
+      <h3>Zkuste si, co udělá program za Vás.</h3>
+      <p>Každý měsíc Vám přijde hromada faktur e-mailem a někdo je ručně přepisuje do tabulky. Klikněte a podívejte se, jak to vypadá, když to dělá program.</p>
+      <div class="dm">
+        <div class="dp" id="dmIn"><div class="dh">Doručená pošta <small id="dmCnt">6 nepřečtených</small></div><div class="dmE" id="dmOk" hidden>Vše zpracováno.<br>Nikdo nemusel nic přepisovat.</div></div>
+        <div class="dp"><div class="dh">Faktury_prosinec.xlsx <small>tabulka účetní</small></div>
+          <table class="dt"><thead><tr><th>Dodavatel</th><th>Číslo faktury</th><th>Splatnost</th><th style="text-align:right">Částka</th></tr></thead><tbody id="dmRows"></tbody></table>
+          <div class="dmE" id="dmEmpty">Zatím prázdno. Normálně by to tu někdo vyplňoval půl hodiny.</div></div>
+      </div>
+      <div class="dmB"><button class="btn" id="dmRun" type="button">Spustit program</button>
+        <div class="dmC"><div class="was">Ručně<b>≈ 30 min</b></div><div>S programem<b id="dmT">0,0 s</b></div></div>
+        <button class="dmA" id="dmAgain" type="button" hidden>Pustit znovu</button></div>
+      <p class="dmN">Ukázková data. Skutečný program napojíme na Vaši poštu a tabulky, třeba v Google nebo Microsoft 365.</p>
     </div>
+    <ol class="steps">
+      <li><b>Rozbor</b><span>Projdeme, co děláte ručně.</span></li>
+      <li><b>Program</b><span>Vytvoříme ho přesně pro Vás.</span></li>
+      <li><b>Předání</b><span>Naučíme tým s ním pracovat.</span></li>
+    </ol>
+    <p><a class="btn" href="#poptavka" data-sluzba="Automatizace">Chci nezávaznou konzultaci</a></p>
   </div>
-  <div class="wrap graf">
-    <div class="graf-h"><h3>Grafika na sítě a do reklam</h3><p>Plakáty, příspěvky a kampaně</p></div>
-    <div class="graf-g">
-      <figure><img src="/grafika/plakat-lampy-600.webp" srcset="/grafika/plakat-lampy-600.webp 600w, /grafika/plakat-lampy-1080.webp 1080w" sizes="(max-width:860px) 70vw, 33vw" width="1080" height="1350" loading="lazy" alt="Reklamní plakát na stolní lampy"><figcaption>Plakát pro obchod se svítidly</figcaption></figure>
-      <figure><img src="/grafika/plakat-kvetiny-600.webp" srcset="/grafika/plakat-kvetiny-600.webp 600w, /grafika/plakat-kvetiny-1080.webp 1080w" sizes="(max-width:860px) 70vw, 33vw" width="1080" height="1350" loading="lazy" alt="Reklamní plakát květinového ateliéru"><figcaption>Plakát pro květinový ateliér</figcaption></figure>
-      <figure><img src="/grafika/plakat-dresy-600.webp" srcset="/grafika/plakat-dresy-600.webp 600w, /grafika/plakat-dresy-1080.webp 1080w" sizes="(max-width:860px) 70vw, 33vw" width="1080" height="1350" loading="lazy" alt="Reklamní plakát na cyklistické dresy"><figcaption>Kampaň na cyklistické dresy</figcaption></figure>
+</section>
+
+<section class="sec" id="aplikace">
+  <div class="wrap">
+    <h2>Webové aplikace a nástroje na míru</h2>
+    <div class="au">
+      <div class="au-l">
+        <p class="big">Nástroj přesně podle toho, jak pracujete.</p>
+        <p>Místo cizího programu, který se Vaší firmě musí přizpůsobovat, dostanete nástroj na míru. Běží v prohlížeči na počítači i v mobilu a neplatíte za něj měsíční licence.</p>
+      </div>
+      <dl class="au-r">
+        <div><dt>Kalkulace pro zákazníky</dt><dd>Zákazník si sám spočítá cenu a rovnou pošle poptávku.</dd></div>
+        <div><dt>Objednávky a rezervace</dt><dd>Objednávky chodí do jednoho přehledu, ne do pěti e-mailů.</dd></div>
+        <div><dt>Přehled zakázek a skladu</dt><dd>Celá firma vidí stav zakázek na jedné obrazovce.</dd></div>
+        <div><dt>Nástroje do terénu</dt><dd>Technik vyplní protokol v mobilu, fotky se uloží samy.</dd></div>
+      </dl>
     </div>
+    <div class="try">
+      <h3>Zkuste si kalkulačku, kterou můžou mít Vaši zákazníci.</h3>
+      <p>Takhle by si zákazník pokrývačské firmy spočítal cenu nové střechy. Posuňte plochu a změňte krytinu.</p>
+      <div class="cal">
+        <div class="dp cal-f"><div class="dh">Kalkulace střechy <small>Střechy Novák</small></div>
+          <div class="cal-in">
+            <label class="cal-r"><span>Plocha střechy <b id="clA">120 m²</b></span><input type="range" id="clArea" min="40" max="300" step="5" value="120"></label>
+            <fieldset><legend>Krytina</legend>
+              <label><input type="radio" name="clK" value="690" data-n="Betonová taška" checked> Betonová taška <small>690 Kč/m²</small></label>
+              <label><input type="radio" name="clK" value="940" data-n="Keramická taška"> Keramická taška <small>940 Kč/m²</small></label>
+              <label><input type="radio" name="clK" value="560" data-n="Plechová krytina"> Plechová krytina <small>560 Kč/m²</small></label>
+            </fieldset>
+            <fieldset><legend>Doplňky</legend>
+              <label><input type="checkbox" id="clOdvoz" checked> Odvoz staré krytiny <small>120 Kč/m²</small></label>
+              <label><input type="checkbox" id="clZat"> Zateplení <small>480 Kč/m²</small></label>
+              <div class="cal-st"><span>Střešní okna <small>14 900 Kč/ks</small></span><span class="st"><button type="button" id="clM" aria-label="Ubrat okno">−</button><b id="clW">1</b><button type="button" id="clP" aria-label="Přidat okno">+</button></span></div>
+            </fieldset>
+          </div>
+        </div>
+        <div class="dp cal-o"><div class="dh">Orientační cena <small>bez DPH</small></div>
+          <table class="dt"><tbody id="clRows"></tbody></table>
+          <div class="cal-t"><span>Celkem</span><b id="clSum">0 Kč</b></div>
+          <p class="cal-d" id="clDays"></p>
+          <div class="cal-b"><button type="button" class="btn" id="clSend">Poslat poptávku</button><p id="clOk" hidden>Hotovo. Poptávka i s výpočtem by teď přišla firmě do e-mailu a zapsala se do tabulky zakázek.</p></div>
+        </div>
+      </div>
+      <p class="dmN">Ukázková data, nic se neodesílá. Skutečný nástroj postavíme podle Vašich cen a postupů a napojíme ho třeba na Vaši Google tabulku.</p>
+    </div>
+    <p><a class="btn" href="#poptavka" data-sluzba="Aplikace">Chci nástroj na míru</a></p>
   </div>
 </section>
 
@@ -488,42 +586,32 @@ html.cc-lock{overflow:hidden}
   </div>
 </section>
 
-<section class="sec" id="automatizace">
-  <div class="wrap">
-    <h2>Automatizace firemních procesů</h2>
-    <div class="au">
-      <div class="au-l">
-        <p class="big">Méně rutiny. Víc zakázek.</p>
-        <p>Program na míru udělá opakovanou práci za Vaše zaměstnance. Ušetří desítky hodin měsíčně.</p>
-        <p class="ex"><span>Příklad: měsíční přepis faktur</span><span class="ex-n ex-was"><b>8&nbsp;h</b> ručně</span><span class="ex-n"><b>10&nbsp;min</b> s programem</span></p>
-      </div>
-      <dl class="au-r">
-        <div><dt>Přepisování dat</dt><dd>Faktury a objednávky se samy propíšou do tabulek.</dd></div>
-        <div><dt>Nabídky a dokumenty</dt><dd>Nabídka nebo smlouva hotová na jedno kliknutí.</dd></div>
-        <div><dt>Reporty pro vedení</dt><dd>Přehledy pro vedení se sestaví samy.</dd></div>
-        <div><dt>E-maily a poptávky</dt><dd>Poptávky se samy roztřídí správnému kolegovi.</dd></div>
-      </dl>
+<section class="sec" id="videa">
+  <div class="wrap vid">
+    <div class="vid-l">
+      <h2>Prodejní videa a grafika</h2>
+      <p class="big">Video, které prodává za Vás.</p>
+      <ul class="ticks">
+        <li>Zaujme lidi na Instagramu, TikToku i Facebooku</li>
+        <li>Za 15–30 s ukáže, proč koupit právě u Vás</li>
+        <li>Přivede nové zákazníky a pracuje pro Vás každý den</li>
+      </ul>
+      <p>Český dabing, z Vašich produktů nebo fotek. K tomu grafika na sociální sítě, letáky a reklamy ve stejném stylu.</p>
+      <p><a class="btn" href="#poptavka" data-sluzba="Videa a grafika">Chci ukázku videa zdarma</a></p>
     </div>
-    <div class="try">
-      <h3>Zkuste si, co udělá program za Vás.</h3>
-      <p>Každý měsíc Vám přijde hromada faktur e-mailem a někdo je ručně přepisuje do tabulky. Klikněte a podívejte se, jak to vypadá, když to dělá program.</p>
-      <div class="dm">
-        <div class="dp" id="dmIn"><div class="dh">Doručená pošta <small id="dmCnt">6 nepřečtených</small></div><div class="dmE" id="dmOk" hidden>Vše zpracováno.<br>Nikdo nemusel nic přepisovat.</div></div>
-        <div class="dp"><div class="dh">Faktury_prosinec.xlsx <small>tabulka účetní</small></div>
-          <table class="dt"><thead><tr><th>Dodavatel</th><th>Číslo faktury</th><th>Splatnost</th><th style="text-align:right">Částka</th></tr></thead><tbody id="dmRows"></tbody></table>
-          <div class="dmE" id="dmEmpty">Zatím prázdno. Normálně by to tu někdo vyplňoval půl hodiny.</div></div>
-      </div>
-      <div class="dmB"><button class="btn" id="dmRun" type="button">Spustit program</button>
-        <div class="dmC"><div class="was">Ručně<b>≈ 30 min</b></div><div>S programem<b id="dmT">0,0 s</b></div></div>
-        <button class="dmA" id="dmAgain" type="button" hidden>Pustit znovu</button></div>
-      <p class="dmN">Ukázková data. Skutečný program napojíme na Vaši poštu a tabulky, třeba v Google nebo Microsoft 365.</p>
+    <div class="reels">
+      <figure><video src="/videa/v2/kavamonro.mp4" poster="/videa/v2/kavamonro.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro pražírnu Káva Monro" title="Krátké prodejní video pro pražírnu Káva Monro"></video><figcaption><b>Káva Monro</b> pražírna kávy</figcaption></figure>
+      <figure><video src="/videa/v2/mircinamydla.mp4" poster="/videa/v2/mircinamydla.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro Mirčina mýdla" title="Krátké prodejní video pro Mirčina mýdla"></video><figcaption><b>Mirčina mýdla</b> ruční mýdla</figcaption></figure>
+      <figure><video src="/videa/v2/naturescandles.mp4" poster="/videa/v2/naturescandles.jpg" controls playsinline preload="none" aria-label="Krátké prodejní video pro Nature’s Candles" title="Krátké prodejní video pro Nature’s Candles"></video><figcaption><b>Nature’s Candles</b> svíčky</figcaption></figure>
     </div>
-    <ol class="steps">
-      <li><b>Rozbor</b><span>Projdeme, co děláte ručně.</span></li>
-      <li><b>Program</b><span>Vytvoříme ho přesně pro Vás.</span></li>
-      <li><b>Předání</b><span>Naučíme tým s ním pracovat.</span></li>
-    </ol>
-    <p><a class="btn" href="#poptavka" data-sluzba="Automatizace">Chci nezávaznou konzultaci</a></p>
+  </div>
+  <div class="wrap graf">
+    <div class="graf-h"><h3>Grafika na sítě a do reklam</h3><p>Plakáty, příspěvky a kampaně</p></div>
+    <div class="graf-g">
+      <figure><img src="/grafika/plakat-lampy-600.webp" srcset="/grafika/plakat-lampy-600.webp 600w, /grafika/plakat-lampy-1080.webp 1080w" sizes="(max-width:860px) 70vw, 33vw" width="1080" height="1350" loading="lazy" alt="Reklamní plakát na stolní lampy"><figcaption>Plakát pro obchod se svítidly</figcaption></figure>
+      <figure><img src="/grafika/plakat-kvetiny-600.webp" srcset="/grafika/plakat-kvetiny-600.webp 600w, /grafika/plakat-kvetiny-1080.webp 1080w" sizes="(max-width:860px) 70vw, 33vw" width="1080" height="1350" loading="lazy" alt="Reklamní plakát květinového ateliéru"><figcaption>Plakát pro květinový ateliér</figcaption></figure>
+      <figure><img src="/grafika/plakat-dresy-600.webp" srcset="/grafika/plakat-dresy-600.webp 600w, /grafika/plakat-dresy-1080.webp 1080w" sizes="(max-width:860px) 70vw, 33vw" width="1080" height="1350" loading="lazy" alt="Reklamní plakát na cyklistické dresy"><figcaption>Kampaň na cyklistické dresy</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -547,8 +635,8 @@ html.cc-lock{overflow:hidden}
         <input type="hidden" name="from_name" value="Poptávka z marikmedia.cz">
         <input type="checkbox" name="botcheck" class="qf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <fieldset class="qf-sel"><legend>Co Vás zajímá? <small>(můžete vybrat více)</small></legend>
-          <input type="hidden" name="sluzba" value="Web"><label><input type="checkbox" class="qf-s" value="Videa a grafika"> Videa a grafika</label><label><input type="checkbox" class="qf-s" value="Web" checked> Web</label>
-          <label><input type="checkbox" class="qf-s" value="Automatizace"> Automatizace</label><em class="qf-e">Vyberte prosím aspoň jednu možnost.</em>
+          <input type="hidden" name="sluzba" value="Web"><label><input type="checkbox" class="qf-s" value="Automatizace"> Automatizace</label><label><input type="checkbox" class="qf-s" value="Aplikace"> Aplikace na míru</label>
+          <label><input type="checkbox" class="qf-s" value="Web" checked> Web</label><label><input type="checkbox" class="qf-s" value="Videa a grafika"> Videa a grafika</label><em class="qf-e">Vyberte prosím aspoň jednu možnost.</em>
         </fieldset>
         <label class="qf-auto" hidden>Jaký proces ve Vaší firmě byste potřebovali urychlit? *<textarea name="proces" rows="3" maxlength="1000" placeholder="Např. ručně přepisujeme objednávky z e-mailů do tabulky, zabere to 2 hodiny denně…"></textarea><em class="qf-e">Popište prosím proces, který chcete urychlit (20–1000 znaků, aspoň 3 slova).</em></label>
         <div class="qf-g">
@@ -585,7 +673,8 @@ html.cc-lock{overflow:hidden}
   <div class="wrap faq">
     <h2>Časté otázky</h2>
     <div>
-<details><summary>Co Marik Media dělá?</summary><p>Marik Media pomáhá firmám růst. Automatizujeme opakovanou práci programy na míru a tvoříme moderní webové stránky na míru.</p></details>
+<details><summary>Co Marik Media dělá?</summary><p>Marik Media pomáhá firmám růst. Automatizujeme opakovanou práci programy na míru, vyvíjíme webové aplikace a nástroje na míru, tvoříme webové stránky a prodejní videa s grafikou.</p></details>
+<details><summary>Co je webová aplikace nebo nástroj na míru?</summary><p>Nástroj, který běží v prohlížeči na počítači i v mobilu a dělá přesně to, co Vaše firma potřebuje: kalkulace ceny pro zákazníky, objednávky a rezervace, přehled zakázek a skladu nebo protokoly z terénu. Neplatíte měsíční licence za cizí software a data zůstávají ve Vašem účtu, například v Google tabulce.</p></details>
 <details><summary>Co je automatizace firemních procesů?</summary><p>Program na míru převezme opakovanou práci, kterou dnes zaměstnanci dělají ručně, například přepisování faktur a objednávek do tabulek. Nejdřív projdeme, co ve firmě děláte ručně, pak program vytvoříme a naučíme tým s ním pracovat. Konzultace je nezávazná.</p></details>
 <details><summary>Kolik stojí web na míru?</summary><p>Cenu stanovíme podle rozsahu webových stránek. Platíte jednorázově, bez měsíčních poplatků, hosting je zdarma.</p></details>
 <details><summary>Jak dlouho trvá výroba webu?</summary><p>Ukázku webu zdarma posíláme obvykle do 48 hodin. Plně funkční web můžete mít obvykle do 7 dnů.</p></details>
@@ -658,7 +747,7 @@ var b=document.getElementById("ccl");if(b)b.addEventListener("click",function(){
 (function(){var f=document.getElementById("poptavka");if(!f)return;var m=f.querySelector(".qf-msg"),b=f.querySelector(".qf-btn"),sub=f.querySelector("[name=subject]");
 var MAIL="marikmedia.cz@gmail.com";
 var SL=f.querySelectorAll(".qf-s"),slH=f.querySelector("[name=sluzba]");
-function setSub(){var v=[].filter.call(SL,function(c){return c.checked}).map(function(c){return c.value});slH.value=v.join(" + ");sub.value=v.indexOf("Web")>=0?"Ukázka webu zdarma":v.indexOf("Videa a grafika")>=0?"Ukázka prodejního videa zdarma":"Poptávka automatizace";var fs=f.querySelector(".qf-sel");if(v.length&&fs.classList.contains("has-e"))fs.classList.remove("has-e");var au=v.indexOf("Automatizace")>=0,AL=f.querySelector(".qf-auto"),AT=f.proces;AL.hidden=!au;AT.required=au;AT.disabled=!au;if(!au){AT.classList.remove("bad");AL.classList.remove("has-e")}}
+function setSub(){var v=[].filter.call(SL,function(c){return c.checked}).map(function(c){return c.value});slH.value=v.join(" + ");sub.value=v.indexOf("Web")>=0?"Ukázka webu zdarma":v.indexOf("Videa a grafika")>=0?"Ukázka prodejního videa zdarma":v.indexOf("Aplikace")>=0?"Poptávka aplikace na míru":"Poptávka automatizace";var fs=f.querySelector(".qf-sel");if(v.length&&fs.classList.contains("has-e"))fs.classList.remove("has-e");var au=v.indexOf("Automatizace")>=0,AL=f.querySelector(".qf-auto"),AT=f.proces;AL.hidden=!au;AT.required=au;AT.disabled=!au;if(!au){AT.classList.remove("bad");AL.classList.remove("has-e")}}
 SL.forEach(function(r){r.addEventListener("change",setSub)});setSub();
 function fallback(t){m.className="qf-msg err";m.innerHTML=t+' Napište nám prosím přímo na <a href="mailto:'+MAIL+'?subject='+encodeURIComponent(sub.value)+'">'+MAIL+'</a>.'}
 var V="aeiouyáéěíóúůýäöürl",T0=Date.now();
@@ -750,5 +839,12 @@ function fb(){var r=document.createRange();r.selectNodeContents(b.previousElemen
 </script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
 <script>document.querySelectorAll(".s-more").forEach(function(b){b.addEventListener("click",function(){var li=b.closest(".s"),o=li.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");b.textContent=o?"Skrýt ukázky":"Ukázky"})})</script>
+<script>(function(){var A=document.getElementById("clArea");if(!A)return;var W=1,f=function(n){return Math.round(n).toLocaleString("cs-CZ").replace(/\u00a0/g," ")+"\u00a0Kč"};
+function r(){var a=+A.value,k=document.querySelector("[name=clK]:checked"),rows=[[k.dataset.n+" ("+a+" m²)",a*k.value],["Montáž ("+a+" m²)",a*350]];
+if(clOdvoz.checked)rows.push(["Odvoz staré krytiny",a*120]);if(clZat.checked)rows.push(["Zateplení",a*480]);if(W)rows.push(["Střešní okna ("+W+" ks)",W*14900]);
+clA.textContent=a+" m²";clW.textContent=W;var t=0;clRows.innerHTML="";rows.forEach(function(x){t+=x[1];var tr=document.createElement("tr"),a1=document.createElement("td"),b1=document.createElement("td");a1.textContent=x[0];b1.className="n";b1.textContent=f(x[1]);tr.append(a1,b1);clRows.appendChild(tr)});
+clSum.textContent=f(t);var d=Math.max(2,Math.ceil(a/(clZat.checked?18:25)));clDays.textContent="Práce zabere zhruba "+d+" pracovních dní.";clOk.hidden=true}
+A.addEventListener("input",r);document.querySelectorAll("[name=clK],#clOdvoz,#clZat").forEach(function(i){i.addEventListener("change",r)});
+clM.addEventListener("click",function(){if(W>0){W--;r()}});clP.addEventListener("click",function(){if(W<6){W++;r()}});clSend.addEventListener("click",function(){clOk.hidden=false});r()})();</script>
 </body>
 </html>
