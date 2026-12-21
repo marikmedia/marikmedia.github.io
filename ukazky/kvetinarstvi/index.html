@@ -1,0 +1,175 @@
+<!doctype html>
+<!-- Fotografie: Unsplash (unsplash.com), Unsplash License. -->
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Ostružina · květiny a vazba, Brno – ukázkový web</title>
+<meta name="description" content="Ukázkový web fiktivního květinářství Ostružina, který vytvořil Marik Media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--mist:#e9e7ee;--ink:#1c1a20;--berry:#4d1840;--leaf:#2e4638;--petal:#f0c9d6;--soft:#6c6873}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Darker Grotesque",system-ui,sans-serif;font-weight:500;background:var(--mist);color:var(--ink);font-size:21px;line-height:1.38;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--berry);outline-offset:3px}
+img{display:block;max-width:100%}
+.pad{padding-inline:clamp(20px,5vw,72px)}
+
+nav.top{display:flex;justify-content:space-between;align-items:baseline;padding-top:26px;position:relative;z-index:3}
+nav.top .nm{font-weight:700;font-size:24px;text-decoration:none;letter-spacing:-.01em}
+nav.top ul{list-style:none;display:flex;gap:30px;font-size:19px}
+nav.top a{text-decoration:none}
+nav.top ul a:hover{color:var(--berry);text-decoration:underline;text-underline-offset:5px}
+@media(max-width:700px){nav.top ul li:not(:last-child){display:none}}
+
+/* hero: huge word with flower cut through it */
+.hero{position:relative;height:min(92vh,900px);min-height:560px;overflow:hidden}
+.word{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);font-weight:300;font-size:clamp(110px,26vw,440px);line-height:.8;letter-spacing:-.05em;text-align:center;white-space:nowrap;color:var(--berry);z-index:1}
+.flower{position:absolute;left:50%;top:6%;height:88%;aspect-ratio:3/4;transform:translateX(-50%);z-index:2;clip-path:inset(100% 0 0 0 round 300px 300px 0 0);animation:grow 1.6s cubic-bezier(.6,0,.2,1) .2s forwards}
+.flower img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.word.front{z-index:3;color:transparent;-webkit-text-stroke:1.2px var(--berry);pointer-events:none}
+@keyframes grow{to{clip-path:inset(0 0 0 0 round 300px 300px 0 0)}}
+.hero .tl{position:absolute;bottom:28px;left:clamp(20px,5vw,72px);max-width:24ch;z-index:3;font-size:22px}
+.hero .tr{position:absolute;bottom:28px;right:clamp(20px,5vw,72px);text-align:right;z-index:3;font-size:19px;color:var(--soft)}
+.hero .tr b{color:var(--ink);font-weight:600}
+@media(max-width:700px){.hero{height:auto;min-height:0;padding-bottom:30px}.flower{position:relative;left:auto;top:auto;transform:none;margin:30px auto 0;width:78%;height:auto}.word{top:40%;font-size:31vw}.hero .tl,.hero .tr{position:static;margin:20px clamp(20px,5vw,72px) 0;text-align:left}}
+
+/* week bouquet */
+.week{display:grid;grid-template-columns:5fr 6fr;gap:clamp(30px,6vw,90px);padding-block:120px 100px;align-items:end}
+.week figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.week figcaption{font-size:17px;color:var(--soft);margin-top:8px}
+.week h2{font-weight:300;font-size:clamp(46px,6vw,92px);line-height:.92;letter-spacing:-.035em;margin-bottom:26px}
+.recipe{list-style:none;border-top:1px solid var(--ink);margin-bottom:24px}
+.recipe li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid rgba(28,26,32,.18)}
+.recipe li span:last-child{color:var(--soft);font-variant-numeric:tabular-nums}
+.price{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.price b{font-size:44px;font-weight:600;font-variant-numeric:tabular-nums}
+.price span{color:var(--soft);font-size:19px}
+@media(max-width:800px){.week{grid-template-columns:1fr;padding-block:70px}}
+
+/* what we bind: editorial list with hover image */
+.what{padding-block:60px 120px;position:relative}
+.what h2{font-weight:600;font-size:22px;margin-bottom:20px}
+.ent{display:grid;grid-template-columns:1fr minmax(0,34ch);gap:30px;align-items:baseline;padding:22px 0;border-top:1px solid rgba(28,26,32,.25);text-decoration:none}
+.ent:last-child{border-bottom:1px solid rgba(28,26,32,.25)}
+.ent h3{font-weight:300;font-size:clamp(40px,6.4vw,104px);line-height:.95;letter-spacing:-.04em;transition:color .25s,transform .35s cubic-bezier(.3,.7,.2,1)}
+.ent p{color:var(--soft);font-size:20px}
+.ent:hover h3{color:var(--berry);transform:translateX(14px)}
+.peek{position:fixed;width:240px;aspect-ratio:3/4;pointer-events:none;z-index:20;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-4deg);transition:opacity .2s,transform .3s;overflow:hidden;border-radius:120px 120px 0 0}
+.peek img{width:100%;height:100%;object-fit:cover}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}
+@media(max-width:800px){.ent{grid-template-columns:1fr;gap:6px}.peek{display:none}}
+@media(hover:none){.peek{display:none}}
+
+/* subscription */
+.sub{background:var(--leaf);color:#e9eee9;padding-block:110px}
+.sub h2{font-weight:300;font-size:clamp(44px,6vw,92px);line-height:.92;letter-spacing:-.035em;max-width:12ch;margin-bottom:18px}
+.sub .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px)}
+.sub p{max-width:40ch;color:#bccbc1}
+.plans{border-top:1px solid rgba(233,238,233,.35)}
+.plan{display:grid;grid-template-columns:1fr auto;padding:20px 0;border-bottom:1px solid rgba(233,238,233,.35);gap:6px 20px}
+.plan b{font-size:30px;font-weight:500}
+.plan .p{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.plan small{grid-column:1/-1;color:#bccbc1;font-size:19px}
+@media(max-width:800px){.sub .in{grid-template-columns:1fr}}
+
+/* gallery strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,18px);padding-block:110px 40px;align-items:start}
+.strip img{width:100%;object-fit:cover}
+.strip img:nth-child(1){aspect-ratio:3/4}
+.strip img:nth-child(2){aspect-ratio:1;margin-top:90px}
+.strip img:nth-child(3){aspect-ratio:3/4;margin-top:30px}
+.strip img:nth-child(4){aspect-ratio:4/5;margin-top:140px}
+@media(max-width:700px){.strip{grid-template-columns:1fr 1fr}.strip img{margin-top:0!important}}
+
+/* visit */
+.visit{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-block:80px 110px;border-top:1px solid rgba(28,26,32,.25);margin-top:60px}
+.visit h3{font-weight:600;font-size:22px;margin-bottom:8px}
+.visit p{color:var(--soft)}
+.visit .call{font-size:clamp(34px,3.6vw,52px);font-weight:300;letter-spacing:-.02em;text-decoration:none;color:var(--berry);display:block;line-height:1;margin-bottom:10px}
+@media(max-width:800px){.visit{grid-template-columns:1fr}}
+.mm{position:fixed;left:12px;bottom:12px;z-index:30;font:600 12px/1 system-ui,sans-serif;background:var(--ink);color:#fff;padding:8px 11px;border-radius:999px;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.flower{animation:none;clip-path:inset(0 0 0 0 round 300px 300px 0 0)}.ent h3{transition:none}}
+</style>
+</head>
+<body>
+<nav class="top pad"><a class="nm" href="#">Ostružina</a><ul><li><a href="#tyden">Kytice týdne</a></li><li><a href="#vazeme">Co vážeme</a></li><li><a href="#predplatne">Předplatné</a></li><li><a href="#prijdte">Kde nás najdete</a></li></ul></nav>
+
+<header class="hero">
+ <div class="word" aria-hidden="true">ostružina</div>
+ <div class="flower"><img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=900&q=75&auto=format&fit=crop" alt="Jedna růžová kosatcová květina na šedém pozadí"></div>
+ <div class="word front" aria-hidden="true">ostružina</div>
+ <h1 class="tl">Květiny a vazba na Údolní ulici v Brně. Vážeme z toho, co zrovna kvete.</h1>
+ <p class="tr">Úterý až sobota<br><b>9–18 h</b></p>
+</header>
+
+<main>
+<section class="week pad" id="tyden">
+ <figure><img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=900&q=75&auto=format&fit=crop" alt="Volná kytice růžových a bílých květin ve skle" loading="lazy"><figcaption>Kytice týdne, 21.–27. prosince</figcaption></figure>
+ <div>
+  <h2>Tenhle týden: zimní růže a eukalyptus</h2>
+  <ul class="recipe">
+   <li><span>Zahradní růže David Austin</span><span>5 ks</span></li>
+   <li><span>Ranunculus, pudrově růžový</span><span>4 ks</span></li>
+   <li><span>Eukalyptus cinerea</span><span>3 větvičky</span></li>
+   <li><span>Sušený hortenziový květ</span><span>1 ks</span></li>
+   <li><span>Lněný provázek, bez celofánu</span><span>vždy</span></li>
+  </ul>
+  <div class="price"><b>890 Kč</b><span>větší varianta 1 290 Kč · rozvoz po Brně 150 Kč</span></div>
+ </div>
+</section>
+
+<section class="what pad" id="vazeme">
+ <h2>Co vážeme</h2>
+ <a class="ent" href="#prijdte" data-img="photo-1519378058457-4c29a0a2efac"><h3>Svatby</h3><p>Kytice nevěsty, korsáže, výzdoba stolů. Na první schůzku si přineste fotku šatů.</p></a>
+ <a class="ent" href="#prijdte" data-img="photo-1495231916356-a86217efff12"><h3>Smuteční vazba</h3><p>Věnce a kytice do dvou dnů. Doručíme přímo do obřadní síně.</p></a>
+ <a class="ent" href="#prijdte" data-img="photo-1561181286-d3fee7d55364"><h3>Pro firmy</h3><p>Květiny na recepci, které měníme každé pondělí, a dárky pro klienty.</p></a>
+ <a class="ent" href="#prijdte" data-img="photo-1591886960571-74d43a9d4166"><h3>Jen tak</h3><p>Přijďte, řekněte pro koho a za kolik. Za deset minut odcházíte s kyticí.</p></a>
+ <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+</section>
+
+<section class="sub" id="predplatne"><div class="pad in">
+ <div><h2>Květiny domů každý týden</h2><p>Kytici přineseme v pátek odpoledne, abyste ji měli na víkend. Předplatné můžete kdykoli přerušit, třeba na dovolenou.</p></div>
+ <div class="plans">
+  <div class="plan"><b>Každý týden</b><span class="p">790 Kč</span><small>za kytici včetně rozvozu, 4 kytice měsíčně</small></div>
+  <div class="plan"><b>Jednou za 14 dní</b><span class="p">850 Kč</span><small>za kytici včetně rozvozu</small></div>
+  <div class="plan"><b>Kancelář</b><span class="p">od 1 900 Kč</span><small>měsíčně, výměna každé pondělí, vázy zapůjčíme</small></div>
+ </div>
+</div></section>
+
+<section class="strip pad" aria-label="Fotografie z dílny">
+ <img src="https://images.unsplash.com/photo-1487070183336-b863922373d4?w=600&q=70&auto=format&fit=crop" alt="Květiny v kbelících před obchodem" loading="lazy">
+ <img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551?w=600&q=70&auto=format&fit=crop" alt="Bílo-červené tulipány" loading="lazy">
+ <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=600&q=70&auto=format&fit=crop" alt="Růžové tulipány ve váze" loading="lazy">
+ <img src="https://images.unsplash.com/photo-1591886960571-74d43a9d4166?w=600&q=70&auto=format&fit=crop" alt="Kytice růží ve skleněné váze" loading="lazy">
+</section>
+
+<section class="visit pad" id="prijdte">
+ <div><h3>Objednávky</h3><a class="call" href="tel:+420123456789">123 456 789</a><p>Na kytice s rozvozem týž den volejte do 11 hodin. Svatby a smuteční vazbu raději osobně.</p></div>
+ <div><h3>Obchod</h3><p>Údolní 38, Brno-střed<br>tramvaj 4, zastávka Obilní trh</p></div>
+ <div><h3>Otevřeno</h3><p>Út–Pá 9–18 h<br>So 8–12 h<br>Ne a Po zavřeno, vážeme svatby</p></div>
+</section>
+</main>
+<a class="mm" href="https://marikmedia.cz/">Ukázkový web · fiktivní firma · vytvořil Marik Media</a>
+
+<script>
+const peek=document.getElementById('peek'),pi=peek.querySelector('img');
+let tx=0,ty=0,x=0,y=0,on=false;
+document.querySelectorAll('.ent').forEach(e=>{
+ const u=`https://images.unsplash.com/${e.dataset.img}?w=500&q=70&auto=format&fit=crop`;new Image().src=u;
+ e.addEventListener('mouseenter',()=>{pi.src=u;peek.classList.add('on');on=true});
+ e.addEventListener('mouseleave',()=>{peek.classList.remove('on');on=false});
+});
+addEventListener('mousemove',ev=>{tx=ev.clientX+150;ty=ev.clientY});
+(function f(){x+=(tx-x)*.15;y+=(ty-y)*.15;peek.style.left=x+'px';peek.style.top=y+'px';requestAnimationFrame(f)})();
+/* hero words drift apart slightly on scroll */
+const ws=document.querySelectorAll('.word');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)addEventListener('scroll',()=>{const s=Math.min(scrollY,600);ws[0].style.transform=`translate(${-s*.25}px,-58%)`;ws[1].style.transform=`translate(${s*.25}px,-58%)`},{passive:true});
+</script>
+</body>
+</html>

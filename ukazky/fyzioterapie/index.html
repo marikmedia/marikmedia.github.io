@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Fyzioterapie Osa · Plzeň – ukázkový web</title>
+<meta name="description" content="Ukázkový web fiktivní fyzioterapie Osa, který vytvořil Marik Media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121519;--mute:#6a7079;--line:#e4e6e9;--bg:#ffffff;--soft:#f3f5f6;--cobalt:#2342e8;--cobalt-d:#1a33c2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.num{font-variant-numeric:tabular-nums}
+
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;font-size:18px}
+.logo i{width:20px;height:20px;border:2px solid var(--ink);border-radius:50%;position:relative}
+.logo i::after{content:"";position:absolute;left:7px;top:-6px;width:2px;height:28px;background:var(--cobalt);border-radius:2px}
+header nav{display:flex;gap:28px;align-items:center;font-size:15px}
+header nav a{text-decoration:none;color:var(--mute)}
+header nav a:hover{color:var(--ink)}
+.b{display:inline-block;background:var(--cobalt);color:#fff!important;padding:11px 18px;border-radius:8px;font-weight:600;text-decoration:none;border:0;cursor:pointer}
+.b:hover{background:var(--cobalt-d)}
+.b-ghost{background:none;color:var(--ink)!important;border:1px solid var(--line)}
+.b-ghost:hover{background:var(--soft)}
+@media(max-width:760px){header nav a:not(.b){display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:56px}
+.hero h1{font-size:clamp(38px,5.4vw,66px);line-height:1.02;letter-spacing:-.03em;font-weight:600;max-width:12ch}
+.hero p{color:var(--mute);font-size:19px;max-width:40ch;margin:22px 0 30px}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+.facts{display:flex;gap:32px;margin-top:44px;font-size:14px;color:var(--mute)}
+.facts b{display:block;color:var(--ink);font-size:22px;font-weight:600}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:44px}}
+@media(max-width:520px){.facts{gap:20px}.facts b{font-size:18px}}
+
+/* body map */
+.map{position:relative;background:var(--soft);border-radius:14px;padding:28px 32px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;min-height:460px}
+.map svg{height:420px;width:auto;display:block}
+.map .fig{fill:#e6e9ec;stroke:#c9ced5;stroke-width:1.5;stroke-linejoin:round}
+.pt{cursor:pointer}
+.pt circle.r{fill:#fff;stroke:var(--ink);stroke-width:2;transition:r .2s}
+.pt circle.c{fill:var(--ink);transition:fill .2s}
+.pt:hover circle.r,.pt:focus-visible circle.r{r:13}
+.pt.on circle.r{fill:var(--cobalt);stroke:var(--cobalt)}
+.pt.on circle.c{fill:#fff}
+.pt:focus{outline:none}
+.pt:focus-visible circle.r{stroke:var(--cobalt);stroke-width:3}
+.pulse{fill:none;stroke:var(--cobalt);stroke-width:2;opacity:0}
+.pt.on .pulse{animation:p 1.6s ease-out infinite}
+@keyframes p{0%{r:12;opacity:.7}100%{r:30;opacity:0}}
+.info h3{font-size:22px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
+.info p{font-size:15px;color:var(--mute);margin-bottom:12px}
+.info ul{list-style:none;font-size:15px;margin-bottom:16px}
+.info li{padding:6px 0;border-top:1px solid #dfe2e5}
+.info .hint{font-size:14px;color:var(--mute)}
+.info .b{font-size:15px;padding:10px 15px}
+@media(max-width:520px){.map{grid-template-columns:1fr;justify-items:center}.map svg{height:330px}}
+
+section{padding:88px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.025em;font-weight:600;line-height:1.08;margin-bottom:12px}
+.lede{color:var(--mute);max-width:56ch;margin-bottom:40px}
+
+/* services table */
+.svc{width:100%;border-collapse:collapse}
+.svc td{padding:20px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.svc tr:first-child td{border-top:1px solid var(--ink)}
+.svc td:first-child{font-weight:600;font-size:19px;width:30%;padding-right:24px}
+.svc td:nth-child(2){color:var(--mute);padding-right:24px}
+.svc td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:500}
+.svc small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+@media(max-width:700px){.svc td{display:block;width:auto!important;text-align:left!important;padding:4px 0;border:0}.svc tr{display:block;border-bottom:1px solid var(--line);padding:16px 0}.svc tr:first-child{border-top:1px solid var(--ink)}.svc tr:first-child td{border-top:0}}
+.ins{margin-top:28px;padding:18px 20px;border-left:3px solid var(--cobalt);background:var(--soft);font-size:15px;max-width:720px}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.team div{border-top:1px solid var(--line);padding-top:18px}
+.team .ini{width:52px;height:52px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:600;margin-bottom:14px}
+.team h3{font-size:19px;font-weight:600}
+.team .role{color:var(--mute);font-size:14px;margin-bottom:10px}
+.team p{font-size:15px}
+@media(max-width:800px){.team{grid-template-columns:1fr}}
+
+/* booking */
+.bk{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:start}
+@media(max-width:900px){.bk{grid-template-columns:1fr}}
+.bk>*{min-width:0}
+.step{margin-bottom:34px;border:0;min-width:0}
+.step legend{font-weight:600;margin-bottom:12px;font-size:16px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px;transition:border-color .15s,background .15s}
+.seg label:hover span{border-color:#c5c9cf}
+.seg input:checked+span{border-color:var(--cobalt);background:#eef1ff;color:var(--cobalt-d);font-weight:600}
+.seg input:focus-visible+span{outline:2px solid var(--cobalt);outline-offset:2px}
+.week{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.week button{background:none;border:1px solid var(--line);border-radius:8px;width:38px;height:38px;cursor:pointer;font-size:18px}
+.week button:disabled{opacity:.35;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.grid .d{font-size:13px;color:var(--mute);text-align:center;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.grid .d b{display:block;color:var(--ink);font-size:15px}
+.slot{position:relative}
+.slot input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.slot span{display:block;text-align:center;padding:8px 0;border-radius:6px;font-size:14px;font-variant-numeric:tabular-nums;background:var(--soft)}
+.slot:hover span{background:#e7eaed}
+.slot input:checked+span{background:var(--cobalt);color:#fff;font-weight:600}
+.slot input:focus-visible+span{outline:2px solid var(--cobalt);outline-offset:2px}
+.slot.x span{background:none;color:#c3c7cd;text-decoration:line-through}
+.slot.x input{cursor:not-allowed}
+.side{position:sticky;top:90px;border:1px solid var(--line);border-radius:14px;padding:24px}
+.side h3{font-size:18px;font-weight:600;margin-bottom:14px}
+.f{display:grid;gap:4px;margin-bottom:12px}
+.f label{font-size:13px;color:var(--mute)}
+.f input,.f textarea{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px;width:100%}
+.f textarea{min-height:70px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--cobalt)}
+.sumr{font-size:15px;padding:12px 0;border-block:1px solid var(--line);margin:6px 0 14px;display:grid;gap:4px}
+.sumr div{display:flex;justify-content:space-between;gap:10px}
+.sumr span{color:var(--mute)}
+.sumr b{font-weight:600;text-align:right}
+.side .b{width:100%;padding:13px;font-size:16px}
+.err{color:#c0262d;font-size:14px;min-height:1.3em;margin-bottom:6px}
+.ok{display:none}
+.ok .tick{width:46px;height:46px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+.ok p{font-size:15px;color:var(--mute);margin-bottom:12px}
+.ok p b{color:var(--ink)}
+
+footer{border-top:1px solid var(--line);padding:48px 0 90px;font-size:15px;color:var(--mute)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+footer b{color:var(--ink);display:block;margin-bottom:6px}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+.mm{position:fixed;left:12px;bottom:12px;z-index:30;font:600 12px/1 system-ui,sans-serif;background:#111;color:#fff;padding:8px 11px;border-radius:999px;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.pt.on .pulse{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="logo" href="#"><i></i>Fyzioterapie Osa</a>
+ <nav><a href="#co">Co řešíme</a><a href="#cenik">Ceník</a><a href="#tym">Terapeuti</a><a class="b" href="#objednat">Objednat se</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+ <div>
+  <h1>Bolest, se kterou jste se naučili žít, se dá odnaučit.</h1>
+  <p>Ambulantní fyzioterapie v Plzni na Slovanech. První návštěva trvá hodinu: hledáme příčinu, ne jen místo, které bolí.</p>
+  <div class="row"><a class="b" href="#objednat">Vybrat termín</a><a class="b b-ghost" href="#cenik">Ceník</a></div>
+  <div class="facts"><div><b class="num">60 min</b>první vyšetření</div><div><b class="num">do 5 dnů</b>volný termín</div><div><b>VZP, ZPMV, OZP</b>na poukaz</div></div>
+ </div>
+ <div class="map" id="co">
+  <svg viewBox="0 0 160 400" role="group" aria-label="Vyberte, kde vás bolí">
+   <g class="fig">
+    <circle cx="80" cy="32" r="20"/>
+    <path d="M71 50 L71 60 Q53 62 45 70 Q38 77 36 92 L30 150 Q28 168 26 186 L35 189 L43 152 L48 112 L52 150 Q50 170 52 186 L54 230 L52 300 L50 382 L65 383 L73 290 L78 202 L80 198 L82 202 L87 290 L95 383 L110 382 L108 300 L106 230 L108 186 Q110 170 108 150 L112 112 L117 152 L125 189 L134 186 Q132 168 130 150 L124 92 Q122 77 115 70 Q107 62 89 60 L89 50 Z"/>
+   </g>
+   <g class="pt" tabindex="0" role="button" data-k="krk" aria-label="Krk"><circle class="pulse" cx="80" cy="58" r="12"/><circle class="r" cx="80" cy="58" r="10"/><circle class="c" cx="80" cy="58" r="3"/></g>
+   <g class="pt" tabindex="0" role="button" data-k="rameno" aria-label="Rameno"><circle class="pulse" cx="113" cy="74" r="12"/><circle class="r" cx="113" cy="74" r="10"/><circle class="c" cx="113" cy="74" r="3"/></g>
+   <g class="pt on" tabindex="0" role="button" data-k="bedra" aria-label="Bedra"><circle class="pulse" cx="80" cy="160" r="12"/><circle class="r" cx="80" cy="160" r="10"/><circle class="c" cx="80" cy="160" r="3"/></g>
+   <g class="pt" tabindex="0" role="button" data-k="koleno" aria-label="Koleno"><circle class="pulse" cx="63" cy="292" r="12"/><circle class="r" cx="63" cy="292" r="10"/><circle class="c" cx="63" cy="292" r="3"/></g>
+   <g class="pt" tabindex="0" role="button" data-k="kotnik" aria-label="Kotník"><circle class="pulse" cx="102" cy="368" r="12"/><circle class="r" cx="102" cy="368" r="10"/><circle class="c" cx="102" cy="368" r="3"/></g>
+  </svg>
+  <div class="info" aria-live="polite">
+   <p class="hint">Klikněte, kde vás bolí.</p>
+   <h3 id="i-h"></h3><p id="i-p"></p><ul id="i-l"></ul>
+   <a class="b" href="#objednat" id="i-b">Objednat s tímto problémem</a>
+  </div>
+ </div>
+</div>
+
+<section id="cenik"><div class="wrap">
+ <h2>Ceník</h2>
+ <p class="lead lede">Platíte za čas s terapeutem, ne za počet procedur. Kartou i hotově.</p>
+ <table class="svc">
+  <tr><td>Vstupní vyšetření</td><td>Rozhovor, testy pohybu, první ošetření a plán. Odcházíte s cviky na doma.</td><td class="num">1 200 Kč<small>60 min</small></td></tr>
+  <tr><td>Terapie</td><td>Navazující návštěva: měkké techniky, mobilizace, úprava cvičení.</td><td class="num">850 Kč<small>45 min</small></td></tr>
+  <tr><td>Sportovní kontrola</td><td>Pro běžce a lezce: rozbor pohybu na videu, doporučení pro trénink.</td><td class="num">1 400 Kč<small>75 min</small></td></tr>
+  <tr><td>Těhotenství a po porodu</td><td>Pánevní dno, diastáza, záda. Terapeutka s kurzem pro ženy po porodu.</td><td class="num">950 Kč<small>50 min</small></td></tr>
+ </table>
+ <p class="ins">Máte poukaz od lékaře (FT)? Pak terapii hradí pojišťovna a nic nedoplácíte. Poukaz přineste na první návštěvu.</p>
+</div></section>
+
+<section id="tym"><div class="wrap">
+ <h2>Terapeuti</h2>
+ <p class="lede">Tři lidé, každý s jiným zaměřením. Při objednání si můžete vybrat, nebo to nechat na nás.</p>
+ <div class="team">
+  <div><div class="ini">MK</div><h3>Mgr. Marta Kubíčková</h3><p class="role">záda, krční páteř, bolesti hlavy</p><p>Patnáct let na neurologii ve fakultní nemocnici. Pracuje hlavně s lidmi, kteří sedí 8 hodin u počítače.</p></div>
+  <div><div class="ini">TH</div><h3>Bc. Tomáš Hron</h3><p class="role">sport, kolena, ramena</p><p>Dřív trenér atletiky. Řeší návrat po zranění a přetížení z běhu, lezení a tenisu.</p></div>
+  <div><div class="ini">LD</div><h3>Mgr. Lucie Dvořáková</h3><p class="role">ženy, pánevní dno, těhotenství</p><p>Specializace na péči v těhotenství a po porodu. Ordinuje úterý a čtvrtek.</p></div>
+ </div>
+</div></section>
+
+<section id="objednat"><div class="wrap">
+ <h2>Objednat se</h2>
+ <p class="lede">Vyberte službu a volný čas. Potvrzení přijde e-mailem, den předem SMS připomínka.</p>
+ <form class="bk" id="bk" novalidate>
+  <div>
+   <fieldset class="step"><legend>Služba</legend><div class="seg" id="s-svc">
+    <label><input type="radio" name="svc" value="Vstupní vyšetření" data-len="60" checked><span>Vstupní vyšetření · 60 min</span></label>
+    <label><input type="radio" name="svc" value="Terapie" data-len="45"><span>Terapie · 45 min</span></label>
+    <label><input type="radio" name="svc" value="Sportovní kontrola" data-len="75"><span>Sportovní kontrola · 75 min</span></label>
+    <label><input type="radio" name="svc" value="Těhotenství a po porodu" data-len="50"><span>Těhotenství a po porodu · 50 min</span></label>
+   </div></fieldset>
+   <fieldset class="step"><legend>Terapeut</legend><div class="seg">
+    <label><input type="radio" name="ter" value="Kdokoli volný" checked><span>Kdokoli volný</span></label>
+    <label><input type="radio" name="ter" value="Marta Kubíčková"><span>Marta Kubíčková</span></label>
+    <label><input type="radio" name="ter" value="Tomáš Hron"><span>Tomáš Hron</span></label>
+    <label><input type="radio" name="ter" value="Lucie Dvořáková"><span>Lucie Dvořáková</span></label>
+   </div></fieldset>
+   <fieldset class="step"><legend>Termín</legend>
+    <div class="week"><button type="button" id="prev" aria-label="Předchozí týden">‹</button><b id="wk" class="num"></b><button type="button" id="next" aria-label="Další týden">›</button></div>
+    <div class="grid" id="cal"></div>
+   </fieldset>
+  </div>
+  <aside class="side" id="side">
+   <div id="formbox">
+    <h3>Vaše údaje</h3>
+    <div class="f"><label for="n">Jméno a příjmení</label><input id="n" autocomplete="name" maxlength="60"></div>
+    <div class="f"><label for="e">E-mail</label><input id="e" type="email" autocomplete="email" maxlength="80"></div>
+    <div class="f"><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel" maxlength="20"></div>
+    <div class="f"><label for="m">Co vás trápí (nepovinné)</label><textarea id="m" maxlength="400"></textarea></div>
+    <div class="sumr"><div><span>Služba</span><b id="r-s"></b></div><div><span>Kdy</span><b id="r-t">vyberte čas</b></div><div><span>Terapeut</span><b id="r-p"></b></div></div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="b" type="submit">Potvrdit objednávku</button>
+   </div>
+   <div class="ok" id="ok"><div class="tick">✓</div><h3>Máte objednáno</h3><p id="ok-t"></p><p>Toto je ukázkový web: objednávka se nikam neodeslala.</p><button type="button" class="b b-ghost" id="again">Objednat další termín</button></div>
+  </aside>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div><b>Fyzioterapie Osa</b>Slovanská alej 14, 326 00 Plzeň<br>Bezbariérový vstup, parkování ve dvoře</div>
+ <div><b>Ordinační hodiny</b>Po–Pá 7:00–19:00</div>
+ <div><b>Kontakt</b>+420 123 456 789<br>recepce@osa-ukazka.cz</div>
+</div></footer>
+<a class="mm" href="https://marikmedia.cz/">Ukázkový web · fiktivní firma · vytvořil Marik Media</a>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P={
+ krk:{h:'Krk a hlava',p:'Ztuhlý krk, bolest mezi lopatkami nebo hlavy, která začíná v zátylku.',l:['Typicky po dlouhém sezení u monitoru','Uvolnění svalů a kloubů krční páteře','Krátká sestava cviků do práce'],svc:'Vstupní vyšetření',ter:'Marta Kubíčková'},
+ rameno:{h:'Rameno',p:'Bolest při zvednutí ruky nad hlavu, v noci na boku nebo po sportu.',l:['Přetížení z lezení, tenisu, posilovny','Stabilita lopatky a rotátorů','Postupný návrat k zátěži'],svc:'Sportovní kontrola',ter:'Tomáš Hron'},
+ bedra:{h:'Bedra',p:'Nejčastější důvod, proč k nám lidé chodí. Bolest v kříži, někdy vystřelující do nohy.',l:['Zjistíme, co bolest spouští','Uvolnění, stabilizace, správné ohýbání','Většině pomohou 3 až 5 návštěv'],svc:'Vstupní vyšetření',ter:'Kdokoli volný'},
+ koleno:{h:'Koleno',p:'Bolest pod čéškou, po běhu, na schodech nebo po operaci vazu.',l:['Rozbor kroku a dopadu na videu','Posílení kyčle a stehna','Rehabilitace po operaci'],svc:'Sportovní kontrola',ter:'Tomáš Hron'},
+ kotnik:{h:'Kotník a chodidlo',p:'Opakované podvrtnutí, bolest paty ráno po probuzení, plochá noha.',l:['Stabilita a rovnováha','Péče o plantární fascii','Doporučení k obuvi'],svc:'Terapie',ter:'Kdokoli volný'}};
+let cur='bedra';
+function pick(k){cur=k;$$('.pt').forEach(p=>p.classList.toggle('on',p.dataset.k===k));const d=P[k];$('#i-h').textContent=d.h;$('#i-p').textContent=d.p;$('#i-l').innerHTML=d.l.map(x=>`<li>${x}</li>`).join('')}
+$$('.pt').forEach(p=>{p.addEventListener('click',()=>pick(p.dataset.k));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(p.dataset.k)}})});
+pick('bedra');
+$('#i-b').addEventListener('click',()=>{const d=P[cur];$(`input[name=svc][value="${d.svc}"]`).checked=true;$(`input[name=ter][value="${d.ter}"]`).checked=true;$('#m').value=d.h+': ';sum()});
+
+/* calendar: 5 workdays per week, 3 weeks ahead */
+const days=['Po','Út','St','Čt','Pá'];
+const base=new Date();base.setHours(0,0,0,0);
+const mon=new Date(base);mon.setDate(base.getDate()-((base.getDay()+6)%7));
+let w=0;
+function rnd(s){const x=Math.sin(s)*1e4;return x-Math.floor(x)}
+function render(){
+ const cal=$('#cal');cal.innerHTML='';const st=new Date(mon);st.setDate(mon.getDate()+w*7);
+ const en=new Date(st);en.setDate(st.getDate()+4);
+ $('#wk').textContent=`${st.getDate()}. ${st.getMonth()+1}. – ${en.getDate()}. ${en.getMonth()+1}.`;
+ $('#prev').disabled=w===0;$('#next').disabled=w===2;
+ const times=['7:30','9:00','10:30','13:00','14:30','16:00','17:30'];
+ for(let i=0;i<5;i++){const d=new Date(st);d.setDate(st.getDate()+i);const h=document.createElement('div');h.className='d';h.innerHTML=`${days[i]}<b class="num">${d.getDate()}. ${d.getMonth()+1}.</b>`;cal.appendChild(h)}
+ times.forEach((t,ti)=>{for(let i=0;i<5;i++){const d=new Date(st);d.setDate(st.getDate()+i);
+  const past=d<base||(d.getTime()===base.getTime()&&+t.split(':')[0]<=new Date().getHours());
+  const busy=past||rnd(d.getTime()/864e5*7+ti)<.55;
+  const l=document.createElement('label');l.className='slot'+(busy?' x':'');
+  l.innerHTML=`<input type="radio" name="slot" value="${d.getDate()}. ${d.getMonth()+1}. (${days[i].toLowerCase()}) v ${t}" ${busy?'disabled':''} aria-label="${days[i]} ${d.getDate()}. ${d.getMonth()+1}. ${t}${busy?' obsazeno':''}"><span>${t}</span>`;cal.appendChild(l)}});
+ sum();
+}
+$('#prev').onclick=()=>{w--;render()};$('#next').onclick=()=>{w++;render()};
+function sum(){const s=$('input[name=svc]:checked'),sl=$('input[name=slot]:checked');$('#r-s').textContent=`${s.value}, ${s.dataset.len} min`;$('#r-t').textContent=sl?sl.value:'vyberte čas';$('#r-p').textContent=$('input[name=ter]:checked').value}
+$('#bk').addEventListener('change',sum);render();
+$('#bk').addEventListener('submit',e=>{e.preventDefault();const er=$('#err');
+ const n=$('#n').value.trim(),em=$('#e').value.trim(),t=$('#t').value.replace(/\s/g,'');
+ if(!$('input[name=slot]:checked'))return er.textContent='Vyberte v kalendáři volný čas.';
+ if(n.length<3)return er.textContent='Doplňte jméno a příjmení.';
+ if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em))return er.textContent='Zkontrolujte e-mail.';
+ if(!/^\+?\d{9,15}$/.test(t))return er.textContent='Telefon zadejte číslem, 9 až 15 číslic.';
+ er.textContent='';$('#ok-t').innerHTML=`<b>${$('#r-s').textContent}</b><br>${$('#r-t').textContent}<br>${$('#r-p').textContent}`;
+ $('#formbox').style.display='none';$('#ok').style.display='block';});
+$('#again').onclick=()=>{$('#formbox').style.display='';$('#ok').style.display='none'};
+</script>
+</body>
+</html>

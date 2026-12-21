@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Apogeum · VR aréna Ostrava – ukázkový web</title>
+<meta name="description" content="Ukázkový web fiktivní VR arény Apogeum, který vytvořil Marik Media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap" rel="stylesheet">
+<style>
+:root{--void:#04050c;--deep:#0a0f26;--dust:#8f98c2;--star:#f3f4fb;--ion:#39dcff;--flare:#ffb03a;--hull:#161c3a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--void)}
+body{font-family:Anybody,system-ui,sans-serif;font-variation-settings:"wdth" 100;color:var(--star);background:var(--void);overflow-x:hidden;font-size:17px;line-height:1.5}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ion);outline-offset:3px}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+main,header,footer{position:relative;z-index:1}
+
+/* top */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,48px);mix-blend-mode:difference}
+.logo{font-weight:800;font-stretch:150%;font-variation-settings:"wdth" 150;letter-spacing:.02em;text-decoration:none;font-size:15px}
+.top nav{display:flex;gap:26px;font-size:14px}
+.top nav a{text-decoration:none;opacity:.8}
+.top nav a:hover{opacity:1}
+.top .go{background:var(--star);color:#000;padding:9px 16px;border-radius:999px;font-weight:700;opacity:1}
+@media(max-width:720px){.top nav a:not(.go){display:none}}
+
+/* hero */
+.hero{height:100vh;min-height:560px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.count{position:absolute;font-size:clamp(120px,30vw,380px);font-weight:900;font-variation-settings:"wdth" 50;color:var(--flare);pointer-events:none;opacity:0}
+.wordmark{font-weight:900;font-size:clamp(84px,17vw,270px);line-height:.82;letter-spacing:.01em;font-variation-settings:"wdth" 50;display:flex;justify-content:center;user-select:none}
+.wordmark span{display:inline-block;transform:translateY(120%);opacity:0}
+.hero .sub{margin-top:28px;font-size:clamp(17px,2vw,22px);max-width:30ch;margin-inline:auto;color:var(--dust);opacity:0}
+.hero .sub b{color:var(--star);font-weight:600}
+.hero .ctas{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn-f{background:var(--flare);color:#140b00}
+.btn-f:hover{background:#ffc566}
+.btn-o{border:1px solid rgba(243,244,251,.35);background:transparent}
+.btn-o:hover{border-color:var(--star)}
+.coords{position:absolute;bottom:26px;left:clamp(18px,4vw,48px);right:clamp(18px,4vw,48px);display:flex;justify-content:space-between;font-size:12px;color:var(--dust);font-variation-settings:"wdth" 75;letter-spacing:.06em}
+.coords b{color:var(--star);font-weight:500}
+
+/* missions horizontal */
+.missions{position:relative;height:400vh}
+.m-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.m-head{padding:0 clamp(18px,4vw,48px);display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
+.m-head h2{font-size:clamp(34px,5.4vw,76px);line-height:.95;font-weight:800;font-variation-settings:"wdth" 62}
+.m-head p{max-width:34ch;color:var(--dust)}
+.track{display:flex;gap:clamp(16px,2vw,28px);padding:0 clamp(18px,4vw,48px);will-change:transform}
+.mis{flex:0 0 min(78vw,560px);height:min(58vh,520px);border-radius:6px;position:relative;overflow:hidden;background:var(--hull);display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.mis canvas{position:absolute;inset:0;width:100%;height:100%}
+.mis>*:not(canvas){position:relative}
+.mis .tag{position:absolute;top:24px;left:28px;font-size:13px;color:var(--dust);font-variation-settings:"wdth" 75}
+.mis h3{font-size:clamp(34px,4.4vw,58px);font-weight:900;line-height:.92;font-variation-settings:"wdth" 55;margin-bottom:12px}
+.mis p{color:#c9cee6;max-width:38ch;font-size:16px}
+.mis dl{display:flex;gap:26px;margin-top:18px;font-size:14px;font-variant-numeric:tabular-nums}
+.mis dt{color:var(--dust);font-size:12px}
+.mis dd{font-weight:700}
+
+/* how */
+.how{padding:18vh clamp(18px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;max-width:1300px;margin:0 auto}
+.how h2{font-size:clamp(34px,5vw,70px);line-height:.95;font-weight:800;font-variation-settings:"wdth" 62}
+.how .steps{list-style:none;display:grid;gap:26px}
+.how li{display:grid;grid-template-columns:88px 1fr;gap:18px;border-top:1px solid rgba(143,152,194,.25);padding-top:18px}
+.how li b{font-size:30px;font-weight:700;font-variation-settings:"wdth" 50;color:var(--ion);font-variant-numeric:tabular-nums}
+.how li h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.how li p{color:var(--dust);font-size:16px}
+@media(max-width:860px){.how{grid-template-columns:1fr}}
+
+/* stats band */
+.band{padding:10vh 0;overflow:hidden;border-block:1px solid rgba(143,152,194,.18);background:rgba(4,5,12,.65)}
+.band .row{display:flex;gap:60px;white-space:nowrap;font-size:clamp(40px,7vw,110px);font-weight:900;font-variation-settings:"wdth" 50;width:max-content}
+.band .row span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--dust)}
+
+/* booking */
+.book{padding:16vh clamp(18px,4vw,48px) 12vh;max-width:1180px;margin:0 auto}
+.book h2{font-size:clamp(40px,6.4vw,96px);line-height:.9;font-weight:900;font-variation-settings:"wdth" 55;margin-bottom:14px}
+.book .lead{color:var(--dust);max-width:52ch;margin-bottom:48px}
+.panel{display:grid;grid-template-columns:1.35fr 1fr;gap:28px}
+.panel>*{min-width:0}
+@media(max-width:900px){.panel{grid-template-columns:1fr}}
+.card{background:rgba(10,15,38,.86);border:1px solid rgba(143,152,194,.2);border-radius:6px;padding:clamp(20px,3vw,34px)}
+.fs{border:0;margin-bottom:30px;min-width:0}
+.fs legend{font-size:13px;color:var(--dust);margin-bottom:12px;font-variation-settings:"wdth" 75;letter-spacing:.04em}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opt span{display:block;padding:11px 16px;border:1px solid rgba(143,152,194,.35);border-radius:4px;font-size:15px;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s}
+.opt input:checked+span{background:var(--star);color:#05060e;border-color:var(--star);font-weight:700}
+.opt input:focus-visible+span{outline:2px solid var(--ion);outline-offset:2px}
+.opt input:disabled+span{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.opt.day span{text-align:center;min-width:62px;line-height:1.15}
+.opt.day small{display:block;font-size:11px;opacity:.7}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:44px;height:44px;border-radius:4px;border:1px solid rgba(143,152,194,.35);background:none;font-size:22px;cursor:pointer}
+.stepper output{font-size:34px;font-weight:800;min-width:2ch;text-align:center;font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 60}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld label{font-size:13px;color:var(--dust)}
+.fld input{background:transparent;border:0;border-bottom:1px solid rgba(143,152,194,.45);padding:10px 0;font-size:17px;border-radius:0}
+.fld input:focus{outline:none;border-bottom-color:var(--ion)}
+.sum{display:flex;flex-direction:column;gap:14px}
+.sum .line{display:flex;justify-content:space-between;color:var(--dust);font-size:15px;font-variant-numeric:tabular-nums;border-bottom:1px dashed rgba(143,152,194,.2);padding-bottom:10px}
+.sum .line b{color:var(--star);font-weight:600}
+.sum .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.sum .total b{font-size:46px;font-weight:900;font-variation-settings:"wdth" 55;font-variant-numeric:tabular-nums}
+.sum .btn{justify-content:center;margin-top:10px;width:100%}
+.note{font-size:13px;color:var(--dust)}
+.err{color:var(--flare);font-size:14px;min-height:1.4em}
+.done{display:none;text-align:center;padding:40px 10px}
+.done h3{font-size:clamp(32px,4vw,52px);font-weight:900;font-variation-settings:"wdth" 55;margin-bottom:10px}
+.done p{color:var(--dust);max-width:40ch;margin:0 auto 20px}
+
+/* footer */
+footer{padding:60px clamp(18px,4vw,48px) 90px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;border-top:1px solid rgba(143,152,194,.18);background:rgba(4,5,12,.85);font-size:15px;color:var(--dust)}
+footer h4{color:var(--star);font-size:14px;margin-bottom:8px}
+footer .big{font-size:clamp(48px,9vw,140px);font-weight:900;font-variation-settings:"wdth" 50;color:var(--hull);grid-column:1/-1;line-height:.8;-webkit-text-stroke:1px #2a335f}
+@media(max-width:720px){footer{grid-template-columns:1fr}}
+.mm{position:fixed;left:12px;bottom:12px;z-index:30;font:600 12px/1 system-ui,sans-serif;background:#fff;color:#111;padding:8px 11px;border-radius:999px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+
+/* flash for warp */
+.flash{position:fixed;inset:0;background:var(--star);z-index:40;pointer-events:none;opacity:0}
+@media(prefers-reduced-motion:reduce){.missions{height:auto}.m-stick{position:static;height:auto;padding:12vh 0}.track{overflow-x:auto}}
+@media(max-width:720px){
+ .missions{height:auto}.m-stick{position:static;height:auto;padding:14vh 0 6vh}
+ .m-head{flex-direction:column;align-items:start}
+ .track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+ .mis{scroll-snap-align:center;height:440px;flex-basis:84vw}
+ .coords{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="flash" id="flash"></div>
+
+<header class="top">
+ <a class="logo" href="#">APOGEUM</a>
+ <nav><a href="#mise">Mise</a><a href="#jak">Jak to probíhá</a><a href="#cenik">Ceník</a><a class="go" href="#rezervace">Rezervovat</a></nav>
+</header>
+
+<main>
+<section class="hero" id="hero">
+ <div class="count" id="count" aria-hidden="true">3</div>
+ <div>
+  <h1 class="wordmark" id="wm" aria-label="Apogeum"><span>A</span><span>P</span><span>O</span><span>G</span><span>E</span><span>U</span><span>M</span></h1>
+  <p class="sub" id="sub">VR aréna pro 2 až 8 hráčů. <b>Volný pohyb po 400 m²</b>, bez kabelů, bez ovladače v ruce.</p>
+  <div class="ctas" id="ctas"><a class="btn btn-f" href="#rezervace">Vybrat termín</a><a class="btn btn-o" href="#mise">Prohlédnout mise</a></div>
+ </div>
+ <div class="coords"><span>49.8209° N · 18.2625° E</span><span>Hala 3, Výstaviště Černá louka, Ostrava</span><span>Otevřeno <b>dnes 14–23 h</b></span></div>
+</section>
+
+<section class="missions" id="mise">
+ <div class="m-stick">
+  <div class="m-head">
+   <h2>Tři mise.<br>Žádná není na sezení.</h2>
+   <p>Každá hra trvá 45 minut. Chodíte, krčíte se, lezete po žebříku, který opravdu stojí v hale.</p>
+  </div>
+  <div class="track" id="track">
+   <article class="mis" data-planet="titan"><canvas></canvas><span class="tag">Týmová mise</span><h3>Přistání<br>na Titanu</h3><p>Váš modul spadl o 3 km vedle základny. Máte kyslík na 40 minut a jednoho zraněného kolegu.</p><dl><div><dt>Hráči</dt><dd>2–6</dd></div><div><dt>Obtížnost</dt><dd>střední</dd></div><div><dt>Od</dt><dd>12 let</dd></div></dl></article>
+   <article class="mis" data-planet="wreck"><canvas></canvas><span class="tag">Úniková mise</span><h3>Vrak<br>Kassandra</h3><p>Opuštěná nákladní loď, vypnutá gravitace a dveře, které se otevřou jen když promluví dva hráči naráz.</p><dl><div><dt>Hráči</dt><dd>2–4</dd></div><div><dt>Obtížnost</dt><dd>těžká</dd></div><div><dt>Od</dt><dd>15 let</dd></div></dl></article>
+   <article class="mis" data-planet="ring"><canvas></canvas><span class="tag">Souboj dvou týmů</span><h3>Prstenec<br>Saturnu</h3><p>Dva týmy po čtyřech na úlomcích ledu. Kdo první obsadí stanici, vyhrává. Ideální na firemní akce.</p><dl><div><dt>Hráči</dt><dd>4–8</dd></div><div><dt>Obtížnost</dt><dd>lehká</dd></div><div><dt>Od</dt><dd>10 let</dd></div></dl></article>
+   <article class="mis" data-planet="bh"><canvas></canvas><span class="tag">Od února</span><h3>Horizont<br>událostí</h3><p>Čtvrtá mise se ladí. Kdo ji chce zkusit jako první, napíše si o testovací večer na recepci.</p><dl><div><dt>Hráči</dt><dd>2–6</dd></div><div><dt>Spuštění</dt><dd>únor</dd></div></dl></article>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-hidden="true"><div class="row" id="band"><span>400 m² volného pohybu</span><span>8 hráčů naráz</span><span>45 minut mise</span><span>400 m² volného pohybu</span><span>8 hráčů naráz</span><span>45 minut mise</span></div></section>
+
+<section class="how" id="jak">
+ <h2>Od dveří do vesmíru za deset minut.</h2>
+ <ol class="steps">
+  <li><b>−10</b><div><h3>Příchod a briefing</h3><p>Přijďte 10 minut před časem. Šatna je zdarma, boty si necháte své.</p></div></li>
+  <li><b>−5</b><div><h3>Výstroj</h3><p>Lehký batoh s počítačem, brýle a senzory na zápěstí. Nic netáhne kabel.</p></div></li>
+  <li><b>0</b><div><h3>Start mise</h3><p>Hala se promění v povrch měsíce. Vidíte se navzájem jako astronauty.</p></div></li>
+  <li><b>+45</b><div><h3>Záznam a výsledky</h3><p>Video z mise vám pošleme e-mailem. Na baru čeká tabulka nejrychlejších týmů.</p></div></li>
+ </ol>
+</section>
+
+<section class="book" id="rezervace">
+ <h2 id="cenik">Rezervace</h2>
+ <p class="lead">Cena je 390 Kč za hráče a misi. Ve všední dny do 17 h platíte 320 Kč. Platí se na místě kartou nebo hotově.</p>
+ <form class="panel" id="f" novalidate>
+  <div class="card">
+   <fieldset class="fs"><legend>Mise</legend><div class="opts" id="o-mise">
+    <label class="opt"><input type="radio" name="mise" value="Přistání na Titanu" data-min="2" data-max="6" checked><span>Přistání na Titanu</span></label>
+    <label class="opt"><input type="radio" name="mise" value="Vrak Kassandra" data-min="2" data-max="4"><span>Vrak Kassandra</span></label>
+    <label class="opt"><input type="radio" name="mise" value="Prstenec Saturnu" data-min="4" data-max="8"><span>Prstenec Saturnu</span></label>
+   </div></fieldset>
+   <fieldset class="fs"><legend>Počet hráčů</legend>
+    <div class="stepper"><button type="button" id="minus" aria-label="Ubrat hráče">−</button><output id="pl" aria-live="polite">4</output><button type="button" id="plus" aria-label="Přidat hráče">+</button><span class="note" id="plnote">2 až 6 hráčů</span></div>
+   </fieldset>
+   <fieldset class="fs"><legend>Den</legend><div class="days" id="days"></div></fieldset>
+   <fieldset class="fs"><legend>Čas startu</legend><div class="opts" id="times"></div></fieldset>
+  </div>
+  <div class="card sum" id="sum">
+   <div id="sumin">
+    <div class="fld"><label for="jm">Jméno</label><input id="jm" autocomplete="name" maxlength="60"></div>
+    <div class="fld"><label for="em">E-mail</label><input id="em" type="email" autocomplete="email" maxlength="80"></div>
+    <div class="fld"><label for="tl">Telefon</label><input id="tl" type="tel" autocomplete="tel" maxlength="20"></div>
+    <div class="line"><span>Mise</span><b id="s-m">–</b></div>
+    <div class="line"><span>Termín</span><b id="s-t">vyberte čas</b></div>
+    <div class="line"><span id="s-pl">4 × 390 Kč</span><b id="s-sub">1 560 Kč</b></div>
+    <div class="total"><span>Celkem</span><b id="s-tot">1 560 Kč</b></div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn btn-f" type="submit">Rezervovat termín</button>
+    <p class="note">Rezervaci můžete zrušit zdarma do 24 hodin před startem.</p>
+   </div>
+   <div class="done" id="done"><h3>Start potvrzen</h3><p id="done-t"></p><p class="note">Toto je ukázkový web: rezervace se nikam neodeslala.</p><button class="btn btn-o" type="button" id="again">Nová rezervace</button></div>
+  </div>
+ </form>
+</section>
+</main>
+
+<footer>
+ <div><h4>Adresa</h4>Výstaviště Černá louka, hala 3<br>702 00 Ostrava</div>
+ <div><h4>Otevřeno</h4>Po–Čt 14–22 h<br>Pá–Ne 10–23 h</div>
+ <div><h4>Kontakt</h4>+420 123 456 789<br>start@apogeum-ukazka.cz</div>
+ <div class="big" aria-hidden="true">APOGEUM</div>
+</footer>
+<a class="mm" href="https://marikmedia.cz/">Ukázkový web · fiktivní firma · vytvořil Marik Media</a>
+
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- starfield with warp ---------- */
+const sky=$('#sky'),cx=sky.getContext('2d');
+let W,H,DPR,stars=[],warp=RM?0:1.6,warpTarget=0,mx=0,my=0;
+function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;sky.width=W*DPR;sky.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+size();addEventListener('resize',size);
+const N=innerWidth<720?380:900;
+for(let i=0;i<N;i++)stars.push({x:(Math.random()-.5)*2,y:(Math.random()-.5)*2,z:Math.random(),c:Math.random()<.08?'#ffcf8a':Math.random()<.12?'#9fe9ff':'#f3f4fb'});
+addEventListener('pointermove',e=>{mx=(e.clientX/W-.5);my=(e.clientY/H-.5)});
+let lastY=scrollY,scrollV=0;
+function sky_frame(){
+ const v=Math.abs(scrollY-lastY);lastY=scrollY;scrollV+= (Math.min(v,80)/80-scrollV)*.1;
+ warp+=(warpTarget+scrollV*.9-warp)*.06;
+ cx.fillStyle=`rgba(4,5,12,${0.35+0.5*(1-Math.min(warp,1))})`;cx.fillRect(0,0,W,H);
+ const fx=W/2+mx*-60,fy=H/2+my*-60,sp=.0018+warp*.02;
+ for(const s of stars){
+  const pz=s.z;s.z-=sp; if(s.z<=.02){s.z=1;s.x=(Math.random()-.5)*2;s.y=(Math.random()-.5)*2;continue}
+  const k=W*.5, x=fx+s.x/s.z*k, y=fy+s.y/s.z*k, px=fx+s.x/pz*k, py=fy+s.y/pz*k;
+  if(x<-50||x>W+50||y<-50||y>H+50){s.z=1;continue}
+  const a=Math.min(1,(1-s.z)*1.4), r=(1-s.z)*1.8;
+  cx.strokeStyle=s.c;cx.globalAlpha=a;cx.lineWidth=Math.max(.6,r);
+  cx.beginPath();cx.moveTo(px,py);cx.lineTo(x+(x-px)*warp*4,y+(y-py)*warp*4);cx.stroke();
+ }
+ cx.globalAlpha=1;
+ requestAnimationFrame(sky_frame);
+}
+cx.fillStyle='#04050c';cx.fillRect(0,0,W,H);
+requestAnimationFrame(sky_frame);
+
+/* ---------- intro: countdown -> ignition -> wordmark ---------- */
+const letters=$$('#wm span');
+function show(){
+ letters.forEach((l,i)=>l.animate([{transform:'translateY(120%)',opacity:0,fontVariationSettings:'"wdth" 150'},{transform:'translateY(0)',opacity:1,fontVariationSettings:'"wdth" 50'}],{duration:RM?1:900,delay:RM?0:i*55,easing:'cubic-bezier(.2,.9,.1,1)',fill:'forwards'}));
+ ['#sub','#ctas'].forEach((s,i)=>$(s).animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:RM?1:700,delay:RM?0:700+i*150,fill:'forwards',easing:'ease-out'}));
+}
+if(RM||sessionStorage.apIntro){warp=0;show()}else{
+ sessionStorage.apIntro=1;const c=$('#count');let n=3;
+ const tick=()=>{ if(n===0){c.style.opacity=0;warp=3.2;setTimeout(()=>{$('#flash').animate([{opacity:.85},{opacity:0}],{duration:700,easing:'ease-out'});warp=.2;show()},650);return}
+  c.textContent=n;c.animate([{opacity:0,transform:'scale(1.6)',fontVariationSettings:'"wdth" 150'},{opacity:1,transform:'scale(1)',fontVariationSettings:'"wdth" 50',offset:.35},{opacity:0,transform:'scale(.7)'}],{duration:560,easing:'ease-out'});n--;setTimeout(tick,560)};
+ setTimeout(tick,250);
+}
+
+/* wordmark reacts to pointer: letters near cursor widen */
+const wm=$('#wm');
+if(!RM)wm.addEventListener('pointermove',e=>{letters.forEach(l=>{const r=l.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2));const w=50+Math.max(0,1-d/260)*100;l.style.fontVariationSettings=`"wdth" ${w}`;l.style.transition='font-variation-settings .25s'})});
+wm.addEventListener('pointerleave',()=>letters.forEach(l=>l.style.fontVariationSettings='"wdth" 50'));
+
+/* ---------- missions: pinned horizontal travel ---------- */
+const sec=$('#mise'),track=$('#track');
+function hscroll(){
+ if(innerWidth<=720||RM){track.style.transform='';return}
+ const r=sec.getBoundingClientRect(),max=track.scrollWidth-innerWidth+ (innerWidth*.04);
+ const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+ track.style.transform=`translate3d(${-p*max}px,0,0)`;
+}
+addEventListener('scroll',hscroll,{passive:true});addEventListener('resize',hscroll);hscroll();
+
+/* planets drawn on each mission card */
+function planet(cv,type,t){
+ const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;
+ if(cv.width!==Math.round(r.width*d)){cv.width=r.width*d;cv.height=r.height*d}
+ const g=cv.getContext('2d'),w=cv.width,h=cv.height;g.clearRect(0,0,w,h);
+ const px=w*.68,py=h*.36,R=Math.min(w,h)*.33;
+ if(type==='titan'){
+  let gr=g.createRadialGradient(px-R*.4,py-R*.4,R*.1,px,py,R);gr.addColorStop(0,'#ffcf7a');gr.addColorStop(.6,'#c9781e');gr.addColorStop(1,'#3a1a05');
+  g.fillStyle=gr;g.beginPath();g.arc(px,py,R,0,7);g.fill();
+  g.save();g.beginPath();g.arc(px,py,R,0,7);g.clip();g.globalAlpha=.18;g.fillStyle='#fff3d6';
+  for(let i=0;i<7;i++){g.fillRect(px-R,py-R+i*R*.3+((t*.01+i*9)%(R*.3))-R*.15,R*2,R*.06)}g.restore();
+  g.globalAlpha=1;g.strokeStyle='rgba(255,207,122,.35)';g.lineWidth=d*1.4;g.beginPath();g.arc(px,py,R*1.08,0,7);g.stroke();
+ } else if(type==='wreck'){
+  g.save();g.translate(px,py);g.rotate(Math.sin(t*.0004)*.25-.3);
+  g.fillStyle='#2b3360';g.fillRect(-R*1.1,-R*.18,R*2.2,R*.36);g.fillStyle='#3c4680';g.fillRect(-R*.5,-R*.42,R*.7,R*.84);
+  g.fillStyle='#39dcff';for(let i=0;i<9;i++){g.globalAlpha=(Math.sin(t*.004+i)+1)/2*.9;g.fillRect(-R*1+i*R*.22,-R*.05,R*.06,R*.1)}
+  g.globalAlpha=1;g.fillStyle='#04050c';g.beginPath();g.moveTo(R*.7,-R*.18);g.lineTo(R*1.15,-R*.3);g.lineTo(R*.95,R*.05);g.lineTo(R*1.2,R*.25);g.lineTo(R*.75,R*.18);g.fill();g.restore();
+  for(let i=0;i<14;i++){const a=i*2.4+t*.0002,rr=R*(1.2+(i%4)*.18);g.fillStyle='#6b76b0';g.fillRect(px+Math.cos(a)*rr,py+Math.sin(a)*rr*.5,d*3,d*3)}
+ } else if(type==='ring'){
+  let gr=g.createRadialGradient(px-R*.3,py-R*.3,R*.1,px,py,R*.8);gr.addColorStop(0,'#f6e7c4');gr.addColorStop(1,'#8a6a3a');
+  const ring=(front)=>{g.save();g.translate(px,py);g.rotate(-.35);g.scale(1,.26);for(let k=0;k<5;k++){g.strokeStyle=`rgba(${220-k*20},${200-k*18},${170-k*15},.7)`;g.lineWidth=R*.08;g.beginPath();g.arc(0,0,R*(1.15+k*.11),front?0:Math.PI,front?Math.PI:Math.PI*2);g.stroke()}g.restore()};
+  ring(false);g.fillStyle=gr;g.beginPath();g.arc(px,py,R*.78,0,7);g.fill();ring(true);
+ } else {
+  g.save();g.translate(px,py);
+  for(let k=0;k<60;k++){const a=k/60*Math.PI*2+t*.0008,rr=R*(.9+.25*Math.sin(k*1.7));g.strokeStyle=`hsla(${30+k%3*12},100%,${60+k%5*6}%,.5)`;g.lineWidth=d*1.2;g.beginPath();g.ellipse(0,0,rr,rr*.22,-.3,a,a+.5);g.stroke()}
+  g.fillStyle='#000';g.beginPath();g.arc(0,0,R*.48,0,7);g.fill();g.strokeStyle='rgba(255,176,58,.9)';g.lineWidth=d*2;g.beginPath();g.arc(0,0,R*.5,0,7);g.stroke();g.restore();
+ }
+}
+const cards=$$('.mis');
+function cardsFrame(t){cards.forEach(c=>planet(c.querySelector('canvas'),c.dataset.planet,RM?0:t));if(!RM)requestAnimationFrame(cardsFrame)}
+requestAnimationFrame(cardsFrame);
+
+/* stats band drifts with scroll */
+const band=$('#band');
+addEventListener('scroll',()=>{const r=band.getBoundingClientRect();band.style.transform=`translateX(${-(innerHeight-r.top)*.4}px)`},{passive:true});
+
+/* ---------- booking (frontend demo only, nothing is sent) ---------- */
+const fmt=n=>n.toLocaleString('cs-CZ')+' Kč';
+let players=4;
+const dd=$('#days'),tt=$('#times');
+const dn=['ne','po','út','st','čt','pá','so'];
+const today=new Date();
+for(let i=0;i<14;i++){const d=new Date(today);d.setDate(d.getDate()+i);
+ const l=document.createElement('label');l.className='opt day';
+ l.innerHTML=`<input type="radio" name="den" value="${d.toISOString().slice(0,10)}" ${i===0?'checked':''}><span>${i===0?'dnes':dn[d.getDay()]}<small>${d.getDate()}. ${d.getMonth()+1}.</small></span>`;dd.appendChild(l)}
+function seeded(s){let x=Math.sin(s)*1e4;return x-Math.floor(x)}
+function renderTimes(){
+ const v=$('input[name=den]:checked').value,d=new Date(v),we=d.getDay()===0||d.getDay()===6;
+ const slots=we?['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00','22:00']:['14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00'];
+ const isToday=v===today.toISOString().slice(0,10);
+ tt.innerHTML='';slots.forEach((s,i)=>{const busy=seeded(+v.replaceAll('-','')+i)<.32||(isToday&&+s.slice(0,2)<=today.getHours());
+  const l=document.createElement('label');l.className='opt';l.innerHTML=`<input type="radio" name="cas" value="${s}" ${busy?'disabled':''}><span>${s}</span>`;tt.appendChild(l)});
+ calc();
+}
+function price(){const v=$('input[name=den]:checked').value,d=new Date(v),c=$('input[name=cas]:checked');const wd=d.getDay()>0&&d.getDay()<6;return wd&&c&&+c.value.slice(0,2)<17?320:390}
+function calc(){
+ const m=$('input[name=mise]:checked'),mn=+m.dataset.min,mxp=+m.dataset.max;players=Math.min(mxp,Math.max(mn,players));
+ $('#pl').textContent=players;$('#plnote').textContent=`${mn} až ${mxp} hráčů`;
+ const c=$('input[name=cas]:checked'),dv=$('input[name=den]:checked').value,d=new Date(dv);
+ $('#s-m').textContent=m.value;$('#s-t').textContent=c?`${d.getDate()}. ${d.getMonth()+1}. v ${c.value}`:'vyberte čas';
+ const p=price();$('#s-pl').textContent=`${players} × ${p} Kč`;$('#s-sub').textContent=fmt(players*p);$('#s-tot').textContent=fmt(players*p);
+}
+$('#f').addEventListener('change',e=>{if(e.target.name==='den')renderTimes();else calc()});
+$('#minus').onclick=()=>{players--;calc()};$('#plus').onclick=()=>{players++;calc()};
+renderTimes();
+$('#f').addEventListener('submit',e=>{e.preventDefault();
+ const err=$('#err'),jm=$('#jm').value.trim(),em=$('#em').value.trim(),tl=$('#tl').value.replace(/\s/g,'');
+ if(!$('input[name=cas]:checked'))return err.textContent='Vyberte prosím čas startu.';
+ if(jm.length<2)return err.textContent='Napište prosím své jméno.';
+ if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em))return err.textContent='E-mail nevypadá správně.';
+ if(!/^\+?\d{9,15}$/.test(tl))return err.textContent='Telefon zadejte prosím číslem (9 až 15 číslic).';
+ err.textContent='';
+ $('#done-t').textContent=`${$('#s-m').textContent}, ${$('#s-t').textContent}, ${players} hráčů. Potvrzení by teď odešlo na ${em}.`;
+ warp=3;setTimeout(()=>warp=0,900);
+ $('#sumin').style.display='none';$('#done').style.display='block';
+});
+$('#again').onclick=()=>{$('#sumin').style.display='';$('#done').style.display='none'};
+</script>
+</body>
+</html>

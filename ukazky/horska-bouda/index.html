@@ -1,0 +1,281 @@
+<!doctype html>
+<!-- Fotografie: Unsplash (unsplash.com), Unsplash License. -->
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Bouda Jeřabina · Krkonoše – ukázkový web</title>
+<meta name="description" content="Ukázkový web fiktivní horské boudy Jeřabina, který vytvořil Marik Media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--snow:#f3f5f4;--spruce:#163a2e;--spruce2:#22503f;--stone:#5b6763;--rowan:#c4341d;--rowan-d:#a52914;--wood:#b98a58;--line:#d5dbd8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-optical-sizing:auto;background:var(--snow);color:var(--spruce);font-size:18px;line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--rowan);outline-offset:3px}
+.c{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,40px) 0 clamp(64px,8vw,110px)}
+@media(max-width:700px){.c{padding-left:20px}}
+.num{font-variant-numeric:tabular-nums}
+
+/* altimeter */
+.alt{position:fixed;left:clamp(14px,2vw,30px);top:90px;bottom:64px;width:34px;z-index:8;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.alt .rail{flex:1;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 12px);position:relative}
+.alt .fill{position:absolute;bottom:0;left:0;width:2px;background:var(--rowan);height:0}
+.alt .me{position:absolute;left:50%;width:12px;height:12px;border-radius:50%;background:var(--rowan);transform:translate(-50%,50%);bottom:0;box-shadow:0 0 0 4px var(--snow)}
+.alt .val{background:var(--snow);padding:8px 3px;border-radius:12px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:700;margin-top:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.alt .top{white-space:nowrap;background:var(--snow);padding:2px 4px;border-radius:8px;font-size:12px;margin-bottom:8px;color:var(--stone)}
+@media(max-width:700px){.alt{display:none}}
+
+header.nav{position:absolute;top:0;left:0;right:0;z-index:9}
+header.nav .c{display:flex;justify-content:space-between;align-items:center;height:76px}
+.brand{font-weight:800;font-size:21px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{width:26px;height:26px}
+header nav{display:flex;gap:26px;align-items:center;font-size:16px;font-weight:500}
+header nav a{text-decoration:none}
+.btn{display:inline-block;background:var(--rowan);color:#fff!important;text-decoration:none;padding:12px 20px;border-radius:40px;font-weight:700;border:0;cursor:pointer}
+.btn:hover{background:var(--rowan-d)}
+@media(max-width:760px){header nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;align-items:stretch}
+.hero .txt{padding:130px clamp(20px,4vw,50px) 60px clamp(64px,8vw,110px);display:flex;flex-direction:column;justify-content:center;position:relative}
+.hero h1{font-size:clamp(48px,6.2vw,96px);line-height:.92;font-weight:800;letter-spacing:-.035em;font-variation-settings:"opsz" 96}
+.hero h1 small{display:block;font-size:.42em;font-weight:500;letter-spacing:-.01em;margin-top:14px;color:var(--stone)}
+.hero p{max-width:36ch;margin:26px 0 30px;font-size:19px}
+.hero .row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.hero .row a.l{font-weight:600}
+.hero .pic{position:relative;overflow:hidden}
+.hero .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .pic .tag{position:absolute;right:16px;bottom:16px;background:var(--snow);padding:8px 12px;border-radius:30px;font-size:14px;font-weight:600}
+#topo{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.5}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hero .txt{padding:110px 20px 40px}.hero .pic{height:62vh}}
+
+section{padding:110px 0}
+h2{font-size:clamp(36px,4.4vw,60px);line-height:1;font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
+.lead{color:var(--stone);max-width:56ch;margin-bottom:46px}
+.wp{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:700;color:var(--rowan);margin-bottom:16px;font-variant-numeric:tabular-nums}
+.wp::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--rowan)}
+
+/* getting there */
+.way{background:var(--spruce);color:#e6ede9}
+.way h2{color:#fff}
+.way .lead{color:#a9bdb4}
+.route{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.route::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:repeating-linear-gradient(90deg,#5d8577 0 8px,transparent 8px 14px)}
+.route div{position:relative;padding-right:22px}
+.route div::before{content:"";display:block;width:32px;height:32px;border-radius:50%;background:var(--spruce);border:2px solid #e6ede9;margin-bottom:18px}
+.route div:last-child::before{background:var(--rowan);border-color:var(--rowan)}
+.route b{display:block;font-size:22px;color:#fff;font-weight:700}
+.route .m{font-size:14px;color:#a9bdb4;font-variant-numeric:tabular-nums;margin-bottom:6px;display:block}
+.route p{font-size:16px;color:#c7d5ce}
+@media(max-width:800px){.route{grid-template-columns:1fr;gap:28px}.route::before{left:15px;right:auto;top:0;bottom:0;width:2px;height:auto;background:repeating-linear-gradient(#5d8577 0 8px,transparent 8px 14px)}.route div{padding-left:52px}.route div::before{position:absolute;left:0;top:0}}
+
+/* rooms */
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.plan{width:100%;aspect-ratio:4/3;display:block;margin-bottom:16px;background:#fff;border-radius:4px;padding:18px}
+.plan .wall{fill:#fbfcfb;stroke:var(--spruce);stroke-width:4}
+.plan .wall2{stroke:var(--spruce);stroke-width:3}
+.plan .bath{fill:#e9eeeb;stroke:var(--spruce);stroke-width:2}
+.plan .bed{fill:#f3d6d0;stroke:var(--rowan);stroke-width:1.5}
+.plan .pil{fill:#fff;stroke:var(--rowan);stroke-width:1}
+.plan .win{stroke:#7fb2c9;stroke-width:6}
+.plan .lbl{font-size:11px;fill:var(--stone);text-anchor:middle}
+.room h3{font-size:24px;font-weight:700;letter-spacing:-.01em}
+.room .meta{color:var(--stone);font-size:15px;margin:2px 0 10px}
+.room p{font-size:16px;margin-bottom:12px}
+.room .pr{font-weight:700;font-variant-numeric:tabular-nums}
+.room .pr span{font-weight:400;color:var(--stone);font-size:15px}
+@media(max-width:860px){.rooms{grid-template-columns:1fr}}
+.inc{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 30px;font-size:16px;color:var(--stone)}
+.inc b{color:var(--spruce)}
+
+/* booking */
+.book{background:#e9eeeb}
+.bk{display:grid;grid-template-columns:1fr 360px;gap:30px;align-items:start}
+.bk>*{min-width:0}
+@media(max-width:960px){.bk{grid-template-columns:1fr}}
+.cal{background:#fff;border-radius:6px;padding:22px}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cal-h button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px}
+.cal-h button:disabled{opacity:.35;cursor:default}
+.months{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:640px){.months{grid-template-columns:1fr}.months .mo:nth-child(2){display:none}}
+.mo h4{font-size:17px;font-weight:700;margin-bottom:10px;text-transform:capitalize}
+.dgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-variant-numeric:tabular-nums}
+.dgrid .wd{font-size:12px;color:var(--stone);padding-bottom:6px}
+.dgrid button{border:0;background:none;height:40px;border-radius:4px;cursor:pointer;font-size:15px;position:relative}
+.dgrid button:hover:not(:disabled){background:#eef2f0}
+.dgrid button:disabled{color:#b9c2be;cursor:not-allowed}
+.dgrid button.full:disabled{text-decoration:line-through}
+.dgrid button.in{background:#f3d6d0;border-radius:0}
+.dgrid button.s,.dgrid button.e{background:var(--rowan);color:#fff;font-weight:700}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--stone);margin-top:14px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.side{background:#fff;border-radius:6px;padding:24px;position:sticky;top:20px}
+.side h3{font-size:20px;font-weight:700;margin-bottom:14px}
+.f{display:grid;gap:4px;margin-bottom:12px}
+.f label{font-size:13px;color:var(--stone);font-weight:500}
+.f input,.f select{border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:16px;width:100%;background:#fff}
+.f input:focus,.f select:focus{outline:none;border-color:var(--spruce)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bill{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-size:15px;display:grid;gap:5px;font-variant-numeric:tabular-nums}
+.bill div{display:flex;justify-content:space-between}
+.bill span{color:var(--stone)}
+.bill .t{font-size:24px;font-weight:800;padding-top:6px}
+.bill .t span{color:var(--spruce);font-size:16px;font-weight:600;align-self:center}
+.err{color:var(--rowan-d);font-size:14px;min-height:1.3em;margin:8px 0}
+.side .btn{width:100%;padding:14px}
+.ok{display:none}
+.ok h3{font-size:26px}
+.ok p{color:var(--stone);font-size:16px;margin:8px 0 14px}
+.ok p b{color:var(--spruce)}
+.ghost{background:none;border:1px solid var(--line);border-radius:40px;padding:10px 18px;cursor:pointer;font-weight:600}
+
+footer{background:var(--spruce);color:#a9bdb4;padding:60px 0 90px;font-size:16px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer b{color:#fff;display:block;margin-bottom:6px}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+.mm{position:fixed;left:12px;bottom:12px;z-index:30;font:600 12px/1 system-ui,sans-serif;background:var(--spruce);color:#fff;padding:8px 11px;border-radius:999px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="alt" aria-hidden="true"><span class="top">1 214 m</span><div class="rail"><div class="fill" id="af"></div><div class="me" id="am"></div></div><span class="val" id="av">830 m n. m.</span></div>
+
+<header class="nav"><div class="c">
+ <a class="brand" href="#"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="8" cy="15" r="5" fill="#c4341d"/><circle cx="17" cy="17" r="5" fill="#c4341d"/><circle cx="13" cy="8" r="5" fill="#a52914"/></svg>Bouda Jeřabina</a>
+ <nav><a href="#cesta">Cesta k nám</a><a href="#pokoje">Pokoje</a><a class="btn" href="#rezervace">Volné termíny</a></nav>
+</div></header>
+
+<main>
+<section class="hero" style="padding:0">
+ <div class="txt">
+  <svg id="topo" aria-hidden="true"></svg>
+  <h1>Bouda Jeřabina<small>1 214 metrů nad mořem, 384 metrů nad Pecí</small></h1>
+  <p>Devět pokojů, kamna v jídelně a sjezdovka 200 metrů od dveří. Auto necháte dole, nahoru vás v zimě vyveze rolba.</p>
+  <div class="row"><a class="btn" href="#rezervace">Vybrat termín</a><a class="l" href="#cesta">Jak se k nám dostat</a></div>
+ </div>
+ <div class="pic"><img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=1200&q=72&auto=format&fit=crop" alt="Dřevěná bouda v zasněženém lese u jezera"><span class="tag">Dnes ráno −7 °C, 85 cm sněhu</span></div>
+</section>
+
+<section class="way" id="cesta"><div class="c">
+ <span class="wp">830 m n. m.</span>
+ <h2>Cesta nahoru</h2>
+ <p class="lead">K boudě nevede veřejná silnice. Neznamená to, že musíte nést kufr do kopce.</p>
+ <div class="route">
+  <div><span class="m">830 m</span><b>Parkoviště Zelený důl</b><p>Placené, 150 Kč na den. Hostům boudy dáme slevovou kartičku na 90 Kč.</p></div>
+  <div><span class="m">830 m · 15:00 a 18:00</span><b>Rolba</b><p>Odjíždí dvakrát denně. Zavazadla naložíme, vy sedíte v kabině.</p></div>
+  <div><span class="m">40 min pěšky</span><b>Nebo po svých</b><p>Modrá značka lesem. V létě jezdí až ke dveřím i auto s povolenkou.</p></div>
+  <div><span class="m">1 214 m</span><b>Bouda</b><p>Večeře od 18:30. Kdo přijede později, najde polévku na kamnech.</p></div>
+ </div>
+</div></section>
+
+<section id="pokoje"><div class="c">
+ <span class="wp">1 214 m n. m.</span>
+ <h2>Pokoje</h2>
+ <p class="lead">Půdorysy jsou v měřítku, okno je modře. Všechny pokoje mají vlastní koupelnu. Ceny jsou za pokoj a noc včetně polopenze: snídaně a večeře z místních surovin.</p>
+ <div class="rooms">
+  <article class="room"><svg class="plan" viewBox="-10 -10 260 180" role="img" aria-label="Půdorys pokoje"><rect x="0" y="0" width="240" height="160" class="wall"/><rect x="0" y="0" width="70" height="70" class="bath"/><text x="35.0" y="39.0" class="lbl">koupelna</text><rect x="130" y="20" width="70" height="90" rx="3" class="bed"/><rect x="134" y="24" width="62" height="12" rx="3" class="pil"/><line x1="84.0" y1="160" x2="180.0" y2="160" class="win"/></svg><h3>Dvoulůžkový</h3><div class="meta">2 osoby · 18 m² · výhled do údolí</div><p>Manželská postel, dřevěné obložení, okno na jih.</p><div class="pr num">3 200 Kč <span>/ noc</span></div></article>
+  <article class="room"><svg class="plan" viewBox="-10 -10 300 200" role="img" aria-label="Půdorys pokoje"><rect x="0" y="0" width="280" height="180" class="wall"/><rect x="0" y="0" width="75" height="75" class="bath"/><text x="37.5" y="41.5" class="lbl">koupelna</text><rect x="150" y="20" width="80" height="95" rx="3" class="bed"/><rect x="154" y="24" width="72" height="12" rx="3" class="pil"/><rect x="20" y="110" width="40" height="60" rx="3" class="bed"/><rect x="24" y="114" width="32" height="12" rx="3" class="pil"/><rect x="70" y="110" width="40" height="60" rx="3" class="bed"/><rect x="74" y="114" width="32" height="12" rx="3" class="pil"/><line x1="98.0" y1="180" x2="210.0" y2="180" class="win"/></svg><h3>Rodinný</h3><div class="meta">až 4 osoby · 26 m² · palanda</div><p>Postel pro rodiče a palanda pro děti. Dětská postýlka zdarma.</p><div class="pr num">4 600 Kč <span>/ noc</span></div></article>
+  <article class="room"><svg class="plan" viewBox="-10 -10 360 210" role="img" aria-label="Půdorys pokoje"><rect x="0" y="0" width="340" height="190" class="wall"/><rect x="0" y="0" width="70" height="60" class="bath"/><text x="35.0" y="34.0" class="lbl">koupelna</text><rect x="40" y="90" width="75" height="90" rx="3" class="bed"/><rect x="44" y="94" width="67" height="12" rx="3" class="pil"/><rect x="200" y="90" width="75" height="90" rx="3" class="bed"/><rect x="204" y="94" width="67" height="12" rx="3" class="pil"/><rect x="130" y="20" width="40" height="65" rx="3" class="bed"/><rect x="134" y="24" width="32" height="12" rx="3" class="pil"/><line x1="118.99999999999999" y1="190" x2="255.0" y2="190" class="win"/><line x1="170" y1="0" x2="170" y2="80" class="wall2"/></svg><h3>Podkroví</h3><div class="meta">až 6 osob · 40 m² · dvě místnosti</div><p>Pro partu nebo dvě rodiny. Šikmé stropy, vlastní kamínka.</p><div class="pr num">6 300 Kč <span>/ noc</span></div></article>
+ </div>
+ <div class="inc"><span><b>V ceně:</b> polopenze, sauna od 17 h, úschovna lyží</span><span><b>Psi:</b> 200 Kč / noc</span><span><b>Minimum:</b> 2 noci, o Vánocích a Silvestru 5 nocí</span></div>
+</div></section>
+
+<section class="book" id="rezervace"><div class="c">
+ <span class="wp">1 214 m n. m.</span>
+ <h2>Volné termíny</h2>
+ <p class="lead">Klikněte na den příjezdu a pak na den odjezdu. Přeškrtnuté dny jsou plné.</p>
+ <form class="bk" id="bk" novalidate>
+  <div class="cal">
+   <div class="cal-h"><button type="button" id="pv" aria-label="Předchozí měsíc">‹</button><b id="rng" class="num">Vyberte příjezd</b><button type="button" id="nx" aria-label="Další měsíc">›</button></div>
+   <div class="months" id="months"></div>
+   <div class="legend"><span><i style="background:var(--rowan)"></i>příjezd a odjezd</span><span><i style="background:#f3d6d0"></i>váš pobyt</span><span><i style="background:#e6eae8"></i>obsazeno</span></div>
+  </div>
+  <aside class="side">
+   <div id="fb">
+    <h3>Váš pobyt</h3>
+    <div class="f"><label for="room">Pokoj</label><select id="room"><option value="3200" data-max="2">Dvoulůžkový · 3 200 Kč</option><option value="4600" data-max="4" selected>Rodinný · 4 600 Kč</option><option value="6300" data-max="6">Podkroví · 6 300 Kč</option></select></div>
+    <div class="two"><div class="f"><label for="ad">Dospělí</label><select id="ad"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div><div class="f"><label for="ch">Děti</label><select id="ch"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
+    <div class="f"><label for="n">Jméno</label><input id="n" autocomplete="name" maxlength="60"></div>
+    <div class="f"><label for="e">E-mail</label><input id="e" type="email" autocomplete="email" maxlength="80"></div>
+    <div class="bill"><div><span id="b-n">0 nocí</span><b id="b-s">0 Kč</b></div><div><span>Rolba nahoru a dolů</span><b>v ceně</b></div><div class="t"><span>Celkem</span><b id="b-t">0 Kč</b></div></div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Poslat nezávaznou rezervaci</button>
+   </div>
+   <div class="ok" id="ok"><h3>Pokoj držíme</h3><p id="ok-t"></p><p>Toto je ukázkový web: rezervace se nikam neodeslala.</p><button type="button" class="ghost" id="again">Nová rezervace</button></div>
+  </aside>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="c cols">
+ <div><b>Bouda Jeřabina</b>Zelený důl 112, 542 21 Pec pod Sněžkou<br>GPS 50.7189 N, 15.7524 E</div>
+ <div><b>Recepce</b>8–20 h<br>+420 123 456 789</div>
+ <div><b>E-mail</b>pokoje@jerabina-ukazka.cz</div>
+</div></footer>
+<a class="mm" href="https://marikmedia.cz/">Ukázkový web · fiktivní firma · vytvořil Marik Media</a>
+
+<script>
+const $=s=>document.querySelector(s);
+/* topographic lines behind hero text */
+(function(){const svg=$('#topo'),W=800,H=900;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+ let out='';const cx=W*.78,cy=H*.18;
+ for(let k=1;k<=22;k++){let d='';const r0=k*34;
+  for(let a=0;a<=64;a++){const t=a/64*Math.PI*2;const r=r0*(1+.18*Math.sin(3*t+k*.3)+.08*Math.cos(5*t-k*.2));d+=(a?'L':'M')+(cx+Math.cos(t)*r*1.25).toFixed(1)+' '+(cy+Math.sin(t)*r).toFixed(1)}
+  out+=`<path d="${d}Z" fill="none" stroke="${k%5===0?'#9bb0a8':'#c8d2ce'}" stroke-width="${k%5===0?1.4:.8}"/>`}
+ svg.innerHTML=out})();
+/* altimeter: scroll = climb */
+const af=$('#af'),am=$('#am'),av=$('#av');
+function alt(){const p=Math.min(1,scrollY/Math.max(1,document.body.scrollHeight-innerHeight));const m=Math.round(830+p*384);af.style.height=p*100+'%';am.style.bottom=p*100+'%';av.textContent=m.toLocaleString('cs-CZ')+' m n. m.'}
+addEventListener('scroll',alt,{passive:true});alt();
+
+/* booking calendar (frontend demo only) */
+const today=new Date();today.setHours(0,0,0,0);
+let off=0,s=null,e=null;
+const key=d=>d.toISOString().slice(0,10);
+function rnd(n){const x=Math.sin(n)*1e4;return x-Math.floor(x)}
+const U=i=>new Date(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()+i));
+const full=new Set();for(let i=0;i<150;i++){if(rnd(i*3.1+7)<.22){full.add(key(U(i)));if(rnd(i)<.6)full.add(key(U(i+1)))}}
+const wd=['Po','Út','St','Čt','Pá','So','Ne'];
+function month(y,m){const box=document.createElement('div');box.className='mo';
+ const f=new Date(y,m,1);box.innerHTML=`<h4>${f.toLocaleDateString('cs-CZ',{month:'long',year:'numeric'})}</h4>`;
+ const g=document.createElement('div');g.className='dgrid';wd.forEach(w=>g.insertAdjacentHTML('beforeend',`<span class="wd">${w}</span>`));
+ for(let i=0;i<(f.getDay()+6)%7;i++)g.insertAdjacentHTML('beforeend','<span></span>');
+ const days=new Date(y,m+1,0).getDate();
+ for(let d=1;d<=days;d++){const dt=new Date(y,m,d),k=key(new Date(Date.UTC(y,m,d)));const b=document.createElement('button');b.type='button';b.textContent=d;b.dataset.k=k;
+  const past=dt<today,isFull=full.has(k);if(past||isFull)b.disabled=true;if(isFull)b.classList.add('full');
+  if(isFull&&!past)b.style.background='#e6eae8';
+  if(s&&k===s)b.classList.add('s');if(e&&k===e)b.classList.add('e');if(s&&e&&k>s&&k<e)b.classList.add('in');
+  b.setAttribute('aria-label',dt.toLocaleDateString('cs-CZ')+(isFull?' obsazeno':''));
+  b.onclick=()=>pick(k);g.appendChild(b)}
+ box.appendChild(g);return box}
+function render(){const ms=$('#months');ms.innerHTML='';const b=new Date(today.getFullYear(),today.getMonth()+off,1);ms.appendChild(month(b.getFullYear(),b.getMonth()));const b2=new Date(b.getFullYear(),b.getMonth()+1,1);ms.appendChild(month(b2.getFullYear(),b2.getMonth()));$('#pv').disabled=off===0;$('#nx').disabled=off>=3;bill()}
+function cz(k){const [y,m,d]=k.split('-');return `${+d}. ${+m}.`}
+function pick(k){
+ if(!s||e||k<=s){s=k;e=null}else{
+  let ok=true;for(let d=new Date(s);key(d)<k;d.setUTCDate(d.getUTCDate()+1)){if(full.has(key(d))&&key(d)!==s){ok=false;break}}
+  if(!ok){$('#err').textContent='V tomto rozmezí je některá noc obsazená. Zkuste jiný odjezd.';s=k;e=null}else{e=k;$('#err').textContent=''}}
+ render()}
+function nights(){return s&&e?Math.round((new Date(e)-new Date(s))/864e5):0}
+function bill(){const n=nights(),p=+$('#room').value;$('#rng').textContent=s?(e?`${cz(s)} – ${cz(e)}`:`příjezd ${cz(s)}, vyberte odjezd`):'Vyberte příjezd';
+ $('#b-n').textContent=`${n} ${n===1?'noc':n>=2&&n<=4?'noci':'nocí'} × ${p.toLocaleString('cs-CZ')} Kč`;$('#b-s').textContent=(n*p).toLocaleString('cs-CZ')+' Kč';$('#b-t').textContent=(n*p).toLocaleString('cs-CZ')+' Kč'}
+$('#pv').onclick=()=>{off--;render()};$('#nx').onclick=()=>{off++;render()};
+$('#room').onchange=bill;render();
+$('#bk').addEventListener('submit',ev=>{ev.preventDefault();const er=$('#err');
+ const max=+$('#room').selectedOptions[0].dataset.max,ppl=+$('#ad').value+ +$('#ch').value;
+ if(!e)return er.textContent='Vyberte v kalendáři příjezd i odjezd.';
+ if(nights()<2)return er.textContent='Minimální pobyt jsou 2 noci.';
+ if(ppl>max)return er.textContent=`Do vybraného pokoje se vejde nejvýš ${max} osob.`;
+ if($('#n').value.trim().length<2)return er.textContent='Napište prosím jméno.';
+ if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test($('#e').value.trim()))return er.textContent='Zkontrolujte e-mail.';
+ er.textContent='';$('#ok-t').innerHTML=`<b>${$('#room').selectedOptions[0].text.split(' ·')[0]}, ${$('#rng').textContent}</b><br>${ppl} ${ppl<5?'osoby':'osob'}, celkem ${$('#b-t').textContent}. Do 24 hodin byste dostali potvrzení a pokyny k záloze.`;
+ $('#fb').style.display='none';$('#ok').style.display='block'});
+$('#again').onclick=()=>{$('#fb').style.display='';$('#ok').style.display='none'};
+</script>
+</body>
+</html>
