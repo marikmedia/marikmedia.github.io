@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- Fotografie: Unsplash (unsplash.com), Unsplash License. -->
 <html lang="cs">
 <head>
 <meta charset="utf-8">
@@ -9,175 +8,199 @@
 <meta name="description" content="Ukázkový web fiktivní horské boudy Jeřabina, který vytvořil Marik Media.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--snow:#f3f5f4;--spruce:#163a2e;--spruce2:#22503f;--stone:#5b6763;--rowan:#c4341d;--rowan-d:#a52914;--wood:#b98a58;--line:#d5dbd8}
+:root{--night:#18223f;--snow:#f2f5f9;--ink:#18223f;--mute:#5d6783;--line:#d6dce8;--rowan:#c9362a;--rowan-d:#a82a20;--warm:#ffc46b}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-optical-sizing:auto;background:var(--snow);color:var(--spruce);font-size:18px;line-height:1.5;overflow-x:hidden}
+body{font-family:Gabarito,system-ui,sans-serif;background:var(--snow);color:var(--ink);font-size:18px;line-height:1.5;overflow-x:hidden}
 a{color:inherit}
-button,input,select,textarea{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--rowan);outline-offset:3px}
-.c{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,40px) 0 clamp(64px,8vw,110px)}
-@media(max-width:700px){.c{padding-left:20px}}
 .num{font-variant-numeric:tabular-nums}
+.c{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
 
-/* altimeter */
-.alt{position:fixed;left:clamp(14px,2vw,30px);top:90px;bottom:64px;width:34px;z-index:8;display:flex;flex-direction:column;align-items:center;pointer-events:none}
-.alt .rail{flex:1;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 12px);position:relative}
-.alt .fill{position:absolute;bottom:0;left:0;width:2px;background:var(--rowan);height:0}
-.alt .me{position:absolute;left:50%;width:12px;height:12px;border-radius:50%;background:var(--rowan);transform:translate(-50%,50%);bottom:0;box-shadow:0 0 0 4px var(--snow)}
-.alt .val{background:var(--snow);padding:8px 3px;border-radius:12px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:700;margin-top:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.alt .top{white-space:nowrap;background:var(--snow);padding:2px 4px;border-radius:8px;font-size:12px;margin-bottom:8px;color:var(--stone)}
-@media(max-width:700px){.alt{display:none}}
-
-header.nav{position:absolute;top:0;left:0;right:0;z-index:9}
-header.nav .c{display:flex;justify-content:space-between;align-items:center;height:76px}
-.brand{font-weight:800;font-size:21px;text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand svg{width:26px;height:26px}
-header nav{display:flex;gap:26px;align-items:center;font-size:16px;font-weight:500}
-header nav a{text-decoration:none}
-.btn{display:inline-block;background:var(--rowan);color:#fff!important;text-decoration:none;padding:12px 20px;border-radius:40px;font-weight:700;border:0;cursor:pointer}
+/* full screen scene */
+.scene{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#121a33;color:#fff}
+.scene svg,.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.win{animation:flick 7s infinite}
+.win.b{animation-duration:9s;animation-delay:-3s}
+.win.c{animation-duration:11s;animation-delay:-6s}
+@keyframes flick{0%,100%{opacity:1}42%{opacity:.86}45%{opacity:1}70%{opacity:.92}}
+.pool{animation:pool 7s infinite;opacity:.16}
+@keyframes pool{0%,100%{opacity:.16}42%{opacity:.11}}
+.lay{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.nav{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,48px)}
+.brand{font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.01em}
+.nav nav{display:flex;gap:26px;align-items:center;font-weight:500;font-size:16px}
+.nav nav a{text-decoration:none;opacity:.85}
+.nav nav a:hover{opacity:1}
+.btn{display:inline-block;background:var(--rowan);color:#fff!important;text-decoration:none;padding:13px 22px;border-radius:6px;font-weight:700;border:0;cursor:pointer;opacity:1!important}
 .btn:hover{background:var(--rowan-d)}
-@media(max-width:760px){header nav a:not(.btn){display:none}}
-
-/* hero */
-.hero{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;align-items:stretch}
-.hero .txt{padding:130px clamp(20px,4vw,50px) 60px clamp(64px,8vw,110px);display:flex;flex-direction:column;justify-content:center;position:relative}
-.hero h1{font-size:clamp(48px,6.2vw,96px);line-height:.92;font-weight:800;letter-spacing:-.035em;font-variation-settings:"opsz" 96}
-.hero h1 small{display:block;font-size:.42em;font-weight:500;letter-spacing:-.01em;margin-top:14px;color:var(--stone)}
-.hero p{max-width:36ch;margin:26px 0 30px;font-size:19px}
-.hero .row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.hero .row a.l{font-weight:600}
-.hero .pic{position:relative;overflow:hidden}
-.hero .pic img{width:100%;height:100%;object-fit:cover;display:block}
-.hero .pic .tag{position:absolute;right:16px;bottom:16px;background:var(--snow);padding:8px 12px;border-radius:30px;font-size:14px;font-weight:600}
-#topo{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.5}
-@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hero .txt{padding:110px 20px 40px}.hero .pic{height:62vh}}
+@media(max-width:760px){.nav nav a:not(.btn){display:none}}
+.title{position:absolute;z-index:3;left:clamp(20px,4vw,48px);top:clamp(110px,20vh,190px);max-width:560px}
+.title h1{font-size:clamp(52px,7.4vw,118px);line-height:.88;font-weight:900;letter-spacing:-.04em}
+.title p{margin:20px 0 26px;font-size:clamp(17px,1.5vw,20px);max-width:34ch;color:#d9def0}
+.title .row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.title .row a.l{font-weight:500;color:#fff}
+.wx{position:absolute;z-index:3;right:clamp(20px,4vw,48px);top:clamp(110px,20vh,190px);text-align:right;font-size:15px;color:#c9d0e6}
+.wx b{display:block;font-size:30px;color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.wx{display:none}.title{top:96px}}
 
 section{padding:110px 0}
-h2{font-size:clamp(36px,4.4vw,60px);line-height:1;font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
-.lead{color:var(--stone);max-width:56ch;margin-bottom:46px}
-.wp{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:700;color:var(--rowan);margin-bottom:16px;font-variant-numeric:tabular-nums}
-.wp::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--rowan)}
+h2{font-size:clamp(36px,4.4vw,58px);line-height:1;font-weight:800;letter-spacing:-.03em;margin-bottom:14px}
+.lead{color:var(--mute);max-width:56ch;margin-bottom:46px}
 
-/* getting there */
-.way{background:var(--spruce);color:#e6ede9}
-.way h2{color:#fff}
-.way .lead{color:#a9bdb4}
-.route{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
-.route::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:repeating-linear-gradient(90deg,#5d8577 0 8px,transparent 8px 14px)}
-.route div{position:relative;padding-right:22px}
-.route div::before{content:"";display:block;width:32px;height:32px;border-radius:50%;background:var(--spruce);border:2px solid #e6ede9;margin-bottom:18px}
-.route div:last-child::before{background:var(--rowan);border-color:var(--rowan)}
-.route b{display:block;font-size:22px;color:#fff;font-weight:700}
-.route .m{font-size:14px;color:#a9bdb4;font-variant-numeric:tabular-nums;margin-bottom:6px;display:block}
-.route p{font-size:16px;color:#c7d5ce}
-@media(max-width:800px){.route{grid-template-columns:1fr;gap:28px}.route::before{left:15px;right:auto;top:0;bottom:0;width:2px;height:auto;background:repeating-linear-gradient(#5d8577 0 8px,transparent 8px 14px)}.route div{padding-left:52px}.route div::before{position:absolute;left:0;top:0}}
+.way{background:#fff}
+.route{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.route div{border-top:3px solid var(--ink);padding-top:16px}
+.route div:last-child{border-top-color:var(--rowan)}
+.route .m{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.route b{display:block;font-size:19px;margin:6px 0 4px}
+.route p{font-size:16px;color:var(--mute)}
+@media(max-width:860px){.route{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.route{grid-template-columns:1fr}}
 
-/* rooms */
 .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.plan{width:100%;aspect-ratio:4/3;display:block;margin-bottom:16px;background:#fff;border-radius:4px;padding:18px}
-.plan .wall{fill:#fbfcfb;stroke:var(--spruce);stroke-width:4}
-.plan .wall2{stroke:var(--spruce);stroke-width:3}
-.plan .bath{fill:#e9eeeb;stroke:var(--spruce);stroke-width:2}
-.plan .bed{fill:#f3d6d0;stroke:var(--rowan);stroke-width:1.5}
+.plan{width:100%;aspect-ratio:4/3;display:block;margin-bottom:16px;background:#fff;border-radius:6px;padding:18px}
+.plan .wall{fill:#fbfcfd;stroke:var(--ink);stroke-width:4}
+.plan .wall2{stroke:var(--ink);stroke-width:3}
+.plan .bath{fill:#e5eaf2;stroke:var(--ink);stroke-width:2}
+.plan .bed{fill:#f6d9d3;stroke:var(--rowan);stroke-width:1.5}
 .plan .pil{fill:#fff;stroke:var(--rowan);stroke-width:1}
-.plan .win{stroke:#7fb2c9;stroke-width:6}
-.plan .lbl{font-size:11px;fill:var(--stone);text-anchor:middle}
-.room h3{font-size:24px;font-weight:700;letter-spacing:-.01em}
-.room .meta{color:var(--stone);font-size:15px;margin:2px 0 10px}
+.plan .win{stroke:#e0a83f;stroke-width:6;animation:none}
+.plan .lbl{font-size:11px;fill:var(--mute);text-anchor:middle}
+.room h3{font-size:24px;font-weight:700}
+.room .meta{color:var(--mute);font-size:15px;margin:2px 0 10px}
 .room p{font-size:16px;margin-bottom:12px}
-.room .pr{font-weight:700;font-variant-numeric:tabular-nums}
-.room .pr span{font-weight:400;color:var(--stone);font-size:15px}
+.room .pr{font-weight:700}
+.room .pr span{font-weight:400;color:var(--mute);font-size:15px}
 @media(max-width:860px){.rooms{grid-template-columns:1fr}}
-.inc{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 30px;font-size:16px;color:var(--stone)}
-.inc b{color:var(--spruce)}
+.inc{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 30px;font-size:16px;color:var(--mute)}
+.inc b{color:var(--ink)}
 
-/* booking */
-.book{background:#e9eeeb}
+.book{background:var(--night);color:#e8ecf6}
+.book h2{color:#fff}
+.book .lead{color:#aab3cf}
 .bk{display:grid;grid-template-columns:1fr 360px;gap:30px;align-items:start}
 .bk>*{min-width:0}
 @media(max-width:960px){.bk{grid-template-columns:1fr}}
-.cal{background:#fff;border-radius:6px;padding:22px}
+.cal{background:#fff;color:var(--ink);border-radius:8px;padding:22px}
 .cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.cal-h button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px}
+.cal-h button{width:38px;height:38px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px}
 .cal-h button:disabled{opacity:.35;cursor:default}
 .months{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 @media(max-width:640px){.months{grid-template-columns:1fr}.months .mo:nth-child(2){display:none}}
 .mo h4{font-size:17px;font-weight:700;margin-bottom:10px;text-transform:capitalize}
 .dgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-variant-numeric:tabular-nums}
-.dgrid .wd{font-size:12px;color:var(--stone);padding-bottom:6px}
-.dgrid button{border:0;background:none;height:40px;border-radius:4px;cursor:pointer;font-size:15px;position:relative}
-.dgrid button:hover:not(:disabled){background:#eef2f0}
-.dgrid button:disabled{color:#b9c2be;cursor:not-allowed}
+.dgrid .wd{font-size:12px;color:var(--mute);padding-bottom:6px}
+.dgrid button{border:0;background:none;height:40px;border-radius:4px;cursor:pointer;font-size:15px}
+.dgrid button:hover:not(:disabled){background:#eef1f7}
+.dgrid button:disabled{color:#b6bdcc;cursor:not-allowed}
 .dgrid button.full:disabled{text-decoration:line-through}
-.dgrid button.in{background:#f3d6d0;border-radius:0}
+.dgrid button.in{background:#f6d9d3;border-radius:0}
 .dgrid button.s,.dgrid button.e{background:var(--rowan);color:#fff;font-weight:700}
-.legend{display:flex;gap:18px;font-size:14px;color:var(--stone);margin-top:14px;flex-wrap:wrap}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--mute);margin-top:14px;flex-wrap:wrap}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
-.side{background:#fff;border-radius:6px;padding:24px;position:sticky;top:20px}
+.side{background:#fff;color:var(--ink);border-radius:8px;padding:24px;position:sticky;top:20px}
 .side h3{font-size:20px;font-weight:700;margin-bottom:14px}
 .f{display:grid;gap:4px;margin-bottom:12px}
-.f label{font-size:13px;color:var(--stone);font-weight:500}
-.f input,.f select{border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:16px;width:100%;background:#fff}
-.f input:focus,.f select:focus{outline:none;border-color:var(--spruce)}
+.f label{font-size:13px;color:var(--mute);font-weight:500}
+.f input,.f select{border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:16px;width:100%;background:#fff}
+.f input:focus,.f select:focus{outline:none;border-color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .bill{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-size:15px;display:grid;gap:5px;font-variant-numeric:tabular-nums}
 .bill div{display:flex;justify-content:space-between}
-.bill span{color:var(--stone)}
+.bill span{color:var(--mute)}
 .bill .t{font-size:24px;font-weight:800;padding-top:6px}
-.bill .t span{color:var(--spruce);font-size:16px;font-weight:600;align-self:center}
+.bill .t span{color:var(--ink);font-size:16px;font-weight:600;align-self:center}
 .err{color:var(--rowan-d);font-size:14px;min-height:1.3em;margin:8px 0}
 .side .btn{width:100%;padding:14px}
 .ok{display:none}
 .ok h3{font-size:26px}
-.ok p{color:var(--stone);font-size:16px;margin:8px 0 14px}
-.ok p b{color:var(--spruce)}
-.ghost{background:none;border:1px solid var(--line);border-radius:40px;padding:10px 18px;cursor:pointer;font-weight:600}
+.ok p{color:var(--mute);font-size:16px;margin:8px 0 14px}
+.ok p b{color:var(--ink)}
+.ghost{background:none;border:1px solid var(--line);border-radius:6px;padding:10px 18px;cursor:pointer;font-weight:600}
 
-footer{background:var(--spruce);color:#a9bdb4;padding:60px 0 90px;font-size:16px}
+footer{background:#0f1730;color:#aab3cf;padding:60px 0 90px;font-size:16px}
 footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
 footer b{color:#fff;display:block;margin-bottom:6px}
 @media(max-width:760px){footer .cols{grid-template-columns:1fr}}
-.mm{position:fixed;left:12px;bottom:12px;z-index:30;font:600 12px/1 system-ui,sans-serif;background:var(--spruce);color:#fff;padding:8px 11px;border-radius:999px;text-decoration:none}
+.mm{position:fixed;left:12px;bottom:12px;z-index:30;font:600 12px/1 system-ui,sans-serif;background:#fff;color:#18223f;padding:8px 11px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+@media(prefers-reduced-motion:reduce){.win,.pool{animation:none}.lay{transition:none}}
 </style>
 </head>
 <body>
-<div class="alt" aria-hidden="true"><span class="top">1 214 m</span><div class="rail"><div class="fill" id="af"></div><div class="me" id="am"></div></div><span class="val" id="av">830 m n. m.</span></div>
-
-<header class="nav"><div class="c">
- <a class="brand" href="#"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="8" cy="15" r="5" fill="#c4341d"/><circle cx="17" cy="17" r="5" fill="#c4341d"/><circle cx="13" cy="8" r="5" fill="#a52914"/></svg>Bouda Jeřabina</a>
- <nav><a href="#cesta">Cesta k nám</a><a href="#pokoje">Pokoje</a><a class="btn" href="#rezervace">Volné termíny</a></nav>
-</div></header>
-
-<main>
-<section class="hero" style="padding:0">
- <div class="txt">
-  <svg id="topo" aria-hidden="true"></svg>
-  <h1>Bouda Jeřabina<small>1 214 metrů nad mořem, 384 metrů nad Pecí</small></h1>
-  <p>Devět pokojů, kamna v jídelně a sjezdovka 200 metrů od dveří. Auto necháte dole, nahoru vás v zimě vyveze rolba.</p>
+<header class="scene" id="scene">
+ <svg id="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <rect width="1600" height="900" fill="#121a33"/>
+  <rect y="300" width="1600" height="600" fill="#151e3b"/>
+  <rect y="430" width="1600" height="470" fill="#1a2444"/>
+  <rect y="500" width="1600" height="400" fill="#252c50"/>
+  <rect y="545" width="1600" height="355" fill="#3e3a63"/>
+  <rect y="585" width="1600" height="315" fill="#6e5876"/>
+  <g fill="#e8e6f2" opacity=".8"><circle cx="210" cy="120" r="1.6"/><circle cx="420" cy="70" r="1.2"/><circle cx="640" cy="160" r="1.4"/><circle cx="880" cy="90" r="1.1"/><circle cx="1010" cy="200" r="1.5"/><circle cx="1460" cy="110" r="1.3"/><circle cx="1530" cy="260" r="1"/><circle cx="330" cy="240" r="1"/><circle cx="760" cy="40" r="1.3"/></g>
+  <g class="lay" data-d="4"><circle cx="1290" cy="170" r="36" fill="#efe8d6"/><circle cx="1304" cy="160" r="33" fill="#141d38"/></g>
+  <g class="lay" data-d="8">
+   <polygon fill="#4d5886" points="0,640 180,480 300,550 470,380 600,505 760,330 900,470 1040,400 1200,520 1350,420 1500,505 1600,460 1600,900 0,900"/>
+   <g fill="#d7ddee"><polygon points="470,380 425,425 440,420 452,432 466,422 478,434 490,424 513,421"/><polygon points="760,330 718,376 733,370 745,382 760,372 772,384 786,374 802,372"/><polygon points="1040,400 990,425 1004,424 1015,433 1030,426 1044,434 1058,426 1074,425"/><polygon points="1350,420 1305,450 1318,448 1330,457 1345,450 1360,458 1374,450 1395,446"/><polygon points="180,480 145,511 158,508 170,516 184,509 197,515 212,499"/></g>
+  </g>
+  <g class="lay" data-d="14"><polygon fill="#2c3762" points="0,705 250,600 420,655 650,560 900,645 1150,585 1400,655 1600,612 1600,900 0,900"/></g>
+  <g class="lay" data-d="20" id="forest" fill="#121a33"></g>
+  <g class="lay" data-d="26">
+   <path fill="#e3e9f2" d="M0,770 C300,720 520,735 800,748 C1100,762 1300,720 1600,730 L1600,900 L0,900Z"/>
+   <path fill="#cdd6e5" d="M0,840 C420,800 760,830 1050,822 C1300,815 1480,800 1600,808 L1600,900 L0,900Z"/>
+   <ellipse class="pool" cx="1065" cy="770" rx="70" ry="12" fill="#ffd38a"/>
+   <ellipse class="pool" cx="1235" cy="770" rx="70" ry="12" fill="#ffd38a"/>
+   <!-- rowan tree -->
+   <g stroke="#2b2230" stroke-linecap="round" fill="none"><path stroke-width="9" d="M880,752 L884,640"/><path stroke-width="5" d="M883,670 L850,612 M884,655 L922,600 M884,640 L880,575 M856,622 L832,600 M918,606 L944,590 M881,590 L900,560"/></g>
+   <g fill="#c9362a"><circle cx="832" cy="598" r="6"/><circle cx="842" cy="606" r="5"/><circle cx="826" cy="607" r="5"/><circle cx="944" cy="588" r="6"/><circle cx="952" cy="597" r="5"/><circle cx="936" cy="596" r="5"/><circle cx="900" cy="557" r="6"/><circle cx="909" cy="566" r="5"/><circle cx="878" cy="572" r="6"/><circle cx="870" cy="580" r="5"/><circle cx="850" cy="610" r="4"/></g>
+   <g fill="#f3f6fb"><ellipse cx="834" cy="592" rx="9" ry="3"/><ellipse cx="946" cy="582" rx="9" ry="3"/><ellipse cx="902" cy="551" rx="8" ry="3"/></g>
+   <!-- chalet -->
+   <rect x="1000" y="700" width="300" height="56" fill="#5d6378"/>
+   <g fill="#4b5064"><rect x="1012" y="712" width="38" height="16"/><rect x="1062" y="728" width="44" height="16"/><rect x="1150" y="714" width="40" height="15"/><rect x="1230" y="730" width="46" height="15"/></g>
+   <rect x="1010" y="560" width="280" height="145" fill="#6b4431"/>
+   <g stroke="#57351f" stroke-width="3"><line x1="1010" y1="580" x2="1290" y2="580"/><line x1="1010" y1="600" x2="1290" y2="600"/><line x1="1010" y1="620" x2="1290" y2="620"/><line x1="1010" y1="640" x2="1290" y2="640"/><line x1="1010" y1="660" x2="1290" y2="660"/><line x1="1010" y1="680" x2="1290" y2="680"/></g>
+   <rect x="1235" y="455" width="28" height="80" fill="#5d6378"/><rect x="1230" y="447" width="38" height="11" rx="4" fill="#f3f6fb"/>
+   <polygon points="975,575 1150,440 1325,575" fill="#5a3424"/>
+   <polygon points="955,582 1150,420 1345,582 1328,594 1150,446 972,594" fill="#f3f6fb"/>
+   <polygon points="1150,446 1004,568 1296,568" fill="#7a4e37"/>
+   <g stroke="#6a412d" stroke-width="3"><line x1="1060" y1="525" x2="1240" y2="525"/><line x1="1030" y1="548" x2="1270" y2="548"/><line x1="1095" y1="500" x2="1205" y2="500"/></g>
+   <rect class="win c" x="1132" y="478" width="36" height="40" fill="#ffc46b"/><path d="M1150,478 V518 M1132,498 H1168" stroke="#5a3424" stroke-width="4"/>
+   <rect class="win" x="1035" y="598" width="56" height="58" fill="#ffc46b"/><path d="M1063,598 V656 M1035,627 H1091" stroke="#5a3424" stroke-width="5"/>
+   <rect class="win b" x="1207" y="598" width="56" height="58" fill="#ffc46b"/><path d="M1235,598 V656 M1207,627 H1263" stroke="#5a3424" stroke-width="5"/>
+   <rect x="1031" y="594" width="64" height="66" fill="none" stroke="#3d2418" stroke-width="5"/><rect x="1203" y="594" width="64" height="66" fill="none" stroke="#3d2418" stroke-width="5"/>
+   <rect x="1128" y="625" width="44" height="80" fill="#3d2418"/><rect class="win b" x="1166" y="628" width="3" height="74" fill="#ffc46b"/>
+   <path fill="#f3f6fb" d="M1029,661 h68 v7 h-68z M1201,661 h68 v7 h-68z"/>
+   <path fill="#f3f6fb" d="M985,756 C1050,744 1250,744 1315,756 Z"/>
+   <g fill="#c3cde0"><ellipse cx="1150" cy="782" rx="7" ry="3"/><ellipse cx="1138" cy="798" rx="7" ry="3"/><ellipse cx="1156" cy="815" rx="7" ry="3"/><ellipse cx="1141" cy="834" rx="8" ry="3"/><ellipse cx="1160" cy="854" rx="8" ry="3"/><ellipse cx="1144" cy="876" rx="9" ry="3"/></g>
+  </g>
+ </svg>
+ <canvas id="fx" aria-hidden="true"></canvas>
+ <div class="nav"><a class="brand" href="#">Bouda Jeřabina</a><nav><a href="#cesta">Cesta k nám</a><a href="#pokoje">Pokoje</a><a class="btn" href="#rezervace">Volné termíny</a></nav></div>
+ <div class="title">
+  <h1>Bouda Jeřabina</h1>
+  <p>Devět pokojů, kamna v jídelně a sjezdovka 200 metrů od dveří. 1 214 metrů nad mořem, nad Pecí pod Sněžkou.</p>
   <div class="row"><a class="btn" href="#rezervace">Vybrat termín</a><a class="l" href="#cesta">Jak se k nám dostat</a></div>
  </div>
- <div class="pic"><img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=1200&q=72&auto=format&fit=crop" alt="Dřevěná bouda v zasněženém lese u jezera"><span class="tag">Dnes ráno −7 °C, 85 cm sněhu</span></div>
-</section>
+ <div class="wx">Dnes ráno u boudy<b>−7 °C</b>85 cm sněhu</div>
+</header>
 
+<main>
 <section class="way" id="cesta"><div class="c">
- <span class="wp">830 m n. m.</span>
  <h2>Cesta nahoru</h2>
  <p class="lead">K boudě nevede veřejná silnice. Neznamená to, že musíte nést kufr do kopce.</p>
  <div class="route">
   <div><span class="m">830 m</span><b>Parkoviště Zelený důl</b><p>Placené, 150 Kč na den. Hostům boudy dáme slevovou kartičku na 90 Kč.</p></div>
-  <div><span class="m">830 m · 15:00 a 18:00</span><b>Rolba</b><p>Odjíždí dvakrát denně. Zavazadla naložíme, vy sedíte v kabině.</p></div>
-  <div><span class="m">40 min pěšky</span><b>Nebo po svých</b><p>Modrá značka lesem. V létě jezdí až ke dveřím i auto s povolenkou.</p></div>
+  <div><span class="m">15:00 a 18:00</span><b>Rolba</b><p>Odjíždí dvakrát denně. Zavazadla naložíme, vy sedíte v kabině.</p></div>
+  <div><span class="m">40 min</span><b>Nebo pěšky</b><p>Modrá značka lesem. V létě jezdí až ke dveřím i auto s povolenkou.</p></div>
   <div><span class="m">1 214 m</span><b>Bouda</b><p>Večeře od 18:30. Kdo přijede později, najde polévku na kamnech.</p></div>
  </div>
 </div></section>
 
 <section id="pokoje"><div class="c">
- <span class="wp">1 214 m n. m.</span>
  <h2>Pokoje</h2>
- <p class="lead">Půdorysy jsou v měřítku, okno je modře. Všechny pokoje mají vlastní koupelnu. Ceny jsou za pokoj a noc včetně polopenze: snídaně a večeře z místních surovin.</p>
+ <p class="lead">Půdorysy jsou v měřítku, okno je žlutě. Všechny pokoje mají vlastní koupelnu. Ceny jsou za pokoj a noc včetně polopenze: snídaně a večeře z místních surovin.</p>
  <div class="rooms">
   <article class="room"><svg class="plan" viewBox="-10 -10 260 180" role="img" aria-label="Půdorys pokoje"><rect x="0" y="0" width="240" height="160" class="wall"/><rect x="0" y="0" width="70" height="70" class="bath"/><text x="35.0" y="39.0" class="lbl">koupelna</text><rect x="130" y="20" width="70" height="90" rx="3" class="bed"/><rect x="134" y="24" width="62" height="12" rx="3" class="pil"/><line x1="84.0" y1="160" x2="180.0" y2="160" class="win"/></svg><h3>Dvoulůžkový</h3><div class="meta">2 osoby · 18 m² · výhled do údolí</div><p>Manželská postel, dřevěné obložení, okno na jih.</p><div class="pr num">3 200 Kč <span>/ noc</span></div></article>
   <article class="room"><svg class="plan" viewBox="-10 -10 300 200" role="img" aria-label="Půdorys pokoje"><rect x="0" y="0" width="280" height="180" class="wall"/><rect x="0" y="0" width="75" height="75" class="bath"/><text x="37.5" y="41.5" class="lbl">koupelna</text><rect x="150" y="20" width="80" height="95" rx="3" class="bed"/><rect x="154" y="24" width="72" height="12" rx="3" class="pil"/><rect x="20" y="110" width="40" height="60" rx="3" class="bed"/><rect x="24" y="114" width="32" height="12" rx="3" class="pil"/><rect x="70" y="110" width="40" height="60" rx="3" class="bed"/><rect x="74" y="114" width="32" height="12" rx="3" class="pil"/><line x1="98.0" y1="180" x2="210.0" y2="180" class="win"/></svg><h3>Rodinný</h3><div class="meta">až 4 osoby · 26 m² · palanda</div><p>Postel pro rodiče a palanda pro děti. Dětská postýlka zdarma.</p><div class="pr num">4 600 Kč <span>/ noc</span></div></article>
@@ -187,7 +210,6 @@ footer b{color:#fff;display:block;margin-bottom:6px}
 </div></section>
 
 <section class="book" id="rezervace"><div class="c">
- <span class="wp">1 214 m n. m.</span>
  <h2>Volné termíny</h2>
  <p class="lead">Klikněte na den příjezdu a pak na den odjezdu. Přeškrtnuté dny jsou plné.</p>
  <form class="bk" id="bk" novalidate>
@@ -214,7 +236,7 @@ footer b{color:#fff;display:block;margin-bottom:6px}
 </main>
 
 <footer><div class="c cols">
- <div><b>Bouda Jeřabina</b>Zelený důl 112, 542 21 Pec pod Sněžkou<br>GPS 50.7189 N, 15.7524 E</div>
+ <div><b>Bouda Jeřabina</b>Zelený důl 112, 542 21 Pec pod Sněžkou</div>
  <div><b>Recepce</b>8–20 h<br>+420 123 456 789</div>
  <div><b>E-mail</b>pokoje@jerabina-ukazka.cz</div>
 </div></footer>
@@ -222,17 +244,31 @@ footer b{color:#fff;display:block;margin-bottom:6px}
 
 <script>
 const $=s=>document.querySelector(s);
-/* topographic lines behind hero text */
-(function(){const svg=$('#topo'),W=800,H=900;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('preserveAspectRatio','xMidYMid slice');
- let out='';const cx=W*.78,cy=H*.18;
- for(let k=1;k<=22;k++){let d='';const r0=k*34;
-  for(let a=0;a<=64;a++){const t=a/64*Math.PI*2;const r=r0*(1+.18*Math.sin(3*t+k*.3)+.08*Math.cos(5*t-k*.2));d+=(a?'L':'M')+(cx+Math.cos(t)*r*1.25).toFixed(1)+' '+(cy+Math.sin(t)*r).toFixed(1)}
-  out+=`<path d="${d}Z" fill="none" stroke="${k%5===0?'#9bb0a8':'#c8d2ce'}" stroke-width="${k%5===0?1.4:.8}"/>`}
- svg.innerHTML=out})();
-/* altimeter: scroll = climb */
-const af=$('#af'),am=$('#am'),av=$('#av');
-function alt(){const p=Math.min(1,scrollY/Math.max(1,document.body.scrollHeight-innerHeight));const m=Math.round(830+p*384);af.style.height=p*100+'%';am.style.bottom=p*100+'%';av.textContent=m.toLocaleString('cs-CZ')+' m n. m.'}
-addEventListener('scroll',alt,{passive:true});alt();
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- scene: forest, framing, snow and chimney smoke ---------- */
+const art=$('#art'),fx=$('#fx'),c=fx.getContext('2d');
+(function(){let s=3;const r=()=>(s=(s*16807)%2147483647)/2147483647;let o='';
+ for(let x=-20;x<1640;x+=14+r()*16){const base=690+Math.sin(x/180)*18+r()*10,h=40+r()*55,w=h*.34;o+=`<polygon points="${(x-w).toFixed(0)},${(base+6).toFixed(0)} ${x.toFixed(0)},${(base-h).toFixed(0)} ${(x+w).toFixed(0)},${(base+6).toFixed(0)}"/>`}
+ $('#forest').innerHTML=o})();
+let W,H,DPR,VB={x:0,w:1600},S=1,OX=0,OY=0;
+function frame(){DPR=Math.min(devicePixelRatio||1,2);W=fx.clientWidth;H=fx.clientHeight;fx.width=W*DPR;fx.height=H*DPR;c.setTransform(DPR,0,0,DPR,0,0);
+ const vw=Math.min(1600,900*W/H);VB.w=vw;VB.x=Math.max(0,Math.min(1600-vw,(W<800?1120:800)-vw/2));art.setAttribute('viewBox',`${VB.x.toFixed(0)} 0 ${vw.toFixed(0)} 900`);
+ S=Math.max(W/vw,H/900);OX=(W-vw*S)/2-VB.x*S;OY=H-900*S}
+frame();addEventListener('resize',frame);
+const flakes=[];for(let i=0;i<(innerWidth<700?110:230);i++)flakes.push({x:Math.random(),y:Math.random(),z:.3+Math.random()*.7,ph:Math.random()*6});
+const puffs=[];let lastPuff=0;
+function tick(t){c.clearRect(0,0,W,H);
+ if(t-lastPuff>420){lastPuff=t;puffs.push({x:1249,y:440,r:7,a:.3,v:.25+Math.random()*.15,dx:.15+Math.random()*.2})}
+ for(let i=puffs.length-1;i>=0;i--){const p=puffs[i];p.y-=p.v;p.x+=p.dx+Math.sin((t/900)+i)*.1;p.r+=.12;p.a-=.0011;if(p.a<=0){puffs.splice(i,1);continue}
+  c.fillStyle=`rgba(208,214,232,${p.a.toFixed(3)})`;c.beginPath();c.arc(OX+p.x*S,OY+p.y*S,p.r*S,0,7);c.fill()}
+ c.fillStyle='#f3f6fb';
+ for(const f of flakes){f.y+=.0007*f.z;f.x+=Math.sin(t/1600+f.ph)*.00025*f.z;if(f.y>1.02){f.y=-.02;f.x=Math.random()}
+  c.globalAlpha=.45+f.z*.5;c.beginPath();c.arc(f.x*W,f.y*H,f.z*2.1,0,7);c.fill()}
+ c.globalAlpha=1;requestAnimationFrame(tick)}
+if(!RM)requestAnimationFrame(tick);
+/* gentle depth on pointer */
+const lays=[...document.querySelectorAll('.lay')];
+if(!RM)$('#scene').addEventListener('pointermove',e=>{const mx=e.clientX/innerWidth-.5,my=e.clientY/innerHeight-.5;lays.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate(${(-mx*d).toFixed(1)}px,${(-my*d*.4).toFixed(1)}px)`})});
 
 /* booking calendar (frontend demo only) */
 const today=new Date();today.setHours(0,0,0,0);
@@ -276,6 +312,8 @@ $('#bk').addEventListener('submit',ev=>{ev.preventDefault();const er=$('#err');
  er.textContent='';$('#ok-t').innerHTML=`<b>${$('#room').selectedOptions[0].text.split(' ·')[0]}, ${$('#rng').textContent}</b><br>${ppl} ${ppl<5?'osoby':'osob'}, celkem ${$('#b-t').textContent}. Do 24 hodin byste dostali potvrzení a pokyny k záloze.`;
  $('#fb').style.display='none';$('#ok').style.display='block'});
 $('#again').onclick=()=>{$('#fb').style.display='';$('#ok').style.display='none'};
+
+
 </script>
 </body>
 </html>
