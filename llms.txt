@@ -1,12 +1,11 @@
 # Marik Media
 
-> Marik Media (marikmedia.cz) je česká firma z Prahy, která firmám z celého Česka a Slovenska dodává na míru: SEO a GEO, automatizaci firemních procesů, webové aplikace a nástroje, prezentační weby a prodejní videa s grafikou. Komunikace probíhá česky a online.
+> Marik Media (marikmedia.cz) je česká firma z Prahy, která firmám z celého Česka a Slovenska dodává na míru: SEO a GEO, automatizaci a digitální řešení, prezentační weby a prodejní videa s grafikou. Komunikace probíhá česky a online.
 
 ## Služby
 
 - [SEO & GEO](https://marikmedia.cz/#seo): nastavení webu a profilu firmy na Google Mapách, aby firmu našli zákazníci v Googlu (SEO) i v odpovědích AI asistentů jako ChatGPT a Gemini (GEO). Technické SEO, strukturovaná data, texty podle toho, co lidé hledají. Pozice ve výsledcích se nezaručuje.
-- [Automatizace firemních procesů](https://marikmedia.cz/#automatizace): programy na míru, které za zaměstnance udělají opakovanou práci (např. přepis faktur a objednávek do tabulek) a ušetří desítky hodin měsíčně. Postup: rozbor, vytvoření programu, zaškolení týmu. Cena individuálně po nezávazné konzultaci.
-- [Webové aplikace a nástroje na míru](https://marikmedia.cz/#aplikace): nástroje v prohlížeči pro počítač i mobil, např. kalkulace ceny pro zákazníky, objednávky a rezervace, přehled zakázek a skladu, protokoly z terénu. Bez měsíčních licencí, data zůstávají v účtu klienta (např. Google tabulka).
+- [Automatizace a digitální řešení](https://marikmedia.cz/#automatizace): automatizace opakované práce (např. přepis faktur a objednávek do tabulek) a nástroje v prohlížeči pro objednávky, přehled zakázek nebo kalkulačku pro zákazníky. Ušetří desítky hodin měsíčně, bez měsíčních licencí za cizí software. Postup: rozbor, vytvoření řešení, zaškolení týmu. Cena individuálně po nezávazné konzultaci.
 - [Prezentační weby na míru](https://marikmedia.cz/#weby): prezentační weby a weby pro služby pro mobil i PC. Děláme i weby s kompletním rezervačním systémem. Cena dle rozsahu webu, jednorázová platba, hosting zdarma, bez měsíčních poplatků. Ukázka zdarma obvykle do 48 h, hotový web obvykle do 7 dnů. Každý web je připravený i pro vyhledávání v ChatGPT a dalších AI (GEO). E-shopy nedělá.
 - [Prodejní videa a grafika](https://marikmedia.cz/#videa): krátká videa 15–30 s na výšku s českým dabingem z produktů nebo fotek firmy, pro Instagram, TikTok a Facebook, a grafika pro sociální sítě, letáky a reklamy.
 
