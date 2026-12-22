@@ -1004,10 +1004,12 @@ d.innerHTML='<h3>Poptávka je odeslaná.</h3><p>Děkujeme, těšíme se na spolu
 f.hidden=true;f.parentNode.insertBefore(d,f.nextSibling);d.scrollIntoView({behavior:"smooth",block:"center"});
 d.querySelector("button").onclick=function(){d.remove();f.hidden=false;f.scrollIntoView({behavior:"smooth",block:"start"})};
 if(window.gtag)gtag("event","form_success_view")};
-(function(){var pop=document.getElementById("pop"),hero=document.querySelector(".hero"),kon=document.getElementById("kontakt"),closed=false,inK=false;
+(function(){var pop=document.getElementById("pop"),hero=document.querySelector(".hero"),kon=document.getElementById("kontakt"),closed=false,inK=false,low=new Set();
 try{closed=sessionStorage.getItem("popx")==="1"}catch(e){}
-function upd(){pop.classList.toggle("on",!closed&&!inK&&scrollY>hero.offsetHeight*.7)}
-if("IntersectionObserver" in window)new IntersectionObserver(function(es){inK=es[0].isIntersecting;upd()},{threshold:.1}).observe(kon);
+function upd(){pop.classList.toggle("on",!closed&&!inK&&!low.size&&scrollY>hero.offsetHeight*.7)}
+if("IntersectionObserver" in window){new IntersectionObserver(function(es){inK=es[0].isIntersecting;upd()},{threshold:.1}).observe(kon);
+/* v nejnižší sekci (kontakty + patička) se karta schová, aby nic nepřekrývala */
+var lo=new IntersectionObserver(function(es){es.forEach(function(e){low[e.isIntersecting?"add":"delete"](e.target)});upd()});document.querySelectorAll(".reach,.foot").forEach(function(e){lo.observe(e)})}
 addEventListener("scroll",upd,{passive:true});upd();
 document.getElementById("popx").onclick=function(){closed=true;try{sessionStorage.setItem("popx","1")}catch(e){}upd()}})();
 </script>
