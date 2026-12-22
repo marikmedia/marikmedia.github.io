@@ -208,7 +208,7 @@ footer{background:#16191c;color:#8b929a;font-size:14px;padding:22px 0 70px}
   <div><h3>Otevírací doba</h3><table class="hours" id="hrs">
    <tr data-d="1"><td>Pondělí</td><td>7:00–16:30</td></tr><tr data-d="2"><td>Úterý</td><td>7:00–16:30</td></tr><tr data-d="3"><td>Středa</td><td>7:00–16:30</td></tr><tr data-d="4"><td>Čtvrtek</td><td>7:00–16:30</td></tr><tr data-d="5"><td>Pátek</td><td>7:00–15:00</td></tr><tr data-d="6"><td>Sobota</td><td>8:00–11:00 jen pneu</td></tr><tr data-d="0"><td>Neděle</td><td>zavřeno</td></tr>
   </table></div>
-  <div><h3>Telefon</h3><a class="big num" href="tel:+420123456789">123 456 789</a><p>Pavel Brabec, vedoucí dílny. Když to nebere, má ruce v motoru: zavolá zpátky do hodiny.</p><p style="margin-top:10px">servis@brabec-ukazka.cz</p></div>
+  <div><h3>Telefon</h3><a class="big num" href="tel:+420123456789">123 456 789</a><p>Pavel Brabec, vedoucí dílny. Když nebere telefon, má ruce v motoru: zavolá zpátky do hodiny.</p><p style="margin-top:10px">servis@brabec-ukazka.cz</p></div>
  </div>
 </div></section>
 </main>
@@ -235,7 +235,7 @@ function stk(){const r=$('#res');if(!di.value){return}
  const yrs=+$('input[name=age]:checked').value,last=new Date(di.value),nx=new Date(last);nx.setFullYear(nx.getFullYear()+yrs);
  const days=Math.ceil((nx-new Date())/864e5);r.classList.toggle('late',days<0);
  const sm=r.querySelectorAll('small');r.querySelector('b').textContent=nx.toLocaleDateString('cs-CZ');
- sm[1].textContent=days<0?`Platnost skončila před ${-days} dny. Zavolejte, vezmeme vás přednostně.`:days<=45?`Zbývá ${days} dní. Je čas se objednat.`:`Zbývá ${days} dní. Připomeneme se, když nám necháte číslo.`}
+ sm[1].textContent=days<0?`Platnost skončila před ${-days} dny. Zavolejte, vezmeme vás přednostně.`:days<=45?`${days===1?'Zbývá 1 den':days>1&&days<5?`Zbývají ${days} dny`:`Zbývá ${days} dní`}. Je čas se objednat.`:`${days===1?'Zbývá 1 den':days>1&&days<5?`Zbývají ${days} dny`:`Zbývá ${days} dní`}. Připomeneme se, když nám necháte číslo.`}
 di.addEventListener('input',stk);$$('input[name=age]').forEach(x=>x.addEventListener('change',stk));stk();
 </script>
 </body>

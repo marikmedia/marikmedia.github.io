@@ -145,7 +145,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
     <div class="shade"></div>
     <div class="cap c1" data-in="-1" data-out="0.14"><h1>Zahrady k rodinným domům</h1><p>Navrhuji a stavím moderní zahrady v Říčanech a okolí Prahy. Od první procházky po poslední trvalku.</p></div>
     <div class="cap c2" data-in="0.25" data-out="0.56" style="opacity:0"><h2>Večer se zahrada rozsvítí.</h2><p>Osvětlení navrhuji spolu s rostlinami, ne až dodatečně. Cesta, stromy i terasa mají své světlo.</p></div>
-    <div class="cap c3" data-in="0.8" data-out="2" style="opacity:0"><h2>Takhle může vypadat i ta Vaše.</h2><p>Na první konzultaci projdeme pozemek a řekneme si, co je možné.</p><a href="#kontakt">Domluvit konzultaci</a></div>
+    <div class="cap c3" data-in="0.8" data-out="2" style="opacity:0"><h2>Takto může vypadat i ta Vaše.</h2><p>Na první konzultaci projdeme pozemek a řekneme si, co je možné.</p><a href="#kontakt">Domluvit konzultaci</a></div>
     <div class="hint" id="hint"><span class="mouse"></span>Projděte se zahradou</div>
     <div class="track"><i id="bar"></i></div>
   </div>
@@ -181,7 +181,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
     <div class="head"><h2>Jak spolu postupujeme</h2><p>Od první schůzky po hotovou zahradu obvykle uplynou tři až šest měsíců. Nejlepší je začít v zimě.</p></div>
     <div class="steps">
       <div><span class="when">týden 1</span><b>Schůzka na zahradě</b><p>Poznám pozemek, dům i Vás. Zaměříme, co zůstane a co půjde pryč.</p></div>
-      <div><span class="when">týden 3</span><b>Návrh a 3D průchod</b><p>Dvě varianty a procházka zahradou ve dne i večer, jako tahle nahoře.</p></div>
+      <div><span class="when">týden 3</span><b>Návrh a 3D průchod</b><p>Dvě varianty a procházka zahradou ve dne i večer, jako ta nahoře.</p></div>
       <div><span class="when">týden 6</span><b>Prováděcí plán</b><p>Osazovací plán, rozpočet a harmonogram. Nic Vás nepřekvapí.</p></div>
       <div><span class="when">jaro</span><b>Realizace</b><p>Stavba, výsadba a osvětlení. Předám zahradu i s návodem na péči.</p></div>
     </div>
@@ -205,7 +205,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
     <div class="rv">
       <blockquote><p>„Večer rozsvítíme cestu a stromy a nechce se nám domů. Přesně taková zahrada k novostavbě, jakou jsme chtěli.“</p><cite>Jitka a Pavel<span>zahrada u novostavby, Strančice</span></cite></blockquote>
       <blockquote><p>„Myslel jsem, že na 90 metrech se nedá nic vymyslet. Paní Podzimková nás přesvědčila o opaku.“</p><cite>Tomáš<span>atrium u řadového domu, Praha 10</span></cite></blockquote>
-      <blockquote><p>„3D průchod nám ukázal zahradu dřív, než se kopalo. Výsledek vypadá přesně tak, jen je ještě hezčí.“</p><cite>Kateřina<span>vila pod lesem, Mukařov</span></cite></blockquote>
+      <blockquote><p>„3D průchod nám ukázal zahradu dříve, než se kopalo. Výsledek vypadá přesně tak, jen je ještě hezčí.“</p><cite>Kateřina<span>vila pod lesem, Mukařov</span></cite></blockquote>
     </div>
     <p class="small" style="margin-top:24px">Ukázkové recenze pro účely vzorového webu.</p>
   </div>
@@ -214,7 +214,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 <section class="sec dark" id="kontakt">
   <div class="wrap ct">
     <div>
-      <h2>Napište mi pár vět o své zahradě.</h2>
+      <h2>Napište mi několik vět o své zahradě.</h2>
       <p style="margin-top:18px;color:rgba(240,238,231,.7);max-width:40ch">Ozývám se do dvou pracovních dnů. Na jaře bývá plno, proto je dobré se domluvit už v zimě.</p>
       <dl>
         <dt>Telefon</dt><dd>+420 123 456 789</dd>
@@ -240,7 +240,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 const $=s=>document.querySelector(s);
 $('#burger').onclick=()=>{const n=$('#nav');n.classList.toggle('open');$('#burger').setAttribute('aria-expanded',n.classList.contains('open'))};
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')));
-$('#form').addEventListener('submit',e=>{e.preventDefault();const t=$('#toast');t.textContent='Tohle je ukázkový web, formulář nic neodesílá.';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3800)});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const t=$('#toast');t.textContent='Toto je ukázkový web, formulář nic neodesílá.';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3800)});
 </script>
 <script type="module">
 const walk=document.getElementById('walk'),stage=document.getElementById('stage'),cv=document.getElementById('gl'),bar=document.getElementById('bar'),hint=document.getElementById('hint'),top=document.getElementById('top');
