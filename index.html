@@ -485,6 +485,21 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
 @media(min-width:861px){.cal{max-width:none}.cal-f{display:grid;grid-template-columns:1fr 1fr}.cal-f>.dh{grid-column:1/-1}.cal-o{border-top:0;border-left:1px solid #3a3d44;display:flex;flex-direction:column}.cal-o .cal-b{margin-top:auto}}
 @keyframes pvIn{from{opacity:0;transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){.s.open .pv{animation:none}}
+/* přínos pro klienta: nejdůležitější věta každé služby */
+.gain{display:block;border-left:4px solid var(--act);padding:.1rem 0 .1rem 1.1rem;margin:1.3rem 0;color:var(--ink);font-size:clamp(1.2rem,1.7vw,1.35rem);font-weight:600;line-height:1.45;max-width:46ch}
+.au-r .gain{grid-column:1/-1;border-top:0;padding:.1rem 0 .1rem 1.1rem;margin:.6rem 0 0;max-width:none}
+.au-r .gain dt{font-size:clamp(1.45rem,2.4vw,1.75rem);font-weight:800;font-variation-settings:"wdth" 112;letter-spacing:-.015em;line-height:1.2;margin-bottom:.5rem}
+.au-r .gain dd{color:var(--ink)}
+.s-t p strong{color:var(--ink);font-weight:700}
+/* zaškrtávací políčka: prázdné = tmavé s obrysem, vybrané = žluté s tmavou fajfkou */
+input[type=checkbox]:not(.qf-hp){-webkit-appearance:none;appearance:none;flex:none;box-sizing:border-box;width:1.45rem;height:1.45rem;margin:0;padding:0;border:2px solid #7d828c;border-radius:4px;background:#141518;cursor:pointer;display:inline-grid;place-items:center}
+input[type=checkbox]:not(.qf-hp)::before{content:"";width:.36rem;height:.72rem;border:solid var(--act-ink);border-width:0 3px 3px 0;transform:translateY(-.08rem) rotate(45deg);opacity:0}
+input[type=checkbox]:not(.qf-hp):checked{background:var(--act);border-color:var(--act)}
+input[type=checkbox]:not(.qf-hp):checked::before{opacity:1}
+input[type=checkbox]:not(.qf-hp):disabled{opacity:.6;cursor:default}
+.qf-sel label{gap:.6rem;padding:.3rem 0}
+.qf .qf-ok{grid-template-columns:auto 1fr;gap:.75rem}
+@media (forced-colors:active){input[type=checkbox]:not(.qf-hp){-webkit-appearance:auto;appearance:auto}}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("in")</script>
 <link rel="canonical" href="https://marikmedia.cz/">
@@ -526,7 +541,7 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
     <h2 class="svc-h">Jak Vám můžeme pomoct?</h2>
     <ol class="svc">
       <li class="s" id="s-seo">
-        <div class="s-t"><h3>SEO &amp; GEO</h3><p>Aby Vás zákazníci našli, když hledají v Googlu nebo se zeptají ChatGPT. Upravíme web a profil na Google Mapách tak, aby Vás vyhledávače i AI doporučily lidem, kteří zrovna hledají to, co nabízíte.</p></div>
+        <div class="s-t"><h3>SEO &amp; GEO</h3><p><strong>Aby Vás zákazníci našli, když hledají v Googlu nebo se zeptají ChatGPT.</strong> Upravíme web a profil na Google Mapách tak, aby Vás vyhledávače i AI doporučily lidem, kteří zrovna hledají to, co nabízíte.</p></div>
         <div class="s-a"><button type="button" class="s-more" aria-expanded="false" aria-controls="pv-seo">Ukázky</button><a class="btn" href="#poptavka" data-sluzba="SEO a GEO">Chci se ozvat</a></div>
         <div class="pv pv-s" id="pv-seo">
           <div class="pv-seo">
@@ -538,7 +553,7 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
         </div>
       </li>
       <li class="s" id="s-auto">
-        <div class="s-t"><h3>Automatizace firemního procesu</h3><p>Program udělá jednu opakovanou práci za Vaše lidi, třeba přepisování faktur. Ušetří hodiny každý týden, ubere chyby a lidem zbude čas na zákazníky.</p></div>
+        <div class="s-t"><h3>Automatizace firemního procesu</h3><p>Program udělá jednu opakovanou práci za Vaše lidi, třeba přepisování faktur. <strong>Ušetří hodiny každý týden, ubere chyby a lidem zbude čas na zákazníky.</strong></p></div>
         <div class="s-a"><button type="button" class="s-more" aria-expanded="false" aria-controls="pv-auto">Ukázky</button><a class="btn" href="#poptavka" data-sluzba="Automatizace">Chci se ozvat</a></div>
         <div class="pv pv-a" id="pv-auto">
           <a href="#automatizace"><img data-lsrc="/ukazky-nahledy/automatizace.jpg" width="960" height="461" alt="Ukázka programu, který přepíše faktury z e-mailu do tabulky" loading="lazy"><span>Faktury z e-mailu rovnou do tabulky</span></a>
@@ -546,7 +561,7 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
         </div>
       </li>
       <li class="s" id="s-app">
-        <div class="s-t"><h3>Webové aplikace a nástroje na míru</h3><p>Kalkulačka pro zákazníky, objednávky nebo přehled zakázek na jedné obrazovce. Nástroj přesně podle toho, jak Vaše firma pracuje, bez měsíčních licencí za cizí software.</p></div>
+        <div class="s-t"><h3>Webové aplikace a nástroje na míru</h3><p>Kalkulačka pro zákazníky, objednávky nebo přehled zakázek na jedné obrazovce. <strong>Nástroj přesně podle toho, jak Vaše firma pracuje, bez měsíčních licencí za cizí software.</strong></p></div>
         <div class="s-a"><button type="button" class="s-more" aria-expanded="false" aria-controls="pv-app">Ukázky</button><a class="btn" href="#poptavka" data-sluzba="Aplikace">Chci se ozvat</a></div>
         <div class="pv pv-a" id="pv-app">
           <a href="#aplikace"><img data-lsrc="/ukazky-nahledy/aplikace.jpg" width="960" height="439" alt="Ukázka kalkulačky ceny střechy pro zákazníky pokrývačské firmy" loading="lazy"><span>Kalkulačka ceny pro zákazníky pokrývače</span></a>
@@ -554,7 +569,7 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
         </div>
       </li>
       <li class="s" id="s-weby">
-        <div class="s-t"><h3>Prezentační weby</h3><p>Web, podle kterého si Vás zákazník vybere místo konkurence. Působí důvěryhodně, dobře se čte na mobilu a vede návštěvníka k poptávce. Děláme i weby s kompletním rezervačním systémem.</p></div>
+        <div class="s-t"><h3>Prezentační weby</h3><p><strong>Web, podle kterého si Vás zákazník vybere místo konkurence.</strong> Působí důvěryhodně, dobře se čte na mobilu a vede návštěvníka k poptávce. Děláme i weby s kompletním rezervačním systémem.</p></div>
         <div class="s-a"><button type="button" class="s-more" aria-expanded="false" aria-controls="pv-weby">Ukázky</button><a class="btn" href="#poptavka" data-sluzba="Web">Chci se ozvat</a></div>
         <div class="pv pv-w" id="pv-weby">
           <a href="#ukazky"><video data-src="/ukazky-videa/vr-arena.mp4" data-poster="/ukazky-videa/vr-arena.jpg" muted loop playsinline preload="none" aria-label="Video: proklikání ukázky webu VR arény"></video><span>VR aréna</span></a>
@@ -567,7 +582,7 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
         </div>
       </li>
       <li class="s" id="s-videa">
-        <div class="s-t"><h3>Prodejní videa a grafika</h3><p>Zákazník během pár vteřin pochopí, proč koupit právě u Vás. Krátká videa s českým dabingem a grafika, které přivedou nové objednávky ze sociálních sítí.</p></div>
+        <div class="s-t"><h3>Prodejní videa a grafika</h3><p>Zákazník během pár vteřin pochopí, proč koupit právě u Vás. <strong>Krátká videa s českým dabingem a grafika, které přivedou nové objednávky ze sociálních sítí.</strong></p></div>
         <div class="s-a"><button type="button" class="s-more" aria-expanded="false" aria-controls="pv-videa">Ukázky</button><a class="btn" href="#poptavka" data-sluzba="Videa a grafika">Chci se ozvat</a></div>
         <div class="pv pv-v" id="pv-videa">
           <div class="pv-g">
@@ -606,7 +621,7 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
         <div><dt>SEO = Google</dt><dd>Upravíme web a profil firmy na Google Mapách, aby Google přesně věděl, co děláte a kde. Pak Vás ukáže lidem, kteří hledají třeba „zámečník Liberec“.</dd></div>
         <div><dt>GEO = umělá inteligence</dt><dd>ChatGPT nebo Gemini neodpoví seznamem odkazů, ale doporučí jednu nebo dvě firmy. Připravíme web tak, aby mu AI rozuměla a doporučila právě Vás.</dd></div>
         <div><dt>Co konkrétně uděláme</dt><dd>Zrychlíme web, doplníme texty slovy, která zákazníci opravdu hledají, vyplníme profil na Mapách a přidáme na web jasné údaje o firmě, kterým rozumí vyhledávače i AI.</dd></div>
-        <div><dt>Co z toho budete mít</dt><dd>Víc lidí, kteří Vás najdou sami ve chvíli, kdy Vaši službu potřebují. Bez placené reklamy, která skončí, jakmile ji přestanete platit.</dd></div>
+        <div class="gain"><dt>Co z toho budete mít</dt><dd>Víc lidí, kteří Vás najdou sami ve chvíli, kdy Vaši službu potřebují. Bez placené reklamy, která skončí, jakmile ji přestanete platit.</dd></div>
       </dl>
     </div>
     <div class="seo-ex">
@@ -624,7 +639,7 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
     <div class="au">
       <div class="au-l">
         <p class="big">Méně rutiny. Víc zakázek.</p>
-        <p>Program na míru udělá opakovanou práci za Vaše zaměstnance. Ušetří desítky hodin měsíčně.</p>
+        <p>Program na míru udělá opakovanou práci za Vaše zaměstnance. <strong class="gain">Ušetří desítky hodin měsíčně.</strong></p>
         <p class="ex"><span>Příklad: měsíční přepis faktur</span><span class="ex-n ex-was"><b>8&nbsp;h</b> ručně</span><span class="ex-n"><b>10&nbsp;min</b> s programem</span></p>
       </div>
       <dl class="au-r">
@@ -664,7 +679,7 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
     <div class="au">
       <div class="au-l">
         <p class="big">Nástroj přesně podle toho, jak pracujete.</p>
-        <p>Místo cizího programu, který se Vaší firmě musí přizpůsobovat, dostanete nástroj na míru. Běží v prohlížeči na počítači i v mobilu a neplatíte za něj měsíční licence.</p>
+        <p>Místo cizího programu, který se Vaší firmě musí přizpůsobovat, dostanete nástroj na míru. <strong class="gain">Běží v prohlížeči na počítači i v mobilu a neplatíte za něj měsíční licence.</strong></p>
       </div>
       <dl class="au-r">
         <div><dt>Kalkulace pro zákazníky</dt><dd>Zákazník si sám spočítá cenu a rovnou pošle poptávku.</dd></div>
@@ -753,7 +768,7 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
         <h3>Cena webu</h3>
         <p class="big">Dle rozsahu webových stránek</p>
         <p>Cenu stanovíme podle rozsahu webových stránek. Platíte jednorázově, bez měsíčních poplatků.</p>
-        <p><b>Obvykle do 7 dnů</b> můžete mít plně funkční web, který Vás reprezentuje a prodává.</p>
+        <p class="gain"><b>Obvykle do 7 dnů</b> můžete mít plně funkční web, který Vás reprezentuje a prodává.</p>
       </div>
       <div class="price-r">
         <h3>V ceně je</h3>
@@ -794,8 +809,8 @@ html.in .combo{animation:rise .45s cubic-bezier(.2,.7,.2,1) .66s both}
       <ul class="ticks">
         <li>Zaujme lidi na Instagramu, TikToku i Facebooku</li>
         <li>Za 15–30 s ukáže, proč koupit právě u Vás</li>
-        <li>Přivede nové zákazníky a pracuje pro Vás každý den</li>
-      </ul>
+        </ul>
+      <p class="gain">Přivede nové zákazníky a pracuje pro Vás každý den</p>
       <p>Český dabing, z Vašich produktů nebo fotek. K tomu grafika na sociální sítě, letáky a reklamy ve stejném stylu.</p>
       <p><a class="btn" href="#poptavka" data-sluzba="Videa a grafika">Chci ukázku videa zdarma</a></p>
     </div>
