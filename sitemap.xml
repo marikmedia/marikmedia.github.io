@@ -2,14 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://marikmedia.cz/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://marikmedia.cz/seo-a-geo/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://marikmedia.cz/automatizace-firemnich-procesu/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://marikmedia.cz/tvorba-webovych-stranek/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://marikmedia.cz/web-pro-remeslniky/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://marikmedia.cz/prodejni-videa/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://marikmedia.cz/jak-se-dostat-do-chatgpt/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://marikmedia.cz/o-nas/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://marikmedia.cz/soukromi/</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
   </url>
 </urlset>
