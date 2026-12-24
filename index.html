@@ -243,12 +243,19 @@ h1{font-size:clamp(2.1rem,4.3vw,3.35rem);letter-spacing:-.02em;line-height:1.02;
 @media (max-width:600px){.qf-g{grid-template-columns:1fr}}
 
 /* reviews */
-.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem 2.5rem}
-.rev{margin:0;border-top:2px solid var(--ink);padding-top:1rem}
-.rev blockquote{margin:0 0 .8rem;font-size:1.08rem;line-height:1.5}
+.revs{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;max-width:820px;border-top:2px solid var(--ink)}
+.revs::-webkit-scrollbar{display:none}
+.rev{margin:0;padding:1.6rem 0 .4rem;flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.rev blockquote{margin:0 0 1rem;font-size:1.5rem;line-height:1.4;font-weight:500;letter-spacing:-.01em;text-wrap:pretty}
+.rnav{display:flex;align-items:center;gap:1.2rem;margin-top:1.4rem;max-width:820px}
+.rarr{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.15rem;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}
+.rarr:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rdots{display:flex;gap:8px;flex-wrap:wrap;flex:1;justify-content:center}
+.rdots button{width:8px;height:8px;padding:0;border-radius:4px;border:0;background:var(--line);cursor:pointer;transition:width .25s,background .25s}
+.rdots button[aria-current="true"]{width:24px;background:var(--ink)}
 .rev blockquote::before{content:"„"}.rev blockquote::after{content:"“"}
 .rev figcaption{font-weight:700;font-size:.95rem}.rev figcaption span{font-weight:400;color:var(--ink2)}
-@media (max-width:860px){.revs{grid-template-columns:1fr;gap:1.8rem}}
+@media (max-width:860px){.rev blockquote{font-size:1.2rem}}
 
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:3rem}
@@ -859,6 +866,7 @@ input[type=checkbox]:not(.qf-hp):disabled{opacity:.6;cursor:default}
       <figure class="rev" role="listitem"><blockquote>Funkční webové stránky za dobrou cenu.</blockquote><figcaption>Karel, <span>autosalon</span></figcaption></figure>
       <figure class="rev" role="listitem"><blockquote>S webem jsem velmi spokojená, klientky se teď objednávají přes něj, ne přes WhatsApp. Skvělá domluva. Děkuji firmě Marik Media</blockquote><figcaption>Markéta, <span>nehtové studio</span></figcaption></figure>
     </div>
+    <div class="rnav"><button type="button" class="rarr" id="rprev" aria-label="Předchozí recenze">←</button><div class="rdots" id="rdots"></div><button type="button" class="rarr" id="rnext" aria-label="Další recenze">→</button></div>
   </div>
 </section>
 
@@ -1080,5 +1088,19 @@ function play(li,on){li.querySelectorAll(".pv video").forEach(function(v){if(on)
 var hv=matchMedia("(hover:hover) and (min-width:1100px)").matches;document.querySelectorAll(".s").forEach(function(li){if(hv){li.addEventListener("mouseenter",function(){play(li,1)});li.addEventListener("mouseleave",function(){play(li,0)});li.addEventListener("focusin",function(){play(li,1)})}
 var b=li.querySelector(".s-more");b&&b.addEventListener("click",function(){play(li,li.classList.contains("open"))})})})();</script>
 <script>(function(){var d=document.documentElement;if(!d.classList.contains("in"))return;function sk(){d.classList.add("skip");off()}function off(){["pointerdown","keydown","wheel","touchstart"].forEach(function(e){removeEventListener(e,sk)})}["pointerdown","keydown","wheel","touchstart"].forEach(function(e){addEventListener(e,sk,{passive:true})});setTimeout(function(){off();var i=document.querySelector(".intro");i&&i.remove()},1000)})();</script>
+<script>
+(function(){var L=document.querySelector('#recenze .revs');if(!L)return;var C=[].slice.call(L.children),D=document.getElementById('rdots'),idle=0;
+function cur(){return Math.round(L.scrollLeft/L.clientWidth)}
+function go(i){var n=C.length-1;if(i>n)i=0;if(i<0)i=n;L.scrollTo({left:i*L.clientWidth,behavior:'smooth'})}
+C.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Recenze '+(i+1));b.onclick=function(){hold();go(i)};D.appendChild(b)});
+function dots(){var c=cur();[].forEach.call(D.children,function(b,i){b.setAttribute('aria-current',i===c?'true':'false')})}
+function hold(){idle=Date.now()+10000}
+document.getElementById('rprev').onclick=function(){hold();go(cur()-1)};
+document.getElementById('rnext').onclick=function(){hold();go(cur()+1)};
+['pointerdown','touchstart','wheel','focusin'].forEach(function(e){L.addEventListener(e,hold,{passive:true})});
+var r;L.addEventListener('scroll',function(){cancelAnimationFrame(r);r=requestAnimationFrame(dots)},{passive:true});
+dots();setInterval(function(){if(document.hidden||Date.now()<idle||L.matches(':hover'))return;go(cur()+1)},5000);
+})();
+</script>
 </body>
 </html>
