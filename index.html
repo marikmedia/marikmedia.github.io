@@ -514,7 +514,8 @@ input[type=checkbox]:not(.qf-hp):disabled{opacity:.6;cursor:default}
 .rcp{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
 .rcp .rcp-v{display:block;margin:0}.rcp-v figure{margin:0;width:100%;max-width:300px}.rcp-v video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
 .rcp-t h3{margin:2rem 0 .4rem;font-size:1.3rem}
-.rcp-f{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem;margin-bottom:1.8rem}
+.rcp-f{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem;margin:0 0 1.6rem;padding:0;border:0;min-width:0}.rcp-f legend{padding:.6rem 0 .2rem;color:var(--ink2);font-weight:600;font-size:.95rem}.rcp-n{color:var(--ink2);margin-bottom:1.6rem}
+@media (min-width:861px){.rcp-v{position:sticky;top:92px}}
 .rcp-f label{display:flex;gap:.85rem;align-items:flex-start;padding:.95rem 0;border-bottom:1px solid var(--line);cursor:pointer}
 .rcp-f span{color:var(--ink2);font-size:.95rem;line-height:1.45}.rcp-f b{display:block;color:var(--ink);font-size:1.05rem}
 #pv-recepcni .pv-c{grid-row:auto!important;grid-column:auto!important}.pv-rt{display:grid;gap:.8rem;align-content:center}.pv-rt p{margin:0}.pv-rt b{font-size:1.3rem;line-height:1.3}
@@ -734,16 +735,26 @@ input[type=checkbox]:not(.qf-hp):disabled{opacity:.6;cursor:default}
       <h2>AI recepční</h2>
       <p class="gain">Zákazník se dovolá, i když máte plné ruce práce nebo zavřeno.</p>
       <h3>Zvolte si, jaké funkce má Vaše AI recepční plnit</h3>
-      <div class="rcp-f" role="group" aria-label="Funkce AI recepční">
-        <label><input type="checkbox" class="rcp-c" value="Přijímá hovory"><span><b>Přijímá hovory</b>Zvedne telefon, když nemůžete, i mimo pracovní dobu. Telefonní číslo Vám zůstane.</span></label>
-        <label><input type="checkbox" class="rcp-c" value="Objednává zákazníky"><span><b>Objednává zákazníky</b>Najde volný termín a zapíše ho do kalendáře nebo rezervačního systému.</span></label>
-        <label><input type="checkbox" class="rcp-c" value="Posílá potvrzení"><span><b>Posílá potvrzení</b>Po hovoru odešle zákazníkovi SMS, WhatsApp nebo e-mail.</span></label>
+      <fieldset class="rcp-f"><legend>Komunikace se zákazníky</legend>
+        <label><input type="checkbox" class="rcp-c" value="Přijímá hovory"><span><b>Přijímá hovory</b>Zvedne telefon, když nemůžete. Telefonní číslo Vám zůstane.</span></label>
         <label><input type="checkbox" class="rcp-c" value="Odpovídá na časté dotazy"><span><b>Odpovídá na časté dotazy</b>Zná Vaše služby, otevírací dobu a další informace, které jí připravíme.</span></label>
-        <label><input type="checkbox" class="rcp-c" value="Přijímá objednávky"><span><b>Přijímá objednávky</b>Zjistí, co zákazník potřebuje, a pošle Vám přehledný zápis.</span></label>
-        <label><input type="checkbox" class="rcp-c" value="Předá hovor člověku"><span><b>Předá hovor člověku</b>Když si zákazník žádá Vás nebo jde o složitější věc, přepojí ho.</span></label>
+        <label><input type="checkbox" class="rcp-c" value="Komunikuje ve více jazycích"><span><b>Komunikuje ve více jazycích</b>Domluví se například česky, anglicky a dalšími jazyky.</span></label>
+        <label><input type="checkbox" class="rcp-c" value="Posílá potvrzení"><span><b>Posílá potvrzení</b>Po hovoru odešle zákazníkovi SMS, WhatsApp nebo e-mail.</span></label>
         <label><input type="checkbox" class="rcp-c" value="Odpovídá i na webu"><span><b>Odpovídá i na webu</b>Se zákazníky si může na Vašem webu psát nebo s nimi mluvit.</span></label>
+        <label><input type="checkbox" class="rcp-c" value="Předá hovor člověku"><span><b>Předá hovor člověku</b>Když si zákazník žádá Vás nebo jde o složitější věc, přepojí ho.</span></label>
+      </fieldset>
+      <fieldset class="rcp-f"><legend>Termíny, objednávky a poptávky</legend>
+        <label><input type="checkbox" class="rcp-c" value="Rezervuje termíny"><span><b>Rezervuje termíny</b>Najde volný termín a zapíše ho do kalendáře nebo rezervačního systému.</span></label>
+        <label><input type="checkbox" class="rcp-c" value="Přijímá a zpracovává objednávky"><span><b>Přijímá a zpracovává objednávky</b>Zapíše, co si zákazník objednává, a objednávku předá k vyřízení.</span></label>
+        <label><input type="checkbox" class="rcp-c" value="Kvalifikuje zákazníky a poptávky"><span><b>Kvalifikuje zákazníky a poptávky</b>Zjistí potřeby, rozpočet a naléhavost a vyhodnotí, které poptávky mají největší šanci.</span></label>
+        <label><input type="checkbox" class="rcp-c" value="Zpracovává požadavky mimo pracovní dobu"><span><b>Zpracovává požadavky mimo pracovní dobu</b>Hovor nejen přijme, ale připraví z něj přehledný záznam a předá Vám ho.</span></label>
+      </fieldset>
+      <fieldset class="rcp-f"><legend>Práce uvnitř firmy</legend>
+        <label><input type="checkbox" class="rcp-c" value="Pracuje s CRM"><span><b>Pracuje s CRM</b>Zakládá a aktualizuje záznamy ve Vaší databázi zákazníků.</span></label>
+        <label><input type="checkbox" class="rcp-c" value="Automatizuje interní procesy"><span><b>Automatizuje interní procesy</b>Kromě komunikace provádí i úkoly napříč firemními systémy.</span></label>
         <label><input type="checkbox" class="rcp-c" value="Spolupracuje s Vašimi systémy"><span><b>Spolupracuje s Vašimi systémy</b>Propojíme ji s programy, které ve firmě už používáte.</span></label>
-      </div>
+      </fieldset>
+      <p class="rcp-n">Vyberte, co chcete automatizovat. Další požadavky nám můžete dopsat do poptávky. Posoudíme je a připravíme Vám individuální nabídku.</p>
       <p class="more"><a class="btn" href="#poptavka" data-sluzba="AI recepční" id="rcpGo">Mám zájem o AI recepční</a></p>
     </div>
   </div>
@@ -1049,7 +1060,7 @@ f.reset();setSub();if(window.hcaptcha)try{hcaptcha.reset()}catch(x){}m.className
 (function(){var f=document.getElementById("poptavka");if(!f)return;
 document.querySelectorAll('a[href="#poptavka"]').forEach(function(a){a.addEventListener("click",function(e){var v=a.getAttribute("data-sluzba");e.preventDefault();
 if(v){f.querySelectorAll(".qf-s").forEach(function(c){c.checked=c.value===v});f.querySelector(".qf-s").dispatchEvent(new Event("change"))}
-if(a.id==="rcpGo"){var fc=[].map.call(document.querySelectorAll(".rcp-c:checked"),function(c){return c.value.toLowerCase().replace("vašem","našem").replace("vašimi","našimi")}),z=f.zprava;if(fc.length&&(!z.value.trim()||z.value.indexOf("Mám zájem o AI recepční")===0)){z.value="Mám zájem o AI recepční s těmito funkcemi: "+fc.join(", ")+".";z.classList.remove("bad")}}
+if(a.id==="rcpGo"){var fc=[].map.call(document.querySelectorAll(".rcp-c:checked"),function(c){return c.value.charAt(0).toLowerCase()+c.value.slice(1).replace("Vašimi","našimi")}),z=f.zprava;if(fc.length&&(!z.value.trim()||z.value.indexOf("Mám zájem o AI recepční")===0)){z.value="Mám zájem o AI recepční s těmito funkcemi: "+fc.join(", ")+".";z.classList.remove("bad")}}
 f.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
 var n=f.querySelector("input[name=name]");if(n&&matchMedia("(min-width:700px)").matches)setTimeout(function(){n.focus({preventScroll:true})},700)})})})();
 window.mmSent=function(f){var d=document.createElement("div");d.className="qf-done";d.setAttribute("role","status");d.setAttribute("aria-live","polite");
