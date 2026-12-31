@@ -740,7 +740,7 @@ input[type=checkbox]:not(.qf-hp):disabled{opacity:.6;cursor:default}
         <label><input type="checkbox" class="rcp-c" value="Odpovídá na časté dotazy"><span><b>Odpovídá na časté dotazy</b>Zná Vaše služby, otevírací dobu a další informace, které jí připravíme.</span></label>
         <label><input type="checkbox" class="rcp-c" value="Komunikuje ve více jazycích"><span><b>Komunikuje ve více jazycích</b>Domluví se například česky, anglicky a dalšími jazyky.</span></label>
         <label><input type="checkbox" class="rcp-c" value="Posílá potvrzení"><span><b>Posílá potvrzení</b>Po hovoru odešle zákazníkovi SMS, WhatsApp nebo e-mail.</span></label>
-        <label><input type="checkbox" class="rcp-c" value="Odpovídá i na webu"><span><b>Odpovídá i na webu</b>Se zákazníky si může na Vašem webu psát nebo s nimi mluvit.</span></label>
+        <label><input type="checkbox" class="rcp-c" value="Komunikuje se zákazníky na webu"><span><b>Komunikuje se zákazníky na webu</b>Odpovídá jim na dotazy přímo ve webovém chatu.</span></label>
         <label><input type="checkbox" class="rcp-c" value="Předá hovor člověku"><span><b>Předá hovor člověku</b>Když si zákazník žádá Vás nebo jde o složitější věc, přepojí ho.</span></label>
       </fieldset>
       <fieldset class="rcp-f"><legend>Termíny, objednávky a poptávky</legend>
@@ -752,7 +752,7 @@ input[type=checkbox]:not(.qf-hp):disabled{opacity:.6;cursor:default}
       <fieldset class="rcp-f"><legend>Práce uvnitř firmy</legend>
         <label><input type="checkbox" class="rcp-c" value="Pracuje s CRM"><span><b>Pracuje s CRM</b>Zakládá a aktualizuje záznamy ve Vaší databázi zákazníků.</span></label>
         <label><input type="checkbox" class="rcp-c" value="Automatizuje interní procesy"><span><b>Automatizuje interní procesy</b>Kromě komunikace provádí i úkoly napříč firemními systémy.</span></label>
-        <label><input type="checkbox" class="rcp-c" value="Spolupracuje s Vašimi systémy"><span><b>Spolupracuje s Vašimi systémy</b>Propojíme ji s programy, které ve firmě už používáte.</span></label>
+        <label><input type="checkbox" class="rcp-c" value="Integruje se s dalšími firemními systémy"><span><b>Integruje se s dalšími firemními systémy</b>Propojíme ji s programy, které ve firmě už používáte.</span></label>
       </fieldset>
       <p class="rcp-n">Vyberte, co chcete automatizovat. Další požadavky nám můžete dopsat do poptávky. Posoudíme je a připravíme Vám individuální nabídku.</p>
       <p class="more"><a class="btn" href="#poptavka" data-sluzba="AI recepční" id="rcpGo">Mám zájem o AI recepční</a></p>
@@ -1060,7 +1060,7 @@ f.reset();setSub();if(window.hcaptcha)try{hcaptcha.reset()}catch(x){}m.className
 (function(){var f=document.getElementById("poptavka");if(!f)return;
 document.querySelectorAll('a[href="#poptavka"]').forEach(function(a){a.addEventListener("click",function(e){var v=a.getAttribute("data-sluzba");e.preventDefault();
 if(v){f.querySelectorAll(".qf-s").forEach(function(c){c.checked=c.value===v});f.querySelector(".qf-s").dispatchEvent(new Event("change"))}
-if(a.id==="rcpGo"){var fc=[].map.call(document.querySelectorAll(".rcp-c:checked"),function(c){return c.value.charAt(0).toLowerCase()+c.value.slice(1).replace("Vašimi","našimi")}),z=f.zprava;if(fc.length&&(!z.value.trim()||z.value.indexOf("Mám zájem o AI recepční")===0)){z.value="Mám zájem o AI recepční s těmito funkcemi: "+fc.join(", ")+".";z.classList.remove("bad")}}
+if(a.id==="rcpGo"){var fc=[].map.call(document.querySelectorAll(".rcp-c:checked"),function(c){return c.value.charAt(0).toLowerCase()+c.value.slice(1)}),z=f.zprava;if(fc.length&&(!z.value.trim()||z.value.indexOf("Mám zájem o AI recepční")===0)){z.value="Mám zájem o AI recepční s těmito funkcemi: "+fc.join(", ")+".";z.classList.remove("bad")}}
 f.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
 var n=f.querySelector("input[name=name]");if(n&&matchMedia("(min-width:700px)").matches)setTimeout(function(){n.focus({preventScroll:true})},700)})})})();
 window.mmSent=function(f){var d=document.createElement("div");d.className="qf-done";d.setAttribute("role","status");d.setAttribute("aria-live","polite");
