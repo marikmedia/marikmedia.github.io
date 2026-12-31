@@ -521,7 +521,13 @@ input[type=checkbox]:not(.qf-hp):disabled{opacity:.6;cursor:default}
 #pv-recepcni .pv-c{grid-row:auto!important;grid-column:auto!important}.pv-rt{display:grid;gap:.8rem;align-content:center}.pv-rt p{margin:0}.pv-rt b{font-size:1.3rem;line-height:1.3}
 @media (max-width:860px){.rcp{display:flex;flex-direction:column;align-items:stretch;gap:0}.rcp-t{display:contents}.rcp-t h2,.rcp-t .gain{order:-1}.rcp-t h2{margin-bottom:0}.rcp .rcp-v{margin-top:.6rem}.rcp-v figure{max-width:270px;margin:0 auto}}
 @media not ((hover:hover) and (min-width:1100px)){.s.open #pv-recepcni{padding:14px!important}#pv-recepcni .pv-r{margin:0;padding:0}}
-@media (max-width:620px){.rcp-f{grid-template-columns:1fr}}
+@media (max-width:620px){.rcp-g{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:.5rem 0 1rem}.rcp-f{display:contents}.rcp-f legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+.rcp-g .rcp-f:last-child label:last-child{grid-column:1/-1}
+.rcp-f label{position:relative;align-items:center;min-height:44px;padding:.3rem .6rem;border:1.5px solid #4a4e56;border-radius:4px;touch-action:manipulation}
+.rcp-f label span{font-size:0;line-height:0}.rcp-f label b{font-size:.84rem;line-height:1.2;font-weight:600}
+.rcp-f input.rcp-c:not(.qf-hp){position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.rcp-f label:has(:checked){background:var(--act);border-color:var(--act)}.rcp-f label:has(:checked) b{color:var(--act-ink)}.rcp-f label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.rcp-n{font-size:.92rem;margin-bottom:1.1rem}}
 @media (hover:hover) and (min-width:1100px){#pv-recepcni{grid-template-columns:auto minmax(0,1fr)!important;gap:1.6rem}.pv-r1 video{height:min(62vh,540px)}}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("in")</script>
@@ -735,6 +741,7 @@ input[type=checkbox]:not(.qf-hp):disabled{opacity:.6;cursor:default}
       <h2>AI recepční</h2>
       <p class="gain">Zákazník se dovolá, i když máte plné ruce práce nebo zavřeno.</p>
       <h3>Zvolte si, jaké funkce má Vaše AI recepční plnit</h3>
+      <div class="rcp-g">
       <fieldset class="rcp-f"><legend>Komunikace se zákazníky</legend>
         <label><input type="checkbox" class="rcp-c" value="Přijímá hovory"><span><b>Přijímá hovory</b>Zvedne telefon, když nemůžete. Telefonní číslo Vám zůstane.</span></label>
         <label><input type="checkbox" class="rcp-c" value="Odpovídá na časté dotazy"><span><b>Odpovídá na časté dotazy</b>Zná Vaše služby, otevírací dobu a další informace, které jí připravíme.</span></label>
@@ -754,6 +761,7 @@ input[type=checkbox]:not(.qf-hp):disabled{opacity:.6;cursor:default}
         <label><input type="checkbox" class="rcp-c" value="Automatizuje interní procesy"><span><b>Automatizuje interní procesy</b>Kromě komunikace provádí i úkoly napříč firemními systémy.</span></label>
         <label><input type="checkbox" class="rcp-c" value="Integruje se s dalšími firemními systémy"><span><b>Integruje se s dalšími firemními systémy</b>Propojíme ji s programy, které ve firmě už používáte.</span></label>
       </fieldset>
+      </div>
       <p class="rcp-n">Vyberte, co chcete automatizovat. Další požadavky nám můžete dopsat do poptávky. Posoudíme je a připravíme Vám individuální nabídku.</p>
       <p class="more"><a class="btn" href="#poptavka" data-sluzba="AI recepční" id="rcpGo">Mám zájem o AI recepční</a></p>
     </div>
